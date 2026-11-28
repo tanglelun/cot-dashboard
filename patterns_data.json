@@ -1,8 +1,8 @@
 {
-  "updated": "2026-11-28T04:14:01.708033+00:00",
+  "updated": "2026-11-28T13:34:15.792079+00:00",
   "as_of": "2026-11-27",
   "universe_count": 2473,
-  "scanned": 2459,
+  "scanned": 2461,
   "skipped": [
     {
       "symbol": "AKE",
@@ -15,14 +15,6 @@
     {
       "symbol": "GTXI",
       "reason": "[Errno 2] No such file or directory: '/home/runner/work/cot-dashboard/cot-dashboard/market_data/GTXI.json'"
-    },
-    {
-      "symbol": "HZN",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "KWY",
-      "reason": "Invalid OHLC range"
     },
     {
       "symbol": "OBMT",
@@ -83,7 +75,7 @@
       "source": "https://www.ishares.com/us/products/239710/ishares-russell-2000-etf/latest-holdings.csv",
       "label": "Russell 2000 (IWM近似)",
       "count": 1955,
-      "scanned": 1943,
+      "scanned": 1945,
       "proxy": true,
       "source_as_of": "2026-11-25",
       "excluded_equity_holdings": 10
