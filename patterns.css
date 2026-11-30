@@ -26,3 +26,14 @@
 .pattern-link:focus-visible{outline:2px solid var(--blue)}
 .pattern-details{margin-top:8px;color:var(--muted);font-size:13px}
 .pattern-details summary{cursor:pointer;width:fit-content}
+
+/* Compact homepage pattern rows without shrinking primary labels. */
+#doublePatternList .pattern-row{padding:10px 16px!important;gap:12px 20px!important;grid-template-columns:minmax(160px,1.1fr) minmax(140px,.8fr) minmax(180px,.85fr) minmax(200px,1fr);border-bottom:1px solid #171717!important}
+#doublePatternList .pattern-mini svg{height:52px!important;max-width:180px!important}
+#doublePatternList .pattern-name,#doublePatternList .pattern-row small{font-size:12px!important;line-height:1.4!important}
+#doublePatternList .pattern-details{margin-top:4px;font-size:12px}
+#doublePatternList .pattern-badges{gap:4px 10px!important}
+@media(max-width:800px){
+ #doublePatternList .pattern-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px 12px!important;padding:12px!important}
+ #doublePatternList .pattern-mini svg{margin-left:auto}
+}
