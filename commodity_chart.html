@@ -178,6 +178,7 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:cro
 <link rel="stylesheet" href="ui.css?v=4">
 <link rel="stylesheet" href="chart-controls.css?v=2">
 <script src="ui.js?v=search-24" defer></script>
+<style>.commodity-category{padding:20px 12px 8px;color:#8b909c;font-size:13px;font-weight:600;text-transform:uppercase}</style>
 </head>
 <body>
 {% include navigation.html active="Market" %}
@@ -206,6 +207,7 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:cro
             <div class="field">
               <label for="sortSelect">Sort</label>
               <select class="select" id="sortSelect">
+                <option value="category">Category</option>
                 <option value="gain">Gain</option>
                 <option value="rank">Rank</option>
                 <option value="price">Price</option>
@@ -240,7 +242,8 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:cro
       <div class="mobile-switcher">
         <button class="btn" id="mobileListToggle" type="button">Commodities</button>
         <select class="select" id="mobileSortSelect" aria-label="Mobile commodity sort">
-          <option value="gain">Gain</option>
+          <option value="category">Category</option>
+                <option value="gain">Gain</option>
           <option value="rank">Rank</option>
           <option value="price">Price</option>
           <option value="unit">Unit</option>
@@ -323,7 +326,7 @@ const MOVING_AVERAGES = [
   { key:'ma200', label:'MA200', period:200, color:'#c36a00', alpha:0.72 }
 ];
 const UNIVERSE_LABELS = { all:'All Commodities' };
-const SORT_LABELS = { gain:'Gain', rank:'Rank', price:'Price', unit:'Unit', symbol:'Symbol' };
+const SORT_LABELS = { category:'Category', gain:'Gain', rank:'Rank', price:'Price', unit:'Unit', symbol:'Symbol' };
 const METRIC_LABELS = { d:'1D', w:'1W', m:'1M', y:'YTD', year:'1Y' };
 const DIRECTION_LABELS = { desc:'High to low', asc:'Low to high' };
 const DEFAULT_VISIBLE_CANDLES = 220;
@@ -340,7 +343,7 @@ const state = {
   marketIndex: null, stockRows: [], activeRange: '252',
   universe: params.get('universe') || 'all',
   metric: params.get('metric') || 'd',
-  sortKey: normalizeSortKey(params.get('sort') || 'gain'),
+  sortKey: normalizeSortKey(params.get('sort') || 'category'),
   sortDir: params.get('dir') === 'asc' ? 'asc' : 'desc'
 };
 let pendingLayoutRedraw = false;
@@ -357,7 +360,7 @@ document.title = fallbackName ? fallbackName + ' Chart' : 'Commodity Chart';
 
 function normalizeSortKey(key){
   if(key === 'mcapNum' || key === 'marketCapNum') return 'unit';
-  if(['gain','rank','price','unit','symbol'].includes(key)) return key;
+  if(['category','gain','rank','price','unit','symbol'].includes(key)) return key;
   return 'gain';
 }
 
@@ -1241,6 +1244,7 @@ function getSortValue(row){
 }
 
 function sortedRows(){
+  if(state.sortKey === 'category') return getBaseRows();
   const direction = state.sortDir === 'asc' ? 1 : -1;
   return [...getBaseRows()].sort((a,b) => {
     const av=getSortValue(a), bv=getSortValue(b);
@@ -1250,7 +1254,7 @@ function sortedRows(){
 }
 
 function valueLabel(row){
-  if(state.sortKey === 'gain') return fmtPct(rowMetric(row));
+  if(state.sortKey === 'gain' || state.sortKey === 'category') return fmtPct(rowMetric(row));
   if(state.sortKey === 'rank') return '#' + rowRank(row);
   if(state.sortKey === 'price') return fmt(rowPrice(row));
   if(state.sortKey === 'unit') return rowMarketCap(row);
@@ -1266,21 +1270,26 @@ function syncControls(){
   mobileSortSelect.value = state.sortKey;
   metricSelect.value = state.metric;
   directionSelect.value = state.sortDir;
+  directionSelect.disabled = state.sortKey === 'category';
   const universeLabel = entries.find(entry => entry.key === state.universe)?.label || UNIVERSE_LABELS[state.universe] || state.universe;
-  filterSummary.textContent = [universeLabel, SORT_LABELS[state.sortKey], METRIC_LABELS[state.metric], DIRECTION_LABELS[state.sortDir]].filter(Boolean).join(' · ');
+  filterSummary.textContent = [universeLabel, SORT_LABELS[state.sortKey], METRIC_LABELS[state.metric], state.sortKey === 'category' ? '' : DIRECTION_LABELS[state.sortDir]].filter(Boolean).join(' · ');
 }
 
 function renderStockList(){
   syncControls();
   state.stockRows = sortedRows();
   const currentIndex = state.stockRows.findIndex(row => rowSymbol(row) === currentSymbol);
+  let lastCategory = null;
   stockListEl.innerHTML = state.stockRows.map(row => {
+    const category = row.category || row.sector || 'Other';
+    const heading = state.sortKey === 'category' && category !== lastCategory ? '<div class="commodity-category">'+category.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div>' : '';
+    lastCategory = category;
     const symbol = rowSymbol(row);
     const active = symbol === currentSymbol ? ' active' : '';
     const value = valueLabel(row);
-    const numeric = state.sortKey === 'gain' ? rowMetric(row) : null;
+    const numeric = ['gain','category'].includes(state.sortKey) ? rowMetric(row) : null;
     const valueClass = numeric === null ? '' : (numeric >= 0 ? ' up' : ' down');
-    return '<button class="stock-row'+active+'" data-symbol="'+symbol+'" type="button">' +
+    return heading + '<button class="stock-row'+active+'" data-symbol="'+symbol+'" type="button">' +
       '<span class="stock-main"><span class="stock-symbol">'+rowName(row)+'</span></span>' +
       '<span class="stock-value'+valueClass+'">'+value+'</span>' +
       '</button>';
