@@ -13,3 +13,16 @@
 .page-layout .stock-row:hover{background:#242424!important}
 .page-layout .stock-row.active{background:#083508!important;color:#fff!important;box-shadow:none!important}
 .page-layout .badge{background:#161616!important;border:0!important}
+
+.page-layout{--tv-panel:#000;--tv-panel-2:#161616;--tv-hover:#242424;--tv-border:#292929;--tv-border-soft:#202020}
+.page-layout .stock-list{border:0!important;background:#000!important}
+.page-layout .filter-fields{border:0;gap:12px}
+.page-layout .select option{background:#161616;color:#d1d4dc}
+.shared-indicators{position:relative}
+.shared-indicators summary{list-style:none;cursor:pointer;color:var(--tv-muted);font-size:14px;display:flex;align-items:center;gap:10px}
+.shared-indicators summary::-webkit-details-marker{display:none}
+.shared-indicators summary::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.shared-indicators .indicator-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;z-index:40;width:230px;padding:8px;border-radius:4px}
+.shared-indicators[open] .indicator-menu{display:block}
+.shared-indicators .indicator-option{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;font-size:13px;cursor:pointer}
+.shared-indicators input{accent-color:#00d109;width:16px;height:16px}
