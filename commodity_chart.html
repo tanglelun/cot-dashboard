@@ -269,10 +269,10 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:cro
         <div class="actions" id="ranges">
           <button class="btn" data-range="63">3M</button>
           <button class="btn" data-range="126">6M</button>
-          <button class="btn" data-range="252">1Y</button>
+          <button class="btn active" data-range="252">1Y</button>
           <button class="btn" data-range="504">2Y</button>
           <button class="btn" data-range="1260">5Y</button>
-          <button class="btn active" data-range="all">All</button>
+          <button class="btn" data-range="all">All</button>
         </div>
 <details class="indicator-control shared-indicators"><summary class="btn indicator-trigger">Indicators</summary><div class="indicator-menu"><label class="indicator-option"><span>Moving Averages (MA)</span><input type="checkbox" data-chart-indicator="showMa" checked></label><label class="indicator-option"><span>Volume</span><input type="checkbox" data-chart-indicator="showVolume" checked></label><label class="indicator-option"><span>MACD</span><input type="checkbox" data-chart-indicator="showMacd" checked></label><label class="indicator-option"><span>头肩顶 / 头肩底</span><input type="checkbox" id="patternToggle"></label></div></details>
         <div class="ma-group" id="maGroup">
@@ -337,7 +337,7 @@ const state = {
   touchMode: 'idle', touchTimer: null, touchStartX: 0, touchStartY: 0, touchCurrentX: 0, touchCurrentY: 0,
   maCollapsed: true, showVolume: true, showMacd: true, showMa: params.get('ma') !== '0',
   showPatterns:false,
-  marketIndex: null, stockRows: [], activeRange: 'all',
+  marketIndex: null, stockRows: [], activeRange: '252',
   universe: params.get('universe') || 'all',
   metric: params.get('metric') || 'd',
   sortKey: normalizeSortKey(params.get('sort') || 'gain'),
@@ -1426,7 +1426,7 @@ async function loadChart(){
     calculateMacd(state.candles);
     renderHeader(data);
     setStatus('');
-    setRange(state.activeRange || 'all');
+    setRange(state.activeRange || '252');
   }catch(error){
     if(request!==chartLoadId || currentSymbol!==requestedSymbol)return;
     setStatus(error.message || 'Unable to load commodity chart data.');
