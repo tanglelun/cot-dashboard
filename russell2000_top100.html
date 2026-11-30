@@ -978,7 +978,7 @@ function commodityChartUrl(row){
   params.set('name',row.name||row.symbol);
   params.set('universe',row.category||'all');
   params.set('metric','d');
-  params.set('sort','gain');
+  params.set('sort','category');
   params.set('dir','desc');
   return 'commodity_chart.html?'+params.toString();
 }
