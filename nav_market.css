@@ -37,8 +37,13 @@
 .site-nav .nav-link.active:not(.market-trigger)::after,.nav .nav-link.active:not(.market-trigger)::after{display:none!important}
 .site-nav .market-trigger::after,.nav .market-trigger::after{display:block!important;flex:0 0 7px!important}
 
+.site-nav > .nav-search-icon,nav.nav > .nav-search-icon{
+  background:transparent!important;border-color:transparent!important;box-shadow:none!important
+}
+
 /* Keep responsive rules after the desktop normalization so they win. */
 @media(max-width:900px){
+  .site-nav:has(> .nav-search-icon),nav.nav:has(> .nav-search-icon){column-gap:4px!important}
   .site-nav,.nav{height:auto!important;min-height:58px!important;padding:10px 14px!important;gap:10px!important;flex-wrap:wrap!important}
   .site-brand,.brand{font-size:21px!important}
   .site-nav .nav-links,.nav .nav-links{display:none!important;flex:0 0 100%!important;width:100%!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important}
