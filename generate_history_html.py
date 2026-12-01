@@ -797,7 +797,7 @@ def get_commodity(comm):
 html_rows_net = ''
 html_rows_all = ''
 
-for category, comms in categories.items():
+for category, comms in sorted(categories.items(), key=lambda item: item[0] != 'Softs'):
     html_rows_net += f'<tr class="group-head"><th>{category}</th>'
     for d in dates:
         html_rows_net += f'<th>{d[5:]}</th>'
