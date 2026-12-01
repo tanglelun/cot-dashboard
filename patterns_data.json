@@ -1,396 +1,28 @@
 {
-  "updated": "2026-11-30T21:30:24.951885+00:00",
+  "updated": "2026-12-01T11:13:38.706918+00:00",
   "as_of": "2026-11-30",
   "universe_count": 2472,
-  "scanned": 2331,
+  "scanned": 2460,
   "skipped": [
-    {
-      "symbol": "ABCB",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "ABM",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "AFRI",
-      "reason": "Invalid OHLC range"
-    },
     {
       "symbol": "AKE",
       "reason": "[Errno 2] No such file or directory: '/home/runner/work/cot-dashboard/cot-dashboard/market_data/AKE.json'"
-    },
-    {
-      "symbol": "ARL",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "ARR",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "ASIC",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "AUB",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "AVNT",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "AX",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "BANC",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "BBT",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "BFH",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "BHB",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "BMI",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "BOH",
-      "reason": "Invalid OHLC range"
     },
     {
       "symbol": "BOW",
       "reason": "Missing/stale daily history"
     },
     {
-      "symbol": "BRSL",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "BY",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "CBAN",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "CBFV",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "CBNA",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "CBU",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "CHCT",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "CIX",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "CLDT",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "CNK",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "CPF",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "CSQR",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "CSR",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "CUBI",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "CVSA",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "DBD",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "DCOM",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "DEI",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "DOUG",
-      "reason": "Invalid OHLC range"
-    },
-    {
       "symbol": "DV",
       "reason": "Missing/stale daily history"
-    },
-    {
-      "symbol": "EBF",
-      "reason": "Invalid OHLC range"
     },
     {
       "symbol": "ENVXW",
       "reason": "Missing/stale daily history"
     },
     {
-      "symbol": "EPRT",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "EQBK",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "ESP",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "EXR",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "FBK",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "FC",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "FCF",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "FCPT",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "FOA",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "FVR",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "GEHC",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "GPN",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "GRBK",
-      "reason": "Invalid OHLC range"
-    },
-    {
       "symbol": "GTXI",
       "reason": "[Errno 2] No such file or directory: '/home/runner/work/cot-dashboard/cot-dashboard/market_data/GTXI.json'"
-    },
-    {
-      "symbol": "HASI",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "HBB",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "HCI",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "HG",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "HIPO",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "HMN",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "HNI",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "HOG",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "HOV",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "HZN",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "IDT",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "IIPR",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "INVX",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "IVT",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "KNTK",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "KREF",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "KWR",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "LADR",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "LDI",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "MCB",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "MCS",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "MD",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "MEC",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "MHO",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "MLR",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "MPTI",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "MSGE",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "MTB",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "MWA",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "NBHC",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "NGS",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "NGVC",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "NGVT",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "NIC",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "NNI",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "NPK",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "NSP",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "OBMT",
-      "reason": "Missing/stale daily history"
-    },
-    {
-      "symbol": "ODC",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "OLP",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "OOMA",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "OPLN",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "OPTU",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "OTIS",
-      "reason": "Invalid OHLC range"
     },
     {
       "symbol": "P5N994",
@@ -401,143 +33,15 @@
       "reason": "[Errno 2] No such file or directory: '/home/runner/work/cot-dashboard/cot-dashboard/market_data/PDLI.json'"
     },
     {
-      "symbol": "PFS",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "POR",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "PRK",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "PRSU",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "QUAD",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "RDN",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "REA",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "RH",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "RHP",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "RM",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "ROK",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "RWT",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "RXO",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "SBSI",
-      "reason": "Invalid OHLC range"
-    },
-    {
       "symbol": "SBT",
       "reason": "[Errno 2] No such file or directory: '/home/runner/work/cot-dashboard/cot-dashboard/market_data/SBT.json'"
-    },
-    {
-      "symbol": "SEG",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "SI",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "SPIR",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "SRI",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "SSTK",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "SXC",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "SYF",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "TCI",
-      "reason": "Invalid OHLC range"
     },
     {
       "symbol": "THRD",
       "reason": "[Errno 2] No such file or directory: '/home/runner/work/cot-dashboard/cot-dashboard/market_data/THRD.json'"
     },
     {
-      "symbol": "TJX",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "TNC",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "TRNS",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "TRTX",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "UBER",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "UCB",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "V",
-      "reason": "Invalid OHLC range"
-    },
-    {
       "symbol": "VABK",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "VEL",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "VPG",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "VRRM",
       "reason": "Invalid OHLC range"
     },
     {
@@ -547,51 +51,31 @@
     {
       "symbol": "VYLR",
       "reason": "Missing/stale daily history"
-    },
-    {
-      "symbol": "WHK",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "WLY",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "WNEB",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "ZD",
-      "reason": "Invalid OHLC range"
-    },
-    {
-      "symbol": "ZWS",
-      "reason": "Invalid OHLC range"
     }
   ],
   "constituents": {
     "sp500": {
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "source": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv",
       "label": "S&P 500",
       "count": 503,
-      "scanned": 492,
+      "scanned": 502,
       "proxy": false
     },
     "nasdaq100": {
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "source": "https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies",
       "label": "Nasdaq 100",
       "count": 101,
-      "scanned": 100,
+      "scanned": 101,
       "proxy": false
     },
     "russell2000": {
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "source": "https://www.ishares.com/us/products/239710/ishares-russell-2000-etf/latest-holdings.csv",
       "label": "Russell 2000 (IWM近似)",
       "count": 1954,
-      "scanned": 1824,
+      "scanned": 1943,
       "proxy": true,
       "source_as_of": "2026-11-27",
       "excluded_equity_holdings": 10
@@ -616,7 +100,7 @@
       "has_breakout": true,
       "volume_state": "expanded",
       "status": "confirmed",
-      "volume_ratio": 1.55,
+      "volume_ratio": 1.56,
       "as_of": "2026-11-30",
       "price": 241.56,
       "neckline": 244.138,
@@ -1998,6 +1482,222 @@
       ]
     },
     {
+      "symbol": "BOH",
+      "name": "BANK OF HAWAII",
+      "sector": "Financials",
+      "indexes": [
+        "Russell 2000 (IWM近似)"
+      ],
+      "kind": "bottom",
+      "structure": "clear",
+      "structure_notes": [],
+      "has_breakout": false,
+      "status": "candidate",
+      "volume_state": "not_applicable",
+      "volume_ratio": null,
+      "as_of": "2026-11-30",
+      "price": 66.23,
+      "neckline": 71.2,
+      "neck_start": 71.2,
+      "neck_end": 71.2,
+      "distance_pct": -6.98,
+      "second_extreme": "2026-11-20",
+      "detected_on": "2026-11-30",
+      "breakout_date": null,
+      "price_breakout_on": null,
+      "points": [
+        {
+          "date": "2026-10-14",
+          "price": 65.8,
+          "offset": 10
+        },
+        {
+          "date": "2026-11-04",
+          "price": 71.2,
+          "offset": 25
+        },
+        {
+          "date": "2026-11-20",
+          "price": 65.69,
+          "offset": 37
+        }
+      ],
+      "chart": [
+        {
+          "date": "2026-09-30",
+          "close": 68.92
+        },
+        {
+          "date": "2026-10-01",
+          "close": 68.72
+        },
+        {
+          "date": "2026-10-02",
+          "close": 69.28
+        },
+        {
+          "date": "2026-10-05",
+          "close": 68.03
+        },
+        {
+          "date": "2026-10-06",
+          "close": 67.3
+        },
+        {
+          "date": "2026-10-07",
+          "close": 66.4
+        },
+        {
+          "date": "2026-10-08",
+          "close": 67.71
+        },
+        {
+          "date": "2026-10-09",
+          "close": 66.81
+        },
+        {
+          "date": "2026-10-12",
+          "close": 67.05
+        },
+        {
+          "date": "2026-10-13",
+          "close": 66.26
+        },
+        {
+          "date": "2026-10-14",
+          "close": 65.8
+        },
+        {
+          "date": "2026-10-15",
+          "close": 67.19
+        },
+        {
+          "date": "2026-10-16",
+          "close": 67.23
+        },
+        {
+          "date": "2026-10-19",
+          "close": 67.31
+        },
+        {
+          "date": "2026-10-20",
+          "close": 68.64
+        },
+        {
+          "date": "2026-10-21",
+          "close": 68.94
+        },
+        {
+          "date": "2026-10-22",
+          "close": 70.26
+        },
+        {
+          "date": "2026-10-23",
+          "close": 70.6
+        },
+        {
+          "date": "2026-10-26",
+          "close": 70.53
+        },
+        {
+          "date": "2026-10-27",
+          "close": 70.03
+        },
+        {
+          "date": "2026-10-28",
+          "close": 69.42
+        },
+        {
+          "date": "2026-10-29",
+          "close": 70.61
+        },
+        {
+          "date": "2026-10-30",
+          "close": 69.77
+        },
+        {
+          "date": "2026-11-02",
+          "close": 71.19
+        },
+        {
+          "date": "2026-11-03",
+          "close": 70.23
+        },
+        {
+          "date": "2026-11-04",
+          "close": 71.2
+        },
+        {
+          "date": "2026-11-05",
+          "close": 69.94
+        },
+        {
+          "date": "2026-11-06",
+          "close": 69.64
+        },
+        {
+          "date": "2026-11-09",
+          "close": 70.64
+        },
+        {
+          "date": "2026-11-10",
+          "close": 70.46
+        },
+        {
+          "date": "2026-11-11",
+          "close": 69.8
+        },
+        {
+          "date": "2026-11-12",
+          "close": 69.51
+        },
+        {
+          "date": "2026-11-13",
+          "close": 69.47
+        },
+        {
+          "date": "2026-11-16",
+          "close": 69.43
+        },
+        {
+          "date": "2026-11-17",
+          "close": 68.22
+        },
+        {
+          "date": "2026-11-18",
+          "close": 68.23
+        },
+        {
+          "date": "2026-11-19",
+          "close": 66.94
+        },
+        {
+          "date": "2026-11-20",
+          "close": 65.69
+        },
+        {
+          "date": "2026-11-23",
+          "close": 67.39
+        },
+        {
+          "date": "2026-11-24",
+          "close": 67.35
+        },
+        {
+          "date": "2026-11-25",
+          "close": 67.23
+        },
+        {
+          "date": "2026-11-27",
+          "close": 67.49
+        },
+        {
+          "date": "2026-11-30",
+          "close": 66.23
+        }
+      ]
+    },
+    {
       "symbol": "CCB",
       "name": "COASTAL FINANCIAL CORP",
       "sector": "Financials",
@@ -2666,7 +2366,7 @@
       "has_breakout": true,
       "status": "breakout",
       "volume_state": "not_expanded",
-      "volume_ratio": 0.91,
+      "volume_ratio": 0.92,
       "as_of": "2026-11-30",
       "price": 17.26,
       "neckline": 16.8,
@@ -12959,6 +12659,222 @@
       ]
     },
     {
+      "symbol": "FBK",
+      "name": "FB FINANCIAL",
+      "sector": "Financials",
+      "indexes": [
+        "Russell 2000 (IWM近似)"
+      ],
+      "kind": "bottom",
+      "structure": "clear",
+      "structure_notes": [],
+      "has_breakout": false,
+      "status": "candidate",
+      "volume_state": "not_applicable",
+      "volume_ratio": null,
+      "as_of": "2026-11-30",
+      "price": 52.0,
+      "neckline": 55.71,
+      "neck_start": 55.71,
+      "neck_end": 55.71,
+      "distance_pct": -6.66,
+      "second_extreme": "2026-11-20",
+      "detected_on": "2026-11-25",
+      "breakout_date": null,
+      "price_breakout_on": null,
+      "points": [
+        {
+          "date": "2026-10-14",
+          "price": 50.38,
+          "offset": 10
+        },
+        {
+          "date": "2026-11-04",
+          "price": 55.71,
+          "offset": 25
+        },
+        {
+          "date": "2026-11-20",
+          "price": 51.07,
+          "offset": 37
+        }
+      ],
+      "chart": [
+        {
+          "date": "2026-09-30",
+          "close": 51.7
+        },
+        {
+          "date": "2026-10-01",
+          "close": 52.09
+        },
+        {
+          "date": "2026-10-02",
+          "close": 53.42
+        },
+        {
+          "date": "2026-10-05",
+          "close": 52.58
+        },
+        {
+          "date": "2026-10-06",
+          "close": 52.66
+        },
+        {
+          "date": "2026-10-07",
+          "close": 52.26
+        },
+        {
+          "date": "2026-10-08",
+          "close": 52.91
+        },
+        {
+          "date": "2026-10-09",
+          "close": 52.65
+        },
+        {
+          "date": "2026-10-12",
+          "close": 52.95
+        },
+        {
+          "date": "2026-10-13",
+          "close": 50.72
+        },
+        {
+          "date": "2026-10-14",
+          "close": 50.38
+        },
+        {
+          "date": "2026-10-15",
+          "close": 51.48
+        },
+        {
+          "date": "2026-10-16",
+          "close": 51.54
+        },
+        {
+          "date": "2026-10-19",
+          "close": 51.58
+        },
+        {
+          "date": "2026-10-20",
+          "close": 52.25
+        },
+        {
+          "date": "2026-10-21",
+          "close": 52.1
+        },
+        {
+          "date": "2026-10-22",
+          "close": 53.62
+        },
+        {
+          "date": "2026-10-23",
+          "close": 53.46
+        },
+        {
+          "date": "2026-10-26",
+          "close": 53.67
+        },
+        {
+          "date": "2026-10-27",
+          "close": 53.47
+        },
+        {
+          "date": "2026-10-28",
+          "close": 52.94
+        },
+        {
+          "date": "2026-10-29",
+          "close": 53.69
+        },
+        {
+          "date": "2026-10-30",
+          "close": 53.57
+        },
+        {
+          "date": "2026-11-02",
+          "close": 54.97
+        },
+        {
+          "date": "2026-11-03",
+          "close": 54.77
+        },
+        {
+          "date": "2026-11-04",
+          "close": 55.71
+        },
+        {
+          "date": "2026-11-05",
+          "close": 54.27
+        },
+        {
+          "date": "2026-11-06",
+          "close": 54.17
+        },
+        {
+          "date": "2026-11-09",
+          "close": 55.1
+        },
+        {
+          "date": "2026-11-10",
+          "close": 54.9
+        },
+        {
+          "date": "2026-11-11",
+          "close": 54.9
+        },
+        {
+          "date": "2026-11-12",
+          "close": 54.53
+        },
+        {
+          "date": "2026-11-13",
+          "close": 54.63
+        },
+        {
+          "date": "2026-11-16",
+          "close": 54.04
+        },
+        {
+          "date": "2026-11-17",
+          "close": 53.17
+        },
+        {
+          "date": "2026-11-18",
+          "close": 53.0
+        },
+        {
+          "date": "2026-11-19",
+          "close": 51.95
+        },
+        {
+          "date": "2026-11-20",
+          "close": 51.07
+        },
+        {
+          "date": "2026-11-23",
+          "close": 52.15
+        },
+        {
+          "date": "2026-11-24",
+          "close": 52.38
+        },
+        {
+          "date": "2026-11-25",
+          "close": 52.52
+        },
+        {
+          "date": "2026-11-27",
+          "close": 52.82
+        },
+        {
+          "date": "2026-11-30",
+          "close": 52.0
+        }
+      ]
+    },
+    {
       "symbol": "FFBC",
       "name": "FIRST FINANCIAL BANCORP",
       "sector": "Financials",
@@ -13503,6 +13419,210 @@
         {
           "date": "2026-11-30",
           "close": 25.83
+        }
+      ]
+    },
+    {
+      "symbol": "HOV",
+      "name": "HOVNANIAN ENTERPRISES CLASS A",
+      "sector": "Consumer Discretionary",
+      "indexes": [
+        "Russell 2000 (IWM近似)"
+      ],
+      "kind": "bottom",
+      "structure": "clear",
+      "structure_notes": [],
+      "has_breakout": false,
+      "status": "candidate",
+      "volume_state": "not_applicable",
+      "volume_ratio": null,
+      "as_of": "2026-11-30",
+      "price": 89.88,
+      "neckline": 110.55,
+      "neck_start": 110.55,
+      "neck_end": 110.55,
+      "distance_pct": -18.7,
+      "second_extreme": "2026-11-20",
+      "detected_on": "2026-11-25",
+      "breakout_date": null,
+      "price_breakout_on": null,
+      "points": [
+        {
+          "date": "2026-10-19",
+          "price": 90.75,
+          "offset": 10
+        },
+        {
+          "date": "2026-11-04",
+          "price": 110.55,
+          "offset": 22
+        },
+        {
+          "date": "2026-11-20",
+          "price": 89.1,
+          "offset": 34
+        }
+      ],
+      "chart": [
+        {
+          "date": "2026-10-05",
+          "close": 111.69
+        },
+        {
+          "date": "2026-10-06",
+          "close": 114.58
+        },
+        {
+          "date": "2026-10-07",
+          "close": 111.26
+        },
+        {
+          "date": "2026-10-08",
+          "close": 110.0
+        },
+        {
+          "date": "2026-10-09",
+          "close": 105.8
+        },
+        {
+          "date": "2026-10-12",
+          "close": 103.56
+        },
+        {
+          "date": "2026-10-13",
+          "close": 104.01
+        },
+        {
+          "date": "2026-10-14",
+          "close": 95.63
+        },
+        {
+          "date": "2026-10-15",
+          "close": 100.93
+        },
+        {
+          "date": "2026-10-16",
+          "close": 97.27
+        },
+        {
+          "date": "2026-10-19",
+          "close": 90.75
+        },
+        {
+          "date": "2026-10-20",
+          "close": 95.18
+        },
+        {
+          "date": "2026-10-21",
+          "close": 92.2
+        },
+        {
+          "date": "2026-10-22",
+          "close": 101.29
+        },
+        {
+          "date": "2026-10-23",
+          "close": 101.27
+        },
+        {
+          "date": "2026-10-26",
+          "close": 98.96
+        },
+        {
+          "date": "2026-10-27",
+          "close": 102.0
+        },
+        {
+          "date": "2026-10-28",
+          "close": 101.54
+        },
+        {
+          "date": "2026-10-29",
+          "close": 102.45
+        },
+        {
+          "date": "2026-10-30",
+          "close": 99.41
+        },
+        {
+          "date": "2026-11-02",
+          "close": 104.92
+        },
+        {
+          "date": "2026-11-03",
+          "close": 101.37
+        },
+        {
+          "date": "2026-11-04",
+          "close": 110.55
+        },
+        {
+          "date": "2026-11-05",
+          "close": 104.83
+        },
+        {
+          "date": "2026-11-06",
+          "close": 101.46
+        },
+        {
+          "date": "2026-11-09",
+          "close": 105.37
+        },
+        {
+          "date": "2026-11-10",
+          "close": 99.7
+        },
+        {
+          "date": "2026-11-11",
+          "close": 98.01
+        },
+        {
+          "date": "2026-11-12",
+          "close": 95.33
+        },
+        {
+          "date": "2026-11-13",
+          "close": 94.19
+        },
+        {
+          "date": "2026-11-16",
+          "close": 92.35
+        },
+        {
+          "date": "2026-11-17",
+          "close": 90.72
+        },
+        {
+          "date": "2026-11-18",
+          "close": 92.81
+        },
+        {
+          "date": "2026-11-19",
+          "close": 89.44
+        },
+        {
+          "date": "2026-11-20",
+          "close": 89.1
+        },
+        {
+          "date": "2026-11-23",
+          "close": 91.18
+        },
+        {
+          "date": "2026-11-24",
+          "close": 94.12
+        },
+        {
+          "date": "2026-11-25",
+          "close": 95.86
+        },
+        {
+          "date": "2026-11-27",
+          "close": 96.29
+        },
+        {
+          "date": "2026-11-30",
+          "close": 89.88
         }
       ]
     },
@@ -21071,6 +21191,318 @@
       ]
     },
     {
+      "symbol": "MSGE",
+      "name": "MADISON SQUARE GARDEN ENTERTAINMEN",
+      "sector": "Communication",
+      "indexes": [
+        "Russell 2000 (IWM近似)"
+      ],
+      "kind": "bottom",
+      "structure": "clear",
+      "structure_notes": [],
+      "has_breakout": true,
+      "status": "confirmed",
+      "volume_state": "expanded",
+      "volume_ratio": 1.36,
+      "as_of": "2026-11-30",
+      "price": 82.14,
+      "neckline": 82.0,
+      "neck_start": 82.0,
+      "neck_end": 82.0,
+      "distance_pct": 0.17,
+      "second_extreme": "2026-11-05",
+      "detected_on": "2026-11-17",
+      "breakout_date": "2026-11-23",
+      "price_breakout_on": "2026-11-23",
+      "points": [
+        {
+          "date": "2026-09-10",
+          "price": 75.75,
+          "offset": 10
+        },
+        {
+          "date": "2026-10-07",
+          "price": 82.0,
+          "offset": 29
+        },
+        {
+          "date": "2026-11-05",
+          "price": 75.4,
+          "offset": 50
+        }
+      ],
+      "chart": [
+        {
+          "date": "2026-08-26",
+          "close": 79.49
+        },
+        {
+          "date": "2026-08-27",
+          "close": 78.15
+        },
+        {
+          "date": "2026-08-28",
+          "close": 78.3
+        },
+        {
+          "date": "2026-08-31",
+          "close": 77.69
+        },
+        {
+          "date": "2026-09-01",
+          "close": 77.04
+        },
+        {
+          "date": "2026-09-02",
+          "close": 77.09
+        },
+        {
+          "date": "2026-09-03",
+          "close": 77.8
+        },
+        {
+          "date": "2026-09-04",
+          "close": 77.41
+        },
+        {
+          "date": "2026-09-08",
+          "close": 76.75
+        },
+        {
+          "date": "2026-09-09",
+          "close": 76.3
+        },
+        {
+          "date": "2026-09-10",
+          "close": 75.75
+        },
+        {
+          "date": "2026-09-11",
+          "close": 79.19
+        },
+        {
+          "date": "2026-09-14",
+          "close": 80.39
+        },
+        {
+          "date": "2026-09-15",
+          "close": 80.89
+        },
+        {
+          "date": "2026-09-16",
+          "close": 79.31
+        },
+        {
+          "date": "2026-09-17",
+          "close": 77.18
+        },
+        {
+          "date": "2026-09-18",
+          "close": 79.02
+        },
+        {
+          "date": "2026-09-21",
+          "close": 81.2
+        },
+        {
+          "date": "2026-09-22",
+          "close": 80.17
+        },
+        {
+          "date": "2026-09-23",
+          "close": 78.49
+        },
+        {
+          "date": "2026-09-24",
+          "close": 79.22
+        },
+        {
+          "date": "2026-09-25",
+          "close": 79.09
+        },
+        {
+          "date": "2026-09-28",
+          "close": 81.77
+        },
+        {
+          "date": "2026-09-29",
+          "close": 81.65
+        },
+        {
+          "date": "2026-09-30",
+          "close": 80.11
+        },
+        {
+          "date": "2026-10-01",
+          "close": 80.05
+        },
+        {
+          "date": "2026-10-02",
+          "close": 79.87
+        },
+        {
+          "date": "2026-10-05",
+          "close": 80.01
+        },
+        {
+          "date": "2026-10-06",
+          "close": 79.99
+        },
+        {
+          "date": "2026-10-07",
+          "close": 82.0
+        },
+        {
+          "date": "2026-10-08",
+          "close": 81.66
+        },
+        {
+          "date": "2026-10-09",
+          "close": 80.84
+        },
+        {
+          "date": "2026-10-12",
+          "close": 79.78
+        },
+        {
+          "date": "2026-10-13",
+          "close": 80.2
+        },
+        {
+          "date": "2026-10-14",
+          "close": 79.11
+        },
+        {
+          "date": "2026-10-15",
+          "close": 79.72
+        },
+        {
+          "date": "2026-10-16",
+          "close": 77.76
+        },
+        {
+          "date": "2026-10-19",
+          "close": 77.54
+        },
+        {
+          "date": "2026-10-20",
+          "close": 80.68
+        },
+        {
+          "date": "2026-10-21",
+          "close": 80.33
+        },
+        {
+          "date": "2026-10-22",
+          "close": 78.41
+        },
+        {
+          "date": "2026-10-23",
+          "close": 77.81
+        },
+        {
+          "date": "2026-10-26",
+          "close": 76.67
+        },
+        {
+          "date": "2026-10-27",
+          "close": 78.78
+        },
+        {
+          "date": "2026-10-28",
+          "close": 79.05
+        },
+        {
+          "date": "2026-10-29",
+          "close": 81.08
+        },
+        {
+          "date": "2026-10-30",
+          "close": 80.35
+        },
+        {
+          "date": "2026-11-02",
+          "close": 79.4
+        },
+        {
+          "date": "2026-11-03",
+          "close": 79.5
+        },
+        {
+          "date": "2026-11-04",
+          "close": 78.73
+        },
+        {
+          "date": "2026-11-05",
+          "close": 75.4
+        },
+        {
+          "date": "2026-11-06",
+          "close": 77.06
+        },
+        {
+          "date": "2026-11-09",
+          "close": 80.29
+        },
+        {
+          "date": "2026-11-10",
+          "close": 78.87
+        },
+        {
+          "date": "2026-11-11",
+          "close": 79.79
+        },
+        {
+          "date": "2026-11-12",
+          "close": 78.8
+        },
+        {
+          "date": "2026-11-13",
+          "close": 79.49
+        },
+        {
+          "date": "2026-11-16",
+          "close": 79.91
+        },
+        {
+          "date": "2026-11-17",
+          "close": 79.82
+        },
+        {
+          "date": "2026-11-18",
+          "close": 80.62
+        },
+        {
+          "date": "2026-11-19",
+          "close": 79.79
+        },
+        {
+          "date": "2026-11-20",
+          "close": 77.87
+        },
+        {
+          "date": "2026-11-23",
+          "close": 83.15
+        },
+        {
+          "date": "2026-11-24",
+          "close": 83.63
+        },
+        {
+          "date": "2026-11-25",
+          "close": 83.3
+        },
+        {
+          "date": "2026-11-27",
+          "close": 82.82
+        },
+        {
+          "date": "2026-11-30",
+          "close": 82.14
+        }
+      ]
+    },
+    {
       "symbol": "PNW",
       "name": "Pinnacle West Capital",
       "sector": "Utilities",
@@ -23115,6 +23547,198 @@
         {
           "date": "2026-11-30",
           "close": 4.61
+        }
+      ]
+    },
+    {
+      "symbol": "HIPO",
+      "name": "HIPPO HOLDINGS",
+      "sector": "Financials",
+      "indexes": [
+        "Russell 2000 (IWM近似)"
+      ],
+      "kind": "top",
+      "structure": "clear",
+      "structure_notes": [],
+      "has_breakout": false,
+      "status": "candidate",
+      "volume_state": "not_applicable",
+      "volume_ratio": null,
+      "as_of": "2026-11-30",
+      "price": 36.12,
+      "neckline": 34.79,
+      "neck_start": 34.79,
+      "neck_end": 34.79,
+      "distance_pct": 3.82,
+      "second_extreme": "2026-11-16",
+      "detected_on": "2026-11-19",
+      "breakout_date": null,
+      "price_breakout_on": null,
+      "points": [
+        {
+          "date": "2026-10-22",
+          "price": 38.58,
+          "offset": 10
+        },
+        {
+          "date": "2026-11-05",
+          "price": 34.79,
+          "offset": 20
+        },
+        {
+          "date": "2026-11-16",
+          "price": 37.92,
+          "offset": 27
+        }
+      ],
+      "chart": [
+        {
+          "date": "2026-10-08",
+          "close": 34.21
+        },
+        {
+          "date": "2026-10-09",
+          "close": 33.97
+        },
+        {
+          "date": "2026-10-12",
+          "close": 34.31
+        },
+        {
+          "date": "2026-10-13",
+          "close": 34.35
+        },
+        {
+          "date": "2026-10-14",
+          "close": 34.39
+        },
+        {
+          "date": "2026-10-15",
+          "close": 35.26
+        },
+        {
+          "date": "2026-10-16",
+          "close": 35.28
+        },
+        {
+          "date": "2026-10-19",
+          "close": 35.5
+        },
+        {
+          "date": "2026-10-20",
+          "close": 37.33
+        },
+        {
+          "date": "2026-10-21",
+          "close": 38.39
+        },
+        {
+          "date": "2026-10-22",
+          "close": 38.58
+        },
+        {
+          "date": "2026-10-23",
+          "close": 38.44
+        },
+        {
+          "date": "2026-10-26",
+          "close": 38.55
+        },
+        {
+          "date": "2026-10-27",
+          "close": 38.3
+        },
+        {
+          "date": "2026-10-28",
+          "close": 37.71
+        },
+        {
+          "date": "2026-10-29",
+          "close": 37.16
+        },
+        {
+          "date": "2026-10-30",
+          "close": 36.63
+        },
+        {
+          "date": "2026-11-02",
+          "close": 35.7
+        },
+        {
+          "date": "2026-11-03",
+          "close": 35.03
+        },
+        {
+          "date": "2026-11-04",
+          "close": 35.88
+        },
+        {
+          "date": "2026-11-05",
+          "close": 34.79
+        },
+        {
+          "date": "2026-11-06",
+          "close": 34.89
+        },
+        {
+          "date": "2026-11-09",
+          "close": 36.07
+        },
+        {
+          "date": "2026-11-10",
+          "close": 36.29
+        },
+        {
+          "date": "2026-11-11",
+          "close": 36.61
+        },
+        {
+          "date": "2026-11-12",
+          "close": 36.96
+        },
+        {
+          "date": "2026-11-13",
+          "close": 37.21
+        },
+        {
+          "date": "2026-11-16",
+          "close": 37.92
+        },
+        {
+          "date": "2026-11-17",
+          "close": 37.9
+        },
+        {
+          "date": "2026-11-18",
+          "close": 36.83
+        },
+        {
+          "date": "2026-11-19",
+          "close": 36.56
+        },
+        {
+          "date": "2026-11-20",
+          "close": 35.67
+        },
+        {
+          "date": "2026-11-23",
+          "close": 37.11
+        },
+        {
+          "date": "2026-11-24",
+          "close": 36.79
+        },
+        {
+          "date": "2026-11-25",
+          "close": 36.07
+        },
+        {
+          "date": "2026-11-27",
+          "close": 36.44
+        },
+        {
+          "date": "2026-11-30",
+          "close": 36.12
         }
       ]
     },
@@ -25985,6 +26609,310 @@
         {
           "date": "2026-11-30",
           "close": 687.07
+        }
+      ]
+    },
+    {
+      "symbol": "CSR",
+      "name": "CENTERSPACE",
+      "sector": "Real Estate",
+      "indexes": [
+        "Russell 2000 (IWM近似)"
+      ],
+      "kind": "top",
+      "structure": "clear",
+      "structure_notes": [],
+      "has_breakout": false,
+      "status": "candidate",
+      "volume_state": "not_applicable",
+      "volume_ratio": null,
+      "as_of": "2026-11-30",
+      "price": 56.21,
+      "neckline": 54.35,
+      "neck_start": 54.35,
+      "neck_end": 54.35,
+      "distance_pct": 3.42,
+      "second_extreme": "2026-11-04",
+      "detected_on": "2026-11-16",
+      "breakout_date": null,
+      "price_breakout_on": null,
+      "points": [
+        {
+          "date": "2026-09-14",
+          "price": 58.62,
+          "offset": 10
+        },
+        {
+          "date": "2026-10-01",
+          "price": 54.35,
+          "offset": 23
+        },
+        {
+          "date": "2026-11-04",
+          "price": 59.57,
+          "offset": 47
+        }
+      ],
+      "chart": [
+        {
+          "date": "2026-08-28",
+          "close": 52.48
+        },
+        {
+          "date": "2026-08-31",
+          "close": 52.49
+        },
+        {
+          "date": "2026-09-01",
+          "close": 52.39
+        },
+        {
+          "date": "2026-09-02",
+          "close": 52.78
+        },
+        {
+          "date": "2026-09-03",
+          "close": 52.39
+        },
+        {
+          "date": "2026-09-04",
+          "close": 52.9
+        },
+        {
+          "date": "2026-09-08",
+          "close": 52.71
+        },
+        {
+          "date": "2026-09-09",
+          "close": 57.36
+        },
+        {
+          "date": "2026-09-10",
+          "close": 57.69
+        },
+        {
+          "date": "2026-09-11",
+          "close": 58.29
+        },
+        {
+          "date": "2026-09-14",
+          "close": 58.62
+        },
+        {
+          "date": "2026-09-15",
+          "close": 57.87
+        },
+        {
+          "date": "2026-09-16",
+          "close": 56.83
+        },
+        {
+          "date": "2026-09-17",
+          "close": 56.84
+        },
+        {
+          "date": "2026-09-18",
+          "close": 56.0
+        },
+        {
+          "date": "2026-09-21",
+          "close": 55.37
+        },
+        {
+          "date": "2026-09-22",
+          "close": 55.94
+        },
+        {
+          "date": "2026-09-23",
+          "close": 55.08
+        },
+        {
+          "date": "2026-09-24",
+          "close": 55.17
+        },
+        {
+          "date": "2026-09-25",
+          "close": 55.29
+        },
+        {
+          "date": "2026-09-28",
+          "close": 55.67
+        },
+        {
+          "date": "2026-09-29",
+          "close": 55.13
+        },
+        {
+          "date": "2026-09-30",
+          "close": 54.4
+        },
+        {
+          "date": "2026-10-01",
+          "close": 54.35
+        },
+        {
+          "date": "2026-10-02",
+          "close": 54.5
+        },
+        {
+          "date": "2026-10-05",
+          "close": 55.18
+        },
+        {
+          "date": "2026-10-06",
+          "close": 55.45
+        },
+        {
+          "date": "2026-10-07",
+          "close": 54.42
+        },
+        {
+          "date": "2026-10-08",
+          "close": 54.91
+        },
+        {
+          "date": "2026-10-09",
+          "close": 55.88
+        },
+        {
+          "date": "2026-10-12",
+          "close": 56.23
+        },
+        {
+          "date": "2026-10-13",
+          "close": 56.01
+        },
+        {
+          "date": "2026-10-14",
+          "close": 55.47
+        },
+        {
+          "date": "2026-10-15",
+          "close": 55.88
+        },
+        {
+          "date": "2026-10-16",
+          "close": 56.04
+        },
+        {
+          "date": "2026-10-19",
+          "close": 54.87
+        },
+        {
+          "date": "2026-10-20",
+          "close": 56.12
+        },
+        {
+          "date": "2026-10-21",
+          "close": 56.17
+        },
+        {
+          "date": "2026-10-22",
+          "close": 57.45
+        },
+        {
+          "date": "2026-10-23",
+          "close": 56.97
+        },
+        {
+          "date": "2026-10-26",
+          "close": 56.94
+        },
+        {
+          "date": "2026-10-27",
+          "close": 56.61
+        },
+        {
+          "date": "2026-10-28",
+          "close": 56.46
+        },
+        {
+          "date": "2026-10-29",
+          "close": 58.73
+        },
+        {
+          "date": "2026-10-30",
+          "close": 58.44
+        },
+        {
+          "date": "2026-11-02",
+          "close": 59.17
+        },
+        {
+          "date": "2026-11-03",
+          "close": 57.26
+        },
+        {
+          "date": "2026-11-04",
+          "close": 59.57
+        },
+        {
+          "date": "2026-11-05",
+          "close": 58.45
+        },
+        {
+          "date": "2026-11-06",
+          "close": 57.22
+        },
+        {
+          "date": "2026-11-09",
+          "close": 57.51
+        },
+        {
+          "date": "2026-11-10",
+          "close": 57.17
+        },
+        {
+          "date": "2026-11-11",
+          "close": 56.86
+        },
+        {
+          "date": "2026-11-12",
+          "close": 56.24
+        },
+        {
+          "date": "2026-11-13",
+          "close": 56.94
+        },
+        {
+          "date": "2026-11-16",
+          "close": 56.6
+        },
+        {
+          "date": "2026-11-17",
+          "close": 55.97
+        },
+        {
+          "date": "2026-11-18",
+          "close": 56.12
+        },
+        {
+          "date": "2026-11-19",
+          "close": 54.85
+        },
+        {
+          "date": "2026-11-20",
+          "close": 54.9
+        },
+        {
+          "date": "2026-11-23",
+          "close": 55.25
+        },
+        {
+          "date": "2026-11-24",
+          "close": 56.21
+        },
+        {
+          "date": "2026-11-25",
+          "close": 56.88
+        },
+        {
+          "date": "2026-11-27",
+          "close": 56.78
+        },
+        {
+          "date": "2026-11-30",
+          "close": 56.21
         }
       ]
     },
@@ -28965,6 +29893,526 @@
       ]
     },
     {
+      "symbol": "TCI",
+      "name": "TRANSCONTINENTAL REALTY INVESTORS",
+      "sector": "Real Estate",
+      "indexes": [
+        "Russell 2000 (IWM近似)"
+      ],
+      "kind": "top",
+      "structure": "clear",
+      "structure_notes": [],
+      "has_breakout": false,
+      "status": "candidate",
+      "volume_state": "not_applicable",
+      "volume_ratio": null,
+      "as_of": "2026-11-30",
+      "price": 45.57,
+      "neckline": 35.38,
+      "neck_start": 35.38,
+      "neck_end": 35.38,
+      "distance_pct": 28.8,
+      "second_extreme": "2026-11-02",
+      "detected_on": "2026-11-12",
+      "breakout_date": null,
+      "price_breakout_on": null,
+      "points": [
+        {
+          "date": "2026-06-26",
+          "price": 49.85,
+          "offset": 10
+        },
+        {
+          "date": "2026-08-17",
+          "price": 35.38,
+          "offset": 45
+        },
+        {
+          "date": "2026-11-02",
+          "price": 50.86,
+          "offset": 99
+        }
+      ],
+      "chart": [
+        {
+          "date": "2026-06-11",
+          "close": 39.09
+        },
+        {
+          "date": "2026-06-12",
+          "close": 41.47
+        },
+        {
+          "date": "2026-06-15",
+          "close": 38.47
+        },
+        {
+          "date": "2026-06-16",
+          "close": 37.63
+        },
+        {
+          "date": "2026-06-17",
+          "close": 36.34
+        },
+        {
+          "date": "2026-06-18",
+          "close": 39.29
+        },
+        {
+          "date": "2026-06-22",
+          "close": 40.18
+        },
+        {
+          "date": "2026-06-23",
+          "close": 40.51
+        },
+        {
+          "date": "2026-06-24",
+          "close": 41.49
+        },
+        {
+          "date": "2026-06-25",
+          "close": 41.66
+        },
+        {
+          "date": "2026-06-26",
+          "close": 49.85
+        },
+        {
+          "date": "2026-06-29",
+          "close": 47.5
+        },
+        {
+          "date": "2026-06-30",
+          "close": 45.99
+        },
+        {
+          "date": "2026-07-01",
+          "close": 48.5
+        },
+        {
+          "date": "2026-07-02",
+          "close": 48.47
+        },
+        {
+          "date": "2026-07-06",
+          "close": 46.35
+        },
+        {
+          "date": "2026-07-07",
+          "close": 45.48
+        },
+        {
+          "date": "2026-07-08",
+          "close": 45.82
+        },
+        {
+          "date": "2026-07-09",
+          "close": 46.64
+        },
+        {
+          "date": "2026-07-10",
+          "close": 44.97
+        },
+        {
+          "date": "2026-07-13",
+          "close": 44.68
+        },
+        {
+          "date": "2026-07-14",
+          "close": 44.37
+        },
+        {
+          "date": "2026-07-15",
+          "close": 44.72
+        },
+        {
+          "date": "2026-07-16",
+          "close": 45.0
+        },
+        {
+          "date": "2026-07-17",
+          "close": 45.61
+        },
+        {
+          "date": "2026-07-20",
+          "close": 43.34
+        },
+        {
+          "date": "2026-07-21",
+          "close": 42.56
+        },
+        {
+          "date": "2026-07-22",
+          "close": 41.09
+        },
+        {
+          "date": "2026-07-23",
+          "close": 40.41
+        },
+        {
+          "date": "2026-07-24",
+          "close": 41.18
+        },
+        {
+          "date": "2026-07-27",
+          "close": 43.2
+        },
+        {
+          "date": "2026-07-28",
+          "close": 42.55
+        },
+        {
+          "date": "2026-07-29",
+          "close": 40.27
+        },
+        {
+          "date": "2026-07-30",
+          "close": 42.26
+        },
+        {
+          "date": "2026-07-31",
+          "close": 40.79
+        },
+        {
+          "date": "2026-08-03",
+          "close": 41.29
+        },
+        {
+          "date": "2026-08-04",
+          "close": 43.46
+        },
+        {
+          "date": "2026-08-05",
+          "close": 40.75
+        },
+        {
+          "date": "2026-08-06",
+          "close": 40.14
+        },
+        {
+          "date": "2026-08-07",
+          "close": 36.77
+        },
+        {
+          "date": "2026-08-10",
+          "close": 35.88
+        },
+        {
+          "date": "2026-08-11",
+          "close": 36.21
+        },
+        {
+          "date": "2026-08-12",
+          "close": 36.22
+        },
+        {
+          "date": "2026-08-13",
+          "close": 35.56
+        },
+        {
+          "date": "2026-08-14",
+          "close": 35.91
+        },
+        {
+          "date": "2026-08-17",
+          "close": 35.38
+        },
+        {
+          "date": "2026-08-18",
+          "close": 35.92
+        },
+        {
+          "date": "2026-08-19",
+          "close": 38.28
+        },
+        {
+          "date": "2026-08-20",
+          "close": 37.34
+        },
+        {
+          "date": "2026-08-21",
+          "close": 37.91
+        },
+        {
+          "date": "2026-08-24",
+          "close": 39.04
+        },
+        {
+          "date": "2026-08-25",
+          "close": 39.21
+        },
+        {
+          "date": "2026-08-26",
+          "close": 38.54
+        },
+        {
+          "date": "2026-08-27",
+          "close": 39.4
+        },
+        {
+          "date": "2026-08-28",
+          "close": 36.14
+        },
+        {
+          "date": "2026-08-31",
+          "close": 36.48
+        },
+        {
+          "date": "2026-09-01",
+          "close": 36.61
+        },
+        {
+          "date": "2026-09-02",
+          "close": 37.27
+        },
+        {
+          "date": "2026-09-03",
+          "close": 38.77
+        },
+        {
+          "date": "2026-09-04",
+          "close": 37.69
+        },
+        {
+          "date": "2026-09-08",
+          "close": 38.48
+        },
+        {
+          "date": "2026-09-09",
+          "close": 38.8
+        },
+        {
+          "date": "2026-09-10",
+          "close": 39.17
+        },
+        {
+          "date": "2026-09-11",
+          "close": 39.1
+        },
+        {
+          "date": "2026-09-14",
+          "close": 39.36
+        },
+        {
+          "date": "2026-09-15",
+          "close": 39.83
+        },
+        {
+          "date": "2026-09-16",
+          "close": 40.39
+        },
+        {
+          "date": "2026-09-17",
+          "close": 41.3
+        },
+        {
+          "date": "2026-09-18",
+          "close": 40.32
+        },
+        {
+          "date": "2026-09-21",
+          "close": 39.67
+        },
+        {
+          "date": "2026-09-22",
+          "close": 41.04
+        },
+        {
+          "date": "2026-09-23",
+          "close": 41.56
+        },
+        {
+          "date": "2026-09-24",
+          "close": 43.31
+        },
+        {
+          "date": "2026-09-25",
+          "close": 42.88
+        },
+        {
+          "date": "2026-09-28",
+          "close": 43.12
+        },
+        {
+          "date": "2026-09-29",
+          "close": 44.18
+        },
+        {
+          "date": "2026-09-30",
+          "close": 44.48
+        },
+        {
+          "date": "2026-10-01",
+          "close": 44.64
+        },
+        {
+          "date": "2026-10-02",
+          "close": 44.4
+        },
+        {
+          "date": "2026-10-05",
+          "close": 45.46
+        },
+        {
+          "date": "2026-10-06",
+          "close": 45.12
+        },
+        {
+          "date": "2026-10-07",
+          "close": 45.19
+        },
+        {
+          "date": "2026-10-08",
+          "close": 45.88
+        },
+        {
+          "date": "2026-10-09",
+          "close": 47.75
+        },
+        {
+          "date": "2026-10-12",
+          "close": 49.98
+        },
+        {
+          "date": "2026-10-13",
+          "close": 48.76
+        },
+        {
+          "date": "2026-10-14",
+          "close": 48.91
+        },
+        {
+          "date": "2026-10-15",
+          "close": 49.26
+        },
+        {
+          "date": "2026-10-16",
+          "close": 48.41
+        },
+        {
+          "date": "2026-10-19",
+          "close": 48.18
+        },
+        {
+          "date": "2026-10-20",
+          "close": 48.18
+        },
+        {
+          "date": "2026-10-21",
+          "close": 48.34
+        },
+        {
+          "date": "2026-10-22",
+          "close": 48.81
+        },
+        {
+          "date": "2026-10-23",
+          "close": 48.45
+        },
+        {
+          "date": "2026-10-26",
+          "close": 48.4
+        },
+        {
+          "date": "2026-10-27",
+          "close": 49.3
+        },
+        {
+          "date": "2026-10-28",
+          "close": 48.96
+        },
+        {
+          "date": "2026-10-29",
+          "close": 50.43
+        },
+        {
+          "date": "2026-10-30",
+          "close": 49.93
+        },
+        {
+          "date": "2026-11-02",
+          "close": 50.86
+        },
+        {
+          "date": "2026-11-03",
+          "close": 49.59
+        },
+        {
+          "date": "2026-11-04",
+          "close": 50.58
+        },
+        {
+          "date": "2026-11-05",
+          "close": 50.22
+        },
+        {
+          "date": "2026-11-06",
+          "close": 49.83
+        },
+        {
+          "date": "2026-11-09",
+          "close": 49.64
+        },
+        {
+          "date": "2026-11-10",
+          "close": 48.73
+        },
+        {
+          "date": "2026-11-11",
+          "close": 48.53
+        },
+        {
+          "date": "2026-11-12",
+          "close": 47.95
+        },
+        {
+          "date": "2026-11-13",
+          "close": 47.79
+        },
+        {
+          "date": "2026-11-16",
+          "close": 47.85
+        },
+        {
+          "date": "2026-11-17",
+          "close": 47.06
+        },
+        {
+          "date": "2026-11-18",
+          "close": 47.08
+        },
+        {
+          "date": "2026-11-19",
+          "close": 45.77
+        },
+        {
+          "date": "2026-11-20",
+          "close": 45.01
+        },
+        {
+          "date": "2026-11-23",
+          "close": 45.35
+        },
+        {
+          "date": "2026-11-24",
+          "close": 44.75
+        },
+        {
+          "date": "2026-11-25",
+          "close": 44.54
+        },
+        {
+          "date": "2026-11-27",
+          "close": 46.02
+        },
+        {
+          "date": "2026-11-30",
+          "close": 45.57
+        }
+      ]
+    },
+    {
       "symbol": "CSTL",
       "name": "CASTLE BIOSCIENCES",
       "sector": "Health Care",
@@ -31716,6 +33164,442 @@
       ]
     },
     {
+      "symbol": "AUB",
+      "name": "ATLANTIC UNION BANKSHARES",
+      "sector": "Financials",
+      "indexes": [
+        "Russell 2000 (IWM近似)"
+      ],
+      "kind": "bottom",
+      "structure": "potential",
+      "structure_notes": [
+        "unequal_extremes"
+      ],
+      "has_breakout": false,
+      "status": "candidate",
+      "volume_state": "not_applicable",
+      "volume_ratio": null,
+      "as_of": "2026-11-30",
+      "price": 37.2,
+      "neckline": 40.4,
+      "neck_start": 40.4,
+      "neck_end": 40.4,
+      "distance_pct": -7.92,
+      "second_extreme": "2026-11-20",
+      "detected_on": "2026-11-30",
+      "breakout_date": null,
+      "price_breakout_on": null,
+      "points": [
+        {
+          "date": "2026-10-14",
+          "price": 37.45,
+          "offset": 10
+        },
+        {
+          "date": "2026-11-02",
+          "price": 40.4,
+          "offset": 23
+        },
+        {
+          "date": "2026-11-20",
+          "price": 36.6,
+          "offset": 37
+        }
+      ],
+      "chart": [
+        {
+          "date": "2026-09-30",
+          "close": 37.95
+        },
+        {
+          "date": "2026-10-01",
+          "close": 38.47
+        },
+        {
+          "date": "2026-10-02",
+          "close": 38.82
+        },
+        {
+          "date": "2026-10-05",
+          "close": 38.36
+        },
+        {
+          "date": "2026-10-06",
+          "close": 38.14
+        },
+        {
+          "date": "2026-10-07",
+          "close": 37.6
+        },
+        {
+          "date": "2026-10-08",
+          "close": 37.92
+        },
+        {
+          "date": "2026-10-09",
+          "close": 37.8
+        },
+        {
+          "date": "2026-10-12",
+          "close": 37.84
+        },
+        {
+          "date": "2026-10-13",
+          "close": 37.5
+        },
+        {
+          "date": "2026-10-14",
+          "close": 37.45
+        },
+        {
+          "date": "2026-10-15",
+          "close": 38.3
+        },
+        {
+          "date": "2026-10-16",
+          "close": 38.11
+        },
+        {
+          "date": "2026-10-19",
+          "close": 37.76
+        },
+        {
+          "date": "2026-10-20",
+          "close": 38.21
+        },
+        {
+          "date": "2026-10-21",
+          "close": 38.68
+        },
+        {
+          "date": "2026-10-22",
+          "close": 40.1
+        },
+        {
+          "date": "2026-10-23",
+          "close": 39.89
+        },
+        {
+          "date": "2026-10-26",
+          "close": 39.74
+        },
+        {
+          "date": "2026-10-27",
+          "close": 39.42
+        },
+        {
+          "date": "2026-10-28",
+          "close": 39.26
+        },
+        {
+          "date": "2026-10-29",
+          "close": 39.73
+        },
+        {
+          "date": "2026-10-30",
+          "close": 39.27
+        },
+        {
+          "date": "2026-11-02",
+          "close": 40.4
+        },
+        {
+          "date": "2026-11-03",
+          "close": 39.6
+        },
+        {
+          "date": "2026-11-04",
+          "close": 40.17
+        },
+        {
+          "date": "2026-11-05",
+          "close": 39.21
+        },
+        {
+          "date": "2026-11-06",
+          "close": 39.34
+        },
+        {
+          "date": "2026-11-09",
+          "close": 40.18
+        },
+        {
+          "date": "2026-11-10",
+          "close": 39.86
+        },
+        {
+          "date": "2026-11-11",
+          "close": 39.7
+        },
+        {
+          "date": "2026-11-12",
+          "close": 39.49
+        },
+        {
+          "date": "2026-11-13",
+          "close": 39.38
+        },
+        {
+          "date": "2026-11-16",
+          "close": 38.98
+        },
+        {
+          "date": "2026-11-17",
+          "close": 38.24
+        },
+        {
+          "date": "2026-11-18",
+          "close": 38.04
+        },
+        {
+          "date": "2026-11-19",
+          "close": 37.16
+        },
+        {
+          "date": "2026-11-20",
+          "close": 36.6
+        },
+        {
+          "date": "2026-11-23",
+          "close": 37.33
+        },
+        {
+          "date": "2026-11-24",
+          "close": 37.46
+        },
+        {
+          "date": "2026-11-25",
+          "close": 37.49
+        },
+        {
+          "date": "2026-11-27",
+          "close": 37.72
+        },
+        {
+          "date": "2026-11-30",
+          "close": 37.2
+        }
+      ]
+    },
+    {
+      "symbol": "AX",
+      "name": "AXOS FINANCIAL",
+      "sector": "Financials",
+      "indexes": [
+        "Russell 2000 (IWM近似)"
+      ],
+      "kind": "bottom",
+      "structure": "potential",
+      "structure_notes": [
+        "unequal_extremes"
+      ],
+      "has_breakout": false,
+      "status": "candidate",
+      "volume_state": "not_applicable",
+      "volume_ratio": null,
+      "as_of": "2026-11-30",
+      "price": 86.53,
+      "neckline": 94.71,
+      "neck_start": 94.71,
+      "neck_end": 94.71,
+      "distance_pct": -8.64,
+      "second_extreme": "2026-11-20",
+      "detected_on": "2026-11-30",
+      "breakout_date": null,
+      "price_breakout_on": null,
+      "points": [
+        {
+          "date": "2026-10-14",
+          "price": 86.59,
+          "offset": 10
+        },
+        {
+          "date": "2026-11-02",
+          "price": 94.71,
+          "offset": 23
+        },
+        {
+          "date": "2026-11-20",
+          "price": 84.46,
+          "offset": 37
+        }
+      ],
+      "chart": [
+        {
+          "date": "2026-09-30",
+          "close": 86.57
+        },
+        {
+          "date": "2026-10-01",
+          "close": 87.61
+        },
+        {
+          "date": "2026-10-02",
+          "close": 88.93
+        },
+        {
+          "date": "2026-10-05",
+          "close": 88.51
+        },
+        {
+          "date": "2026-10-06",
+          "close": 89.03
+        },
+        {
+          "date": "2026-10-07",
+          "close": 87.68
+        },
+        {
+          "date": "2026-10-08",
+          "close": 88.46
+        },
+        {
+          "date": "2026-10-09",
+          "close": 88.44
+        },
+        {
+          "date": "2026-10-12",
+          "close": 88.91
+        },
+        {
+          "date": "2026-10-13",
+          "close": 88.37
+        },
+        {
+          "date": "2026-10-14",
+          "close": 86.59
+        },
+        {
+          "date": "2026-10-15",
+          "close": 87.52
+        },
+        {
+          "date": "2026-10-16",
+          "close": 88.14
+        },
+        {
+          "date": "2026-10-19",
+          "close": 87.92
+        },
+        {
+          "date": "2026-10-20",
+          "close": 89.86
+        },
+        {
+          "date": "2026-10-21",
+          "close": 90.3
+        },
+        {
+          "date": "2026-10-22",
+          "close": 92.53
+        },
+        {
+          "date": "2026-10-23",
+          "close": 91.79
+        },
+        {
+          "date": "2026-10-26",
+          "close": 91.77
+        },
+        {
+          "date": "2026-10-27",
+          "close": 92.3
+        },
+        {
+          "date": "2026-10-28",
+          "close": 91.48
+        },
+        {
+          "date": "2026-10-29",
+          "close": 92.55
+        },
+        {
+          "date": "2026-10-30",
+          "close": 90.38
+        },
+        {
+          "date": "2026-11-02",
+          "close": 94.71
+        },
+        {
+          "date": "2026-11-03",
+          "close": 93.06
+        },
+        {
+          "date": "2026-11-04",
+          "close": 94.57
+        },
+        {
+          "date": "2026-11-05",
+          "close": 92.46
+        },
+        {
+          "date": "2026-11-06",
+          "close": 92.67
+        },
+        {
+          "date": "2026-11-09",
+          "close": 93.92
+        },
+        {
+          "date": "2026-11-10",
+          "close": 92.17
+        },
+        {
+          "date": "2026-11-11",
+          "close": 91.75
+        },
+        {
+          "date": "2026-11-12",
+          "close": 91.29
+        },
+        {
+          "date": "2026-11-13",
+          "close": 91.17
+        },
+        {
+          "date": "2026-11-16",
+          "close": 89.65
+        },
+        {
+          "date": "2026-11-17",
+          "close": 88.15
+        },
+        {
+          "date": "2026-11-18",
+          "close": 88.2
+        },
+        {
+          "date": "2026-11-19",
+          "close": 86.39
+        },
+        {
+          "date": "2026-11-20",
+          "close": 84.46
+        },
+        {
+          "date": "2026-11-23",
+          "close": 86.12
+        },
+        {
+          "date": "2026-11-24",
+          "close": 87.1
+        },
+        {
+          "date": "2026-11-25",
+          "close": 87.05
+        },
+        {
+          "date": "2026-11-27",
+          "close": 88.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 86.53
+        }
+      ]
+    },
+    {
       "symbol": "BEN",
       "name": "Franklin Resources",
       "sector": "Financials",
@@ -31949,7 +33833,7 @@
       "has_breakout": true,
       "status": "breakout",
       "volume_state": "not_expanded",
-      "volume_ratio": 1.03,
+      "volume_ratio": 1.04,
       "as_of": "2026-11-30",
       "price": 64.69,
       "neckline": 63.28,
@@ -32617,7 +34501,7 @@
       "has_breakout": true,
       "status": "confirmed",
       "volume_state": "expanded",
-      "volume_ratio": 18.3,
+      "volume_ratio": 18.33,
       "as_of": "2026-11-30",
       "price": 18.97,
       "neckline": 14.76,
@@ -35591,6 +37475,244 @@
       ]
     },
     {
+      "symbol": "NIC",
+      "name": "NICOLET BANKSHARES INC",
+      "sector": "Financials",
+      "indexes": [
+        "Russell 2000 (IWM近似)"
+      ],
+      "kind": "bottom",
+      "structure": "potential",
+      "structure_notes": [
+        "time_asymmetry"
+      ],
+      "has_breakout": false,
+      "status": "candidate",
+      "volume_state": "not_applicable",
+      "volume_ratio": null,
+      "as_of": "2026-11-30",
+      "price": 167.58,
+      "neckline": 175.72,
+      "neck_start": 175.72,
+      "neck_end": 175.72,
+      "distance_pct": -4.63,
+      "second_extreme": "2026-11-20",
+      "detected_on": "2026-11-30",
+      "breakout_date": null,
+      "price_breakout_on": null,
+      "points": [
+        {
+          "date": "2026-10-07",
+          "price": 161.89,
+          "offset": 10
+        },
+        {
+          "date": "2026-11-09",
+          "price": 175.72,
+          "offset": 33
+        },
+        {
+          "date": "2026-11-20",
+          "price": 164.32,
+          "offset": 42
+        }
+      ],
+      "chart": [
+        {
+          "date": "2026-09-23",
+          "close": 164.78
+        },
+        {
+          "date": "2026-09-24",
+          "close": 167.58
+        },
+        {
+          "date": "2026-09-25",
+          "close": 168.4
+        },
+        {
+          "date": "2026-09-28",
+          "close": 166.75
+        },
+        {
+          "date": "2026-09-29",
+          "close": 163.57
+        },
+        {
+          "date": "2026-09-30",
+          "close": 163.02
+        },
+        {
+          "date": "2026-10-01",
+          "close": 163.62
+        },
+        {
+          "date": "2026-10-02",
+          "close": 166.47
+        },
+        {
+          "date": "2026-10-05",
+          "close": 164.62
+        },
+        {
+          "date": "2026-10-06",
+          "close": 163.62
+        },
+        {
+          "date": "2026-10-07",
+          "close": 161.89
+        },
+        {
+          "date": "2026-10-08",
+          "close": 164.03
+        },
+        {
+          "date": "2026-10-09",
+          "close": 162.79
+        },
+        {
+          "date": "2026-10-12",
+          "close": 164.1
+        },
+        {
+          "date": "2026-10-13",
+          "close": 163.33
+        },
+        {
+          "date": "2026-10-14",
+          "close": 162.49
+        },
+        {
+          "date": "2026-10-15",
+          "close": 164.41
+        },
+        {
+          "date": "2026-10-16",
+          "close": 163.8
+        },
+        {
+          "date": "2026-10-19",
+          "close": 162.58
+        },
+        {
+          "date": "2026-10-20",
+          "close": 164.61
+        },
+        {
+          "date": "2026-10-21",
+          "close": 165.73
+        },
+        {
+          "date": "2026-10-22",
+          "close": 169.64
+        },
+        {
+          "date": "2026-10-23",
+          "close": 171.41
+        },
+        {
+          "date": "2026-10-26",
+          "close": 172.71
+        },
+        {
+          "date": "2026-10-27",
+          "close": 173.19
+        },
+        {
+          "date": "2026-10-28",
+          "close": 171.0
+        },
+        {
+          "date": "2026-10-29",
+          "close": 172.52
+        },
+        {
+          "date": "2026-10-30",
+          "close": 171.56
+        },
+        {
+          "date": "2026-11-02",
+          "close": 174.74
+        },
+        {
+          "date": "2026-11-03",
+          "close": 172.47
+        },
+        {
+          "date": "2026-11-04",
+          "close": 175.24
+        },
+        {
+          "date": "2026-11-05",
+          "close": 172.8
+        },
+        {
+          "date": "2026-11-06",
+          "close": 173.12
+        },
+        {
+          "date": "2026-11-09",
+          "close": 175.72
+        },
+        {
+          "date": "2026-11-10",
+          "close": 175.53
+        },
+        {
+          "date": "2026-11-11",
+          "close": 174.86
+        },
+        {
+          "date": "2026-11-12",
+          "close": 174.12
+        },
+        {
+          "date": "2026-11-13",
+          "close": 174.08
+        },
+        {
+          "date": "2026-11-16",
+          "close": 171.74
+        },
+        {
+          "date": "2026-11-17",
+          "close": 169.08
+        },
+        {
+          "date": "2026-11-18",
+          "close": 169.79
+        },
+        {
+          "date": "2026-11-19",
+          "close": 166.16
+        },
+        {
+          "date": "2026-11-20",
+          "close": 164.32
+        },
+        {
+          "date": "2026-11-23",
+          "close": 166.68
+        },
+        {
+          "date": "2026-11-24",
+          "close": 168.8
+        },
+        {
+          "date": "2026-11-25",
+          "close": 168.98
+        },
+        {
+          "date": "2026-11-27",
+          "close": 170.15
+        },
+        {
+          "date": "2026-11-30",
+          "close": 167.58
+        }
+      ]
+    },
+    {
       "symbol": "NTRS",
       "name": "Northern Trust",
       "sector": "Financials",
@@ -37970,6 +40092,160 @@
       ]
     },
     {
+      "symbol": "VPG",
+      "name": "VISHAY PRECISION GROUP",
+      "sector": "Information Technology",
+      "indexes": [
+        "Russell 2000 (IWM近似)"
+      ],
+      "kind": "bottom",
+      "structure": "potential",
+      "structure_notes": [
+        "time_asymmetry"
+      ],
+      "has_breakout": false,
+      "status": "candidate",
+      "volume_state": "not_applicable",
+      "volume_ratio": null,
+      "as_of": "2026-11-30",
+      "price": 50.21,
+      "neckline": 53.82,
+      "neck_start": 53.82,
+      "neck_end": 53.82,
+      "distance_pct": -6.71,
+      "second_extreme": "2026-11-24",
+      "detected_on": "2026-11-30",
+      "breakout_date": null,
+      "price_breakout_on": null,
+      "points": [
+        {
+          "date": "2026-11-05",
+          "price": 41.22,
+          "offset": 10
+        },
+        {
+          "date": "2026-11-11",
+          "price": 53.82,
+          "offset": 14
+        },
+        {
+          "date": "2026-11-24",
+          "price": 42.39,
+          "offset": 23
+        }
+      ],
+      "chart": [
+        {
+          "date": "2026-10-22",
+          "close": 52.69
+        },
+        {
+          "date": "2026-10-23",
+          "close": 53.25
+        },
+        {
+          "date": "2026-10-26",
+          "close": 54.13
+        },
+        {
+          "date": "2026-10-27",
+          "close": 58.98
+        },
+        {
+          "date": "2026-10-28",
+          "close": 60.71
+        },
+        {
+          "date": "2026-10-29",
+          "close": 59.16
+        },
+        {
+          "date": "2026-10-30",
+          "close": 54.55
+        },
+        {
+          "date": "2026-11-02",
+          "close": 51.99
+        },
+        {
+          "date": "2026-11-03",
+          "close": 54.24
+        },
+        {
+          "date": "2026-11-04",
+          "close": 49.37
+        },
+        {
+          "date": "2026-11-05",
+          "close": 41.22
+        },
+        {
+          "date": "2026-11-06",
+          "close": 44.21
+        },
+        {
+          "date": "2026-11-09",
+          "close": 48.66
+        },
+        {
+          "date": "2026-11-10",
+          "close": 49.29
+        },
+        {
+          "date": "2026-11-11",
+          "close": 53.82
+        },
+        {
+          "date": "2026-11-12",
+          "close": 52.93
+        },
+        {
+          "date": "2026-11-13",
+          "close": 50.9
+        },
+        {
+          "date": "2026-11-16",
+          "close": 47.98
+        },
+        {
+          "date": "2026-11-17",
+          "close": 48.54
+        },
+        {
+          "date": "2026-11-18",
+          "close": 49.18
+        },
+        {
+          "date": "2026-11-19",
+          "close": 48.91
+        },
+        {
+          "date": "2026-11-20",
+          "close": 43.08
+        },
+        {
+          "date": "2026-11-23",
+          "close": 46.36
+        },
+        {
+          "date": "2026-11-24",
+          "close": 42.39
+        },
+        {
+          "date": "2026-11-25",
+          "close": 44.49
+        },
+        {
+          "date": "2026-11-27",
+          "close": 46.41
+        },
+        {
+          "date": "2026-11-30",
+          "close": 50.21
+        }
+      ]
+    },
+    {
       "symbol": "VSH",
       "name": "VISHAY INTERTECHNOLOGY",
       "sector": "Information Technology",
@@ -40110,6 +42386,224 @@
       ]
     },
     {
+      "symbol": "ABCB",
+      "name": "AMERIS BANCORP",
+      "sector": "Financials",
+      "indexes": [
+        "Russell 2000 (IWM近似)"
+      ],
+      "kind": "bottom",
+      "structure": "potential",
+      "structure_notes": [
+        "unequal_extremes"
+      ],
+      "has_breakout": false,
+      "status": "candidate",
+      "volume_state": "not_applicable",
+      "volume_ratio": null,
+      "as_of": "2026-11-30",
+      "price": 80.04,
+      "neckline": 84.14,
+      "neck_start": 84.14,
+      "neck_end": 84.14,
+      "distance_pct": -4.87,
+      "second_extreme": "2026-11-20",
+      "detected_on": "2026-11-25",
+      "breakout_date": null,
+      "price_breakout_on": null,
+      "points": [
+        {
+          "date": "2026-10-14",
+          "price": 78.1,
+          "offset": 10
+        },
+        {
+          "date": "2026-11-04",
+          "price": 84.14,
+          "offset": 25
+        },
+        {
+          "date": "2026-11-20",
+          "price": 79.56,
+          "offset": 37
+        }
+      ],
+      "chart": [
+        {
+          "date": "2026-09-30",
+          "close": 79.52
+        },
+        {
+          "date": "2026-10-01",
+          "close": 80.24
+        },
+        {
+          "date": "2026-10-02",
+          "close": 81.44
+        },
+        {
+          "date": "2026-10-05",
+          "close": 80.4
+        },
+        {
+          "date": "2026-10-06",
+          "close": 79.95
+        },
+        {
+          "date": "2026-10-07",
+          "close": 78.87
+        },
+        {
+          "date": "2026-10-08",
+          "close": 79.66
+        },
+        {
+          "date": "2026-10-09",
+          "close": 79.02
+        },
+        {
+          "date": "2026-10-12",
+          "close": 79.36
+        },
+        {
+          "date": "2026-10-13",
+          "close": 78.92
+        },
+        {
+          "date": "2026-10-14",
+          "close": 78.1
+        },
+        {
+          "date": "2026-10-15",
+          "close": 79.74
+        },
+        {
+          "date": "2026-10-16",
+          "close": 79.72
+        },
+        {
+          "date": "2026-10-19",
+          "close": 79.23
+        },
+        {
+          "date": "2026-10-20",
+          "close": 80.68
+        },
+        {
+          "date": "2026-10-21",
+          "close": 80.62
+        },
+        {
+          "date": "2026-10-22",
+          "close": 82.37
+        },
+        {
+          "date": "2026-10-23",
+          "close": 82.63
+        },
+        {
+          "date": "2026-10-26",
+          "close": 82.69
+        },
+        {
+          "date": "2026-10-27",
+          "close": 82.56
+        },
+        {
+          "date": "2026-10-28",
+          "close": 81.88
+        },
+        {
+          "date": "2026-10-29",
+          "close": 82.79
+        },
+        {
+          "date": "2026-10-30",
+          "close": 82.42
+        },
+        {
+          "date": "2026-11-02",
+          "close": 84.12
+        },
+        {
+          "date": "2026-11-03",
+          "close": 83.07
+        },
+        {
+          "date": "2026-11-04",
+          "close": 84.14
+        },
+        {
+          "date": "2026-11-05",
+          "close": 81.68
+        },
+        {
+          "date": "2026-11-06",
+          "close": 81.79
+        },
+        {
+          "date": "2026-11-09",
+          "close": 83.17
+        },
+        {
+          "date": "2026-11-10",
+          "close": 82.94
+        },
+        {
+          "date": "2026-11-11",
+          "close": 82.96
+        },
+        {
+          "date": "2026-11-12",
+          "close": 82.5
+        },
+        {
+          "date": "2026-11-13",
+          "close": 82.85
+        },
+        {
+          "date": "2026-11-16",
+          "close": 82.71
+        },
+        {
+          "date": "2026-11-17",
+          "close": 81.5
+        },
+        {
+          "date": "2026-11-18",
+          "close": 81.6
+        },
+        {
+          "date": "2026-11-19",
+          "close": 80.65
+        },
+        {
+          "date": "2026-11-20",
+          "close": 79.56
+        },
+        {
+          "date": "2026-11-23",
+          "close": 81.43
+        },
+        {
+          "date": "2026-11-24",
+          "close": 81.23
+        },
+        {
+          "date": "2026-11-25",
+          "close": 81.22
+        },
+        {
+          "date": "2026-11-27",
+          "close": 81.57
+        },
+        {
+          "date": "2026-11-30",
+          "close": 80.04
+        }
+      ]
+    },
+    {
       "symbol": "AIG",
       "name": "American International Group",
       "sector": "Financials",
@@ -40475,11 +42969,11 @@
       "volume_state": "not_applicable",
       "volume_ratio": null,
       "as_of": "2026-11-30",
-      "price": 0.3933,
+      "price": 0.393,
       "neckline": 0.574,
       "neck_start": 0.574,
       "neck_end": 0.574,
-      "distance_pct": -31.48,
+      "distance_pct": -31.53,
       "second_extreme": "2026-11-20",
       "detected_on": "2026-11-25",
       "breakout_date": null,
@@ -40604,7 +43098,7 @@
         },
         {
           "date": "2026-11-30",
-          "close": 0.3933
+          "close": 0.393
         }
       ]
     },
@@ -40969,6 +43463,236 @@
         {
           "date": "2026-11-30",
           "close": 43.08
+        }
+      ]
+    },
+    {
+      "symbol": "BHB",
+      "name": "BAR HARBOR BANKSHARES",
+      "sector": "Financials",
+      "indexes": [
+        "Russell 2000 (IWM近似)"
+      ],
+      "kind": "bottom",
+      "structure": "potential",
+      "structure_notes": [
+        "unequal_extremes"
+      ],
+      "has_breakout": false,
+      "status": "candidate",
+      "volume_state": "not_applicable",
+      "volume_ratio": null,
+      "as_of": "2026-11-30",
+      "price": 39.49,
+      "neckline": 42.51,
+      "neck_start": 42.51,
+      "neck_end": 42.51,
+      "distance_pct": -7.1,
+      "second_extreme": "2026-11-20",
+      "detected_on": "2026-11-25",
+      "breakout_date": null,
+      "price_breakout_on": null,
+      "points": [
+        {
+          "date": "2026-10-09",
+          "price": 37.83,
+          "offset": 10
+        },
+        {
+          "date": "2026-11-04",
+          "price": 42.51,
+          "offset": 28
+        },
+        {
+          "date": "2026-11-20",
+          "price": 39.06,
+          "offset": 40
+        }
+      ],
+      "chart": [
+        {
+          "date": "2026-09-25",
+          "close": 38.96
+        },
+        {
+          "date": "2026-09-28",
+          "close": 39.21
+        },
+        {
+          "date": "2026-09-29",
+          "close": 38.8
+        },
+        {
+          "date": "2026-09-30",
+          "close": 38.69
+        },
+        {
+          "date": "2026-10-01",
+          "close": 38.87
+        },
+        {
+          "date": "2026-10-02",
+          "close": 39.45
+        },
+        {
+          "date": "2026-10-05",
+          "close": 39.24
+        },
+        {
+          "date": "2026-10-06",
+          "close": 38.99
+        },
+        {
+          "date": "2026-10-07",
+          "close": 38.47
+        },
+        {
+          "date": "2026-10-08",
+          "close": 38.48
+        },
+        {
+          "date": "2026-10-09",
+          "close": 37.83
+        },
+        {
+          "date": "2026-10-12",
+          "close": 38.33
+        },
+        {
+          "date": "2026-10-13",
+          "close": 38.18
+        },
+        {
+          "date": "2026-10-14",
+          "close": 37.97
+        },
+        {
+          "date": "2026-10-15",
+          "close": 38.09
+        },
+        {
+          "date": "2026-10-16",
+          "close": 38.21
+        },
+        {
+          "date": "2026-10-19",
+          "close": 38.11
+        },
+        {
+          "date": "2026-10-20",
+          "close": 38.71
+        },
+        {
+          "date": "2026-10-21",
+          "close": 38.66
+        },
+        {
+          "date": "2026-10-22",
+          "close": 39.47
+        },
+        {
+          "date": "2026-10-23",
+          "close": 40.46
+        },
+        {
+          "date": "2026-10-26",
+          "close": 40.62
+        },
+        {
+          "date": "2026-10-27",
+          "close": 40.66
+        },
+        {
+          "date": "2026-10-28",
+          "close": 40.57
+        },
+        {
+          "date": "2026-10-29",
+          "close": 40.92
+        },
+        {
+          "date": "2026-10-30",
+          "close": 40.44
+        },
+        {
+          "date": "2026-11-02",
+          "close": 41.43
+        },
+        {
+          "date": "2026-11-03",
+          "close": 41.16
+        },
+        {
+          "date": "2026-11-04",
+          "close": 42.51
+        },
+        {
+          "date": "2026-11-05",
+          "close": 41.27
+        },
+        {
+          "date": "2026-11-06",
+          "close": 41.01
+        },
+        {
+          "date": "2026-11-09",
+          "close": 41.66
+        },
+        {
+          "date": "2026-11-10",
+          "close": 41.33
+        },
+        {
+          "date": "2026-11-11",
+          "close": 41.53
+        },
+        {
+          "date": "2026-11-12",
+          "close": 41.39
+        },
+        {
+          "date": "2026-11-13",
+          "close": 41.53
+        },
+        {
+          "date": "2026-11-16",
+          "close": 41.3
+        },
+        {
+          "date": "2026-11-17",
+          "close": 40.78
+        },
+        {
+          "date": "2026-11-18",
+          "close": 40.24
+        },
+        {
+          "date": "2026-11-19",
+          "close": 39.48
+        },
+        {
+          "date": "2026-11-20",
+          "close": 39.06
+        },
+        {
+          "date": "2026-11-23",
+          "close": 39.54
+        },
+        {
+          "date": "2026-11-24",
+          "close": 39.6
+        },
+        {
+          "date": "2026-11-25",
+          "close": 39.51
+        },
+        {
+          "date": "2026-11-27",
+          "close": 40.03
+        },
+        {
+          "date": "2026-11-30",
+          "close": 39.49
         }
       ]
     },
@@ -45325,11 +48049,11 @@
       "volume_state": "not_applicable",
       "volume_ratio": null,
       "as_of": "2026-11-30",
-      "price": 0.7366,
+      "price": 0.737,
       "neckline": 0.972,
       "neck_start": 0.972,
       "neck_end": 0.972,
-      "distance_pct": -24.22,
+      "distance_pct": -24.18,
       "second_extreme": "2026-11-19",
       "detected_on": "2026-11-24",
       "breakout_date": null,
@@ -45474,7 +48198,7 @@
         },
         {
           "date": "2026-11-30",
-          "close": 0.7366
+          "close": 0.737
         }
       ]
     },
@@ -49546,6 +52270,393 @@
         {
           "date": "2026-11-30",
           "close": 14.58
+        }
+      ]
+    },
+    {
+      "symbol": "AVNT",
+      "name": "AVIENT CORP",
+      "sector": "Materials",
+      "indexes": [
+        "Russell 2000 (IWM近似)"
+      ],
+      "kind": "top",
+      "structure": "potential",
+      "structure_notes": [
+        "unequal_extremes",
+        "time_asymmetry"
+      ],
+      "has_breakout": false,
+      "status": "candidate",
+      "volume_state": "not_applicable",
+      "volume_ratio": null,
+      "as_of": "2026-11-30",
+      "price": 45.65,
+      "neckline": 37.79,
+      "neck_start": 37.79,
+      "neck_end": 37.79,
+      "distance_pct": 20.8,
+      "second_extreme": "2026-11-04",
+      "detected_on": "2026-11-16",
+      "breakout_date": null,
+      "price_breakout_on": null,
+      "points": [
+        {
+          "date": "2026-08-14",
+          "price": 46.34,
+          "offset": 10
+        },
+        {
+          "date": "2026-10-09",
+          "price": 37.79,
+          "offset": 49
+        },
+        {
+          "date": "2026-11-04",
+          "price": 47.86,
+          "offset": 67
+        }
+      ],
+      "chart": [
+        {
+          "date": "2026-07-31",
+          "close": 36.32
+        },
+        {
+          "date": "2026-08-03",
+          "close": 37.39
+        },
+        {
+          "date": "2026-08-04",
+          "close": 38.17
+        },
+        {
+          "date": "2026-08-05",
+          "close": 37.92
+        },
+        {
+          "date": "2026-08-06",
+          "close": 42.65
+        },
+        {
+          "date": "2026-08-07",
+          "close": 45.69
+        },
+        {
+          "date": "2026-08-10",
+          "close": 45.65
+        },
+        {
+          "date": "2026-08-11",
+          "close": 45.47
+        },
+        {
+          "date": "2026-08-12",
+          "close": 45.33
+        },
+        {
+          "date": "2026-08-13",
+          "close": 46.12
+        },
+        {
+          "date": "2026-08-14",
+          "close": 46.34
+        },
+        {
+          "date": "2026-08-17",
+          "close": 45.39
+        },
+        {
+          "date": "2026-08-18",
+          "close": 43.46
+        },
+        {
+          "date": "2026-08-19",
+          "close": 44.26
+        },
+        {
+          "date": "2026-08-20",
+          "close": 43.73
+        },
+        {
+          "date": "2026-08-21",
+          "close": 44.66
+        },
+        {
+          "date": "2026-08-24",
+          "close": 44.42
+        },
+        {
+          "date": "2026-08-25",
+          "close": 44.62
+        },
+        {
+          "date": "2026-08-26",
+          "close": 44.78
+        },
+        {
+          "date": "2026-08-27",
+          "close": 44.26
+        },
+        {
+          "date": "2026-08-28",
+          "close": 44.67
+        },
+        {
+          "date": "2026-08-31",
+          "close": 44.06
+        },
+        {
+          "date": "2026-09-01",
+          "close": 42.62
+        },
+        {
+          "date": "2026-09-02",
+          "close": 43.59
+        },
+        {
+          "date": "2026-09-03",
+          "close": 42.91
+        },
+        {
+          "date": "2026-09-04",
+          "close": 43.4
+        },
+        {
+          "date": "2026-09-08",
+          "close": 42.61
+        },
+        {
+          "date": "2026-09-09",
+          "close": 41.9
+        },
+        {
+          "date": "2026-09-10",
+          "close": 41.72
+        },
+        {
+          "date": "2026-09-11",
+          "close": 41.41
+        },
+        {
+          "date": "2026-09-14",
+          "close": 41.16
+        },
+        {
+          "date": "2026-09-15",
+          "close": 40.97
+        },
+        {
+          "date": "2026-09-16",
+          "close": 40.93
+        },
+        {
+          "date": "2026-09-17",
+          "close": 40.58
+        },
+        {
+          "date": "2026-09-18",
+          "close": 40.36
+        },
+        {
+          "date": "2026-09-21",
+          "close": 40.44
+        },
+        {
+          "date": "2026-09-22",
+          "close": 41.24
+        },
+        {
+          "date": "2026-09-23",
+          "close": 40.97
+        },
+        {
+          "date": "2026-09-24",
+          "close": 40.78
+        },
+        {
+          "date": "2026-09-25",
+          "close": 41.28
+        },
+        {
+          "date": "2026-09-28",
+          "close": 41.19
+        },
+        {
+          "date": "2026-09-29",
+          "close": 40.78
+        },
+        {
+          "date": "2026-09-30",
+          "close": 40.25
+        },
+        {
+          "date": "2026-10-01",
+          "close": 40.54
+        },
+        {
+          "date": "2026-10-02",
+          "close": 41.17
+        },
+        {
+          "date": "2026-10-05",
+          "close": 41.6
+        },
+        {
+          "date": "2026-10-06",
+          "close": 41.49
+        },
+        {
+          "date": "2026-10-07",
+          "close": 41.0
+        },
+        {
+          "date": "2026-10-08",
+          "close": 40.98
+        },
+        {
+          "date": "2026-10-09",
+          "close": 37.79
+        },
+        {
+          "date": "2026-10-12",
+          "close": 38.96
+        },
+        {
+          "date": "2026-10-13",
+          "close": 39.54
+        },
+        {
+          "date": "2026-10-14",
+          "close": 38.85
+        },
+        {
+          "date": "2026-10-15",
+          "close": 39.0
+        },
+        {
+          "date": "2026-10-16",
+          "close": 38.98
+        },
+        {
+          "date": "2026-10-19",
+          "close": 39.51
+        },
+        {
+          "date": "2026-10-20",
+          "close": 40.35
+        },
+        {
+          "date": "2026-10-21",
+          "close": 40.69
+        },
+        {
+          "date": "2026-10-22",
+          "close": 40.58
+        },
+        {
+          "date": "2026-10-23",
+          "close": 41.03
+        },
+        {
+          "date": "2026-10-26",
+          "close": 41.28
+        },
+        {
+          "date": "2026-10-27",
+          "close": 42.43
+        },
+        {
+          "date": "2026-10-28",
+          "close": 42.19
+        },
+        {
+          "date": "2026-10-29",
+          "close": 42.88
+        },
+        {
+          "date": "2026-10-30",
+          "close": 42.84
+        },
+        {
+          "date": "2026-11-02",
+          "close": 43.45
+        },
+        {
+          "date": "2026-11-03",
+          "close": 43.25
+        },
+        {
+          "date": "2026-11-04",
+          "close": 47.86
+        },
+        {
+          "date": "2026-11-05",
+          "close": 45.32
+        },
+        {
+          "date": "2026-11-06",
+          "close": 45.47
+        },
+        {
+          "date": "2026-11-09",
+          "close": 46.35
+        },
+        {
+          "date": "2026-11-10",
+          "close": 45.73
+        },
+        {
+          "date": "2026-11-11",
+          "close": 46.23
+        },
+        {
+          "date": "2026-11-12",
+          "close": 44.92
+        },
+        {
+          "date": "2026-11-13",
+          "close": 44.66
+        },
+        {
+          "date": "2026-11-16",
+          "close": 43.97
+        },
+        {
+          "date": "2026-11-17",
+          "close": 43.54
+        },
+        {
+          "date": "2026-11-18",
+          "close": 44.34
+        },
+        {
+          "date": "2026-11-19",
+          "close": 43.33
+        },
+        {
+          "date": "2026-11-20",
+          "close": 42.84
+        },
+        {
+          "date": "2026-11-23",
+          "close": 44.26
+        },
+        {
+          "date": "2026-11-24",
+          "close": 44.0
+        },
+        {
+          "date": "2026-11-25",
+          "close": 45.41
+        },
+        {
+          "date": "2026-11-27",
+          "close": 46.18
+        },
+        {
+          "date": "2026-11-30",
+          "close": 45.65
         }
       ]
     },
