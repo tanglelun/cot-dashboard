@@ -56,10 +56,6 @@
       ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(text, w-right+7, yy+4);
     }
     ctx.lineWidth = 1; ctx.fillStyle = '#888';
-    if (rows.length) {
-      ctx.textAlign = 'left'; ctx.fillText(rows[0].date, left, h - 8);
-      ctx.textAlign = 'right'; ctx.fillText(rows.at(-1).date, w - right, h - 8);
-    }
     if (hover >= 0 && rows[hover]) {
       for (const [key, , color] of series) {
         if (!valid(rows[hover][key])) continue;
