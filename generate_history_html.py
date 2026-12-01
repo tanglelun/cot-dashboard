@@ -880,7 +880,8 @@ html = f'''---
         .nav-search-mark {{ position: absolute; left: 16px; top: 50%; width: 13px; height: 13px; border: 2px solid #b8ff00; border-radius: 50%; transform: translateY(-50%); pointer-events: none; }}
         .nav-search-mark::after {{ content: ""; position: absolute; width: 7px; height: 2px; background: #b8ff00; border-radius: 999px; right: -6px; bottom: -4px; transform: rotate(45deg); }}
         .container {{ width: 100%; max-width: 100%; margin: 0; background: #000; border: none; border-radius: 0; padding: 10px clamp(10px,1vw,24px); overflow: hidden; }}
-        .page-head {{ position: relative; z-index: 2; background: #000; }}
+        .page-head {{ position: relative; z-index: 2; background: #000; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }}
+        .page-head .tabs {{ margin: 0 0 0 auto !important; width: auto; flex: 0 0 auto; }}
         h1 {{ color: #fff; margin: 0 0 4px 0; font-size: 22px; font-weight: 800; letter-spacing: 0; }}
         .subtitle {{ color: var(--tv-muted); margin-bottom: 12px; font-size: 13px; }}
         
