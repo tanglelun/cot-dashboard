@@ -32,3 +32,16 @@
   </div>
   <a class="nav-search-icon" href="{{ prefix }}search.html" aria-label="Search"><span aria-hidden="true"></span></a>
 </nav>
+
+<div class="site-nav-spacer" aria-hidden="true" style="height:64px;flex-shrink:0"></div>
+<script>
+(() => {
+  const spacer = document.currentScript.previousElementSibling;
+  const nav = spacer.previousElementSibling;
+  const syncHeight = () => {
+    spacer.style.height = `${nav.getBoundingClientRect().height}px`;
+  };
+  syncHeight();
+  new ResizeObserver(syncHeight).observe(nav);
+})();
+</script>
