@@ -13,11 +13,11 @@ else:
     df_prices = pd.DataFrame(columns=['Date', 'Commodity', 'Price'])
 
 categories = {
+    'Softs': ['Coffee', 'Sugar', 'Cocoa', 'Cotton', 'Orange Juice'],
     'Grains': ['Corn', 'Soybeans', 'Soybean Meal', 'Soybean Oil', 'Wheat',
                'Hard Red Winter Wheat', 'Spring Wheat Mpls', 'Rough Rice', 'Canola', 'Oats'],
     'Energies': ['Crude Oil', 'Natural Gas'],
     'Metals': ['Gold', 'Silver', 'Copper', 'Platinum', 'Palladium', 'Aluminum'],
-    'Softs': ['Coffee', 'Sugar', 'Cocoa', 'Cotton', 'Orange Juice'],
     'Livestock': ['Live Cattle', 'Lean Hogs', 'Feeder Cattle'],
     'Currencies': ['Euro FX', 'British Pound', 'Japanese Yen', 'Swiss Franc', 
                  'Australian Dollar', 'Canadian Dollar', 'Mexican Peso', 'U.S. Dollar Index'],
@@ -797,7 +797,7 @@ def get_commodity(comm):
 html_rows_net = ''
 html_rows_all = ''
 
-for category, comms in sorted(categories.items(), key=lambda item: item[0] != 'Softs'):
+for category, comms in categories.items():
     html_rows_net += f'<tr class="group-head"><th>{category}</th>'
     for d in dates:
         html_rows_net += f'<th>{d[5:]}</th>'
