@@ -130,6 +130,7 @@ def write_chart_html(comm, code, chart_dates, net_values, filename):
     sidebar_html = build_commodity_sidebar(comm)
     index_values = get_futures_index_data(comm, chart_dates)
     chart_points = []
+    position_rows = get_commodity_data(comm).set_index("Date")
     for date, value, index_value in zip(chart_dates, net_values, index_values):
         try:
             numeric_value = int(value)
@@ -139,6 +140,8 @@ def write_chart_html(comm, code, chart_dates, net_values, filename):
             "date": str(date),
             "value": numeric_value,
             "index": index_value,
+            "commercial": None if pd.isna(position_rows.loc[date].get("Comm Net")) else int(position_rows.loc[date]["Comm Net"]),
+            "nonreportable": None if pd.isna(position_rows.loc[date].get("NonReport Net")) else int(position_rows.loc[date]["NonReport Net"]),
         })
 
     html = f'''---
@@ -278,6 +281,18 @@ def write_chart_html(comm, code, chart_dates, net_values, filename):
                 <canvas id="chart"></canvas>
                 <div id="tooltip" class="tooltip"></div>
             </div>
+            <section id="cotNetPanel" style="background:#000;padding:16px 0;min-width:0;flex-shrink:0" aria-label="CFTC 三类净持仓">
+                <h2 style="font-size:16px;margin:0 16px 10px">CFTC 净持仓 · 张</h2>
+                <div style="display:flex;gap:18px;flex-wrap:wrap;margin:0 16px 8px;font-size:13px">
+                    <span style="color:#ff3348">━ 商业交易者 Commercial</span>
+                    <span style="color:#00cc44">━ 非商业交易者 Non-Commercial</span>
+                    <span style="color:#9180ff">━ 非报告交易者 Non-Reportable</span>
+                </div>
+                <div id="cotNetValues" style="color:#aaa;font-size:12px;margin:0 16px;min-height:36px" aria-live="polite"></div>
+                <canvas id="cotNetChart" style="display:block;width:100%;height:260px" aria-label="商业、非商业、非报告交易者净持仓历史"></canvas>
+                <p style="color:#888;font-size:12px;margin:8px 16px">来源：CFTC Legacy · Futures Only · 每周报告 · 净持仓 = 多头 − 空头；缺失数据留空</p>
+            </section>
+            <script src="../cot-net-chart.js?v=1"></script>
             <nav class="commodity-switcher" aria-label="切换品种">
                 <button type="button" id="previousCommodity" aria-label="上一个品种">上一个</button>
                 <button type="button" id="nextCommodity" aria-label="下一个品种">下一个</button>
@@ -402,6 +417,7 @@ def write_chart_html(comm, code, chart_dates, net_values, filename):
         }}
 
         function draw() {{
+            window.drawCotNet?.(points.slice(state.start, state.end + 1));
             const width = canvas.clientWidth;
             const height = canvas.clientHeight;
             ctx.clearRect(0, 0, width, height);

@@ -80,11 +80,11 @@ def find_contract(df, market_col, code):
 
 def parse_position(val):
     if pd.isna(val) or str(val).strip() == '':
-        return 0
+        return None
     try:
         return int(str(val).replace(',', '').replace(' ', ''))
-    except:
-        return 0
+    except (ValueError, TypeError):
+        return None
 
 def download_legacy_data_for_year(year):
     base_url = "https://www.cftc.gov/files/dea/history/"
@@ -141,10 +141,19 @@ def parse_legacy_year(df, futures_list, cutoff):
 
             long_val = parse_position(row[noncomm_long])
             short_val = parse_position(row[noncomm_short])
-            net_val = long_val - short_val
+            net_val = long_val - short_val if long_val is not None and short_val is not None else None
+            extra = {}
+            for label, field in [("Comm", "Commercial"), ("NonReport", "Nonreportable")]:
+                long = parse_position(row.get(f"{field} Positions-Long (All)"))
+                short = parse_position(row.get(f"{field} Positions-Short (All)"))
+                extra.update({f"{label} Long": long, f"{label} Short": short,
+                              f"{label} Net": long - short if long is not None and short is not None else None})
 
             records.append({
+                **extra,
                 'Date': date_str,
+                'CFTC Market Code': str(row.get('CFTC Contract Market Code', '')),
+                'Source': 'CFTC Legacy Futures Only',
                 'Commodity': name,
                 'NonComm Long': long_val,
                 'NonComm Short': short_val,
@@ -169,7 +178,7 @@ def merge_history_records(records, history_file):
     result_df['Date'] = pd.to_datetime(result_df['Date']).dt.strftime('%Y-%m-%d')
     result_df = result_df.drop_duplicates(['Date', 'Commodity'], keep='last')
     result_df = result_df.sort_values(['Date', 'Commodity'], ascending=[False, True])
-    result_df = result_df[['Date', 'Commodity', 'NonComm Long', 'NonComm Short', 'NonComm Net', 'Code']]
+    result_df = result_df.reindex(columns=['Date', 'Commodity', 'NonComm Long', 'NonComm Short', 'NonComm Net', 'Code', 'Comm Long', 'Comm Short', 'Comm Net', 'NonReport Long', 'NonReport Short', 'NonReport Net', 'CFTC Market Code', 'Source'])
     result_df.to_csv(history_file, index=False)
     return result_df
 
@@ -241,7 +250,7 @@ def collect_historical_data(years_back=LOOKBACK_YEARS, history_file=HISTORY_FILE
     result_df['Date'] = pd.to_datetime(result_df['Date']).dt.strftime('%Y-%m-%d')
     result_df = result_df.drop_duplicates(['Date', 'Commodity'], keep='last')
     result_df = result_df.sort_values(['Date', 'Commodity'], ascending=[False, True])
-    result_df = result_df[['Date', 'Commodity', 'NonComm Long', 'NonComm Short', 'NonComm Net', 'Code']]
+    result_df = result_df.reindex(columns=['Date', 'Commodity', 'NonComm Long', 'NonComm Short', 'NonComm Net', 'Code', 'Comm Long', 'Comm Short', 'Comm Net', 'NonReport Long', 'NonReport Short', 'NonReport Net', 'CFTC Market Code', 'Source'])
 
     result_df.to_csv(history_file, index=False)
     print(f"\n✓ Historical data saved to: {history_file}")
