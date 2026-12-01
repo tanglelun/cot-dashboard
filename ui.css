@@ -320,3 +320,19 @@ body:has(.group-head) .table-scroll{border:0!important;border-radius:4px!importa
 
 /* Keep commodity navigation compact and leave more room for charts. */
 @media(min-width:901px){body:has(.commodity-sidebar) .page{grid-template-columns:280px minmax(0,1fr)!important}}
+
+/* Compact mobile COT chart chrome; keep desktop sizing unchanged. */
+@media(max-width:640px){
+ body:has(.commodity-sidebar) .chart-panel{gap:6px!important;padding:8px 0!important}
+ body:has(.commodity-sidebar) .toolbar{min-height:0;padding:4px 0!important;margin-inline:16px!important;gap:4px!important}
+ body:has(.commodity-sidebar) .toolbar h1{font-size:16px!important;line-height:1.25!important;margin:0}
+ body:has(.commodity-sidebar) .legend-inline{font-size:10px!important;gap:10px!important;flex-wrap:nowrap;margin-top:6px;line-height:1.3}
+ body:has(.commodity-sidebar) .legend-item{gap:4px!important;white-space:nowrap}
+ body:has(.commodity-sidebar) .legend-swatch{width:12px;height:2px;flex-shrink:0}
+ #cotNetPanel{padding:0!important}
+ #cotNetValues{font-size:11px!important;gap:8px!important;min-height:20px!important;margin-inline:16px!important}
+ #cotNetChart{height:100px!important}
+ #rangeChart{height:56px!important}
+ body:has(.commodity-sidebar) .commodity-switcher{gap:8px;margin-top:0}
+ body:has(.commodity-sidebar) .commodity-switcher button{min-height:36px;padding:6px 10px;font-size:13px!important}
+}
