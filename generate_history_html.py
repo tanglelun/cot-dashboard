@@ -649,7 +649,7 @@ def write_chart_html(comm, code, chart_dates, net_values, filename):
         }}
 
         function updateHover(event) {{
-            if (state.dragMode) return;
+            if (state.dragMode || plotDrag) return;
             const rect = canvas.getBoundingClientRect();
             const width = canvas.clientWidth;
             if (!layout) return;
@@ -743,6 +743,40 @@ def write_chart_html(comm, code, chart_dates, net_values, filename):
             rangeCanvas.releasePointerCapture(event.pointerId);
             event.preventDefault();
         }}
+
+        let plotDrag = null;
+
+        canvas.addEventListener('pointerdown', event => {{
+            if (event.pointerType !== 'mouse' || event.button !== 0 || state.dragMode || !layout) return;
+            const {{ pad, plotW, plotH }} = layout;
+            const rect = canvas.getBoundingClientRect();
+            const x = event.clientX - rect.left - pad.left;
+            const y = event.clientY - rect.top - pad.top;
+            const span = state.end - state.start;
+            const maxStart = points.length - span - 1;
+            if (maxStart <= 0 || plotW <= 0 || x < 0 || x > plotW || y < 0 || y > plotH) return;
+
+            plotDrag = {{ pointerId: event.pointerId, x: event.clientX, start: state.start, span, maxStart, plotW }};
+            canvas.setPointerCapture(event.pointerId);
+            canvas.style.cursor = 'grabbing';
+            state.hoverIndex = -1;
+            tooltip.style.display = 'none';
+            draw();
+            event.preventDefault();
+        }});
+
+        canvas.addEventListener('pointermove', event => {{
+            if (!plotDrag || event.pointerId !== plotDrag.pointerId) return;
+            const steps = Math.round((plotDrag.x - event.clientX) * (plotDrag.span + 1) / plotDrag.plotW);
+            const start = clamp(plotDrag.start + steps, 0, plotDrag.maxStart);
+            if (start !== state.start) setRange(start, start + plotDrag.span);
+        }});
+
+        canvas.addEventListener('lostpointercapture', event => {{
+            if (!plotDrag || event.pointerId !== plotDrag.pointerId) return;
+            plotDrag = null;
+            canvas.style.cursor = '';
+        }});
 
         canvas.addEventListener('mousemove', updateHover);
         canvas.addEventListener('mouseleave', () => {{
