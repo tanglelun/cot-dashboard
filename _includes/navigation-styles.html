@@ -1,8 +1,4 @@
 <link rel="stylesheet" href="{{ include.prefix }}nav_market.css?v=5">
 <style>
-.scroll-aware-nav{position:sticky!important;top:0!important;z-index:1000!important;transition:transform .18s ease!important}
-.scroll-aware-nav.nav-scroll-hidden{transform:translateY(-110%)!important;pointer-events:none}
-.scroll-aware-nav:focus-within{transform:translateY(0)!important;pointer-events:auto}
-@media(prefers-reduced-motion:reduce){.scroll-aware-nav{transition:none!important}}
+.site-nav,nav.nav{position:sticky!important;top:0!important;z-index:1000!important;transform:none!important;pointer-events:auto!important}
 </style>
-<script src="{{ include.prefix }}nav-scroll.js?v=1" defer></script>
