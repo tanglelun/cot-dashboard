@@ -288,6 +288,7 @@ def write_chart_html(comm, code, chart_dates, net_values, filename):
             <canvas id="rangeChart" style="display:block;width:100%;height:62px;flex-shrink:0;touch-action:none" aria-label="调整主图与净持仓图的日期范围"></canvas>
             <div id="cotCrosshair" style="display:none;position:absolute;width:0;border-left:1px dashed #888;pointer-events:none;z-index:5"></div>
             <script src="../cot-net-chart.js?v=2"></script>
+            <script src="../cot-swipe.js?v=1" defer></script>
             <nav class="commodity-switcher" aria-label="切换品种">
                 <button type="button" id="previousCommodity" aria-label="上一个品种">上一个</button>
                 <button type="button" id="nextCommodity" aria-label="下一个品种">下一个</button>
