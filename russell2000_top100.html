@@ -11,10 +11,10 @@
 <style>
 :root{
   --tv-bg:#000;
-  --tv-panel:#050709;
-  --tv-panel-2:#090d12;
-  --tv-border:#202932;
-  --tv-border-soft:#111820;
+  --tv-panel:#141414;
+  --tv-panel-2:#161616;
+  --tv-border:#262626;
+  --tv-border-soft:#202020;
   --tv-text:#d1d4dc;
   --tv-muted:#787b86;
   --tv-faint:#5d606b;
@@ -22,7 +22,7 @@
   --tv-green:#00d109;
   --tv-red:#ff4d00;
   --tv-amber:#f6a821;
-  --tv-hover:#101820;
+  --tv-hover:#222222;
   --tv-accent:#00d109;
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -239,6 +239,9 @@ tr:hover td:first-child{background:var(--tv-hover)}
   .nav-links{order:4}
 }
 
+/* Neutral ranking controls and table surfaces. */
+.cb,.pb{border:0!important}
+.tab-pane tr:hover td{background:#222!important}
 </style>
 <script src="ranking_utils.js?v=1"></script>
 <link rel="stylesheet" href="ui.css?v=4">
@@ -642,7 +645,7 @@ function createApp(mountId, rawData, label, groupKey, coverage, asOf) {
     '<button class="cb" data-f="消费防御">消费防御</button>' +
     '<button class="cb" data-f="公用事业">公用事业</button>' +
     '<button class="cb" data-f="房地产">房地产</button></div></div></details>' +
-    '<input class="search-box" id="'+mountId+'_srch" placeholder="搜索代码或名称..."></div>' +
+    '</div>' +
     '<div class="stats"><span>共 <strong id="'+mountId+'_cnt">0</strong> 只股票 | 更新于 2026-11-30</span></div>' +
     '<div style="overflow-x:auto"><table><thead><tr>' +
     '<th class="rk" data-sort="rank">#<span class="ar"></span></th>' +
@@ -660,20 +663,17 @@ function createApp(mountId, rawData, label, groupKey, coverage, asOf) {
     btn=e.target.closest('th[data-sort]');if(btn){window[mountId+'_setSort'](btn.getAttribute('data-sort'));return;}
     btn=e.target.closest('.pb[data-page]');if(btn){window[mountId+'_goPage'](Number(btn.getAttribute('data-page')));return;}
   });
-  document.getElementById(mountId+'_srch').addEventListener('input',function(){window[mountId+'_filter']();});
   function getGain(d){var f=curTime==='y'?'y':curTime;return d[f]||0}
   function chartUrl(d){
     return 'stock_chart.html?symbol='+encodeURIComponent(d.t)+
       '&name='+encodeURIComponent(d.n)+
-      '&list=ranking&sector='+encodeURIComponent(curSector)+'&q='+encodeURIComponent(document.getElementById(mountId+'_srch').value.trim())+'&universe='+encodeURIComponent(groupKey)+
+      '&list=ranking&sector='+encodeURIComponent(curSector)+'&universe='+encodeURIComponent(groupKey)+
       '&metric='+encodeURIComponent(curTime)+
       '&sort='+encodeURIComponent(curSort.key)+
       '&dir='+encodeURIComponent(curSort.dir);
   }
   function render(){
     var arr=rankingUtils.topRows(data,curTime);
-    var q=document.getElementById(mountId+'_srch').value.toLowerCase().trim();
-    if(q)arr=arr.filter(function(d){return d.t.toLowerCase().includes(q)||d.n.toLowerCase().includes(q)});
     if(curSector!=='all')arr=arr.filter(function(d){return d.s===curSector});
     var k=curSort.key,dir=curSort.dir;
     arr.sort(function(a,b){
