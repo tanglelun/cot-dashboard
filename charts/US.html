@@ -64,7 +64,7 @@
         .commodity-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .commodity-code { color: #8b909c; font-size: 14px; font-weight: 900; }
         .commodity-link.active .commodity-code { color: #9bff00; }
-        .chart-panel { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+        .chart-panel { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; position: relative; }
         .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; padding: 8px 12px; background: var(--tv-panel); border: 1px solid var(--tv-border); border-radius: 8px; }
         .toolbar-main { min-width: 0; }
         h1 { margin: 0; font-size: 20px; font-weight: 800; color: #fff; letter-spacing: 0; }
@@ -136,17 +136,12 @@
                 <div id="tooltip" class="tooltip"></div>
             </div>
             <section id="cotNetPanel" style="background:#000;padding:16px 0;min-width:0;flex-shrink:0" aria-label="CFTC 三类净持仓">
-                <h2 style="font-size:16px;margin:0 16px 10px">CFTC 净持仓 · 张</h2>
-                <div style="display:flex;gap:18px;flex-wrap:wrap;margin:0 16px 8px;font-size:13px">
-                    <span style="color:#ff3348">━ 商业交易者 Commercial</span>
-                    <span style="color:#00cc44">━ 非商业交易者 Non-Commercial</span>
-                    <span style="color:#9180ff">━ 非报告交易者 Non-Reportable</span>
-                </div>
-                <div id="cotNetValues" style="color:#aaa;font-size:12px;margin:0 16px;min-height:36px" aria-live="polite"></div>
-                <canvas id="cotNetChart" style="display:block;width:100%;height:260px" aria-label="商业、非商业、非报告交易者净持仓历史"></canvas>
-                <p style="color:#888;font-size:12px;margin:8px 16px">来源：CFTC Legacy · Futures Only · 每周报告 · 净持仓 = 多头 − 空头；缺失数据留空</p>
+                <div id="cotNetValues" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:13px;margin:0 16px;min-height:24px" title="CFTC Legacy Futures Only；净持仓=多头−空头；缺失留空" aria-live="polite"></div>
+                <canvas id="cotNetChart" style="display:block;width:100%;height:180px" aria-label="商业、非商业、非报告交易者净持仓历史"></canvas>
             </section>
-            <script src="../cot-net-chart.js?v=1"></script>
+            <canvas id="rangeChart" style="display:block;width:100%;height:82px;flex-shrink:0;touch-action:none" aria-label="调整主图与净持仓图的日期范围"></canvas>
+            <div id="cotCrosshair" style="display:none;position:absolute;width:0;border-left:1px dashed #888;pointer-events:none;z-index:5"></div>
+            <script src="../cot-net-chart.js?v=2"></script>
             <nav class="commodity-switcher" aria-label="切换品种">
                 <button type="button" id="previousCommodity" aria-label="上一个品种">上一个</button>
                 <button type="button" id="nextCommodity" aria-label="下一个品种">下一个</button>
@@ -160,6 +155,10 @@
         const canvas = document.getElementById('chart');
         const tooltip = document.getElementById('tooltip');
         const ctx = canvas.getContext('2d');
+        const rangeCanvas = document.getElementById('rangeChart');
+        const rangeCtx = rangeCanvas.getContext('2d');
+        const crosshair = document.getElementById('cotCrosshair');
+        window.setCotHover = index => { state.hoverIndex = index; tooltip.style.display = 'none'; draw(); };
         function setupNavSearch() {
             const form = document.querySelector('.nav-search');
             if (!form) return;
@@ -271,7 +270,6 @@
         }
 
         function draw() {
-            window.drawCotNet?.(points.slice(state.start, state.end + 1));
             const width = canvas.clientWidth;
             const height = canvas.clientHeight;
             ctx.clearRect(0, 0, width, height);
@@ -285,15 +283,15 @@
 
             const hasIndex = points.some(point => point.index !== null);
             const compact = width <= 640;
-            const pad = { left: compact ? 64 : 76, right: hasIndex ? (compact ? 48 : 76) : 24, top: 28, bottom: 122 };
+            const pad = { left: compact ? 64 : 76, right: hasIndex ? (compact ? 48 : 76) : 24, top: 28, bottom: 58 };
             const plotW = width - pad.left - pad.right;
             const plotH = height - pad.top - pad.bottom;
             const slider = {
                 left: pad.left,
                 right: width - pad.right,
-                top: height - 78,
+                top: 8,
                 height: 34,
-                bottom: height - 44
+                bottom: 42
             };
             layout = { pad, plotW, plotH, slider };
 
@@ -425,10 +423,22 @@
                 ctx.globalAlpha = 1;
             }
 
-            drawSlider(slider);
+            window.drawCotNet?.(visiblePoints, state.hoverIndex, pad);
+            const ratio = window.devicePixelRatio || 1;
+            rangeCanvas.width = Math.round(rangeCanvas.clientWidth * ratio);
+            rangeCanvas.height = Math.round(rangeCanvas.clientHeight * ratio);
+            rangeCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+            drawSlider(slider, rangeCtx);
+            const mainRect = canvas.getBoundingClientRect();
+            const panelRect = crosshair.parentElement.getBoundingClientRect();
+            const subRect = document.getElementById('cotNetChart').getBoundingClientRect();
+            crosshair.style.display = state.hoverIndex >= 0 ? 'block' : 'none';
+            crosshair.style.left = `${mainRect.left - panelRect.left + pad.left + (state.hoverIndex + .5) * step}px`;
+            crosshair.style.top = `${mainRect.top - panelRect.top + pad.top}px`;
+            crosshair.style.height = `${subRect.bottom - mainRect.top - pad.top - 32}px`;
         }
 
-        function drawSlider(slider) {
+        function drawSlider(slider, ctx) {
             const trackW = slider.right - slider.left;
             const yMid = slider.top + slider.height / 2;
             const allValues = points.map(point => point.value);
@@ -509,7 +519,7 @@
             const step = plotW / visibleCount;
             const index = Math.round((x - pad.left - step / 2) / step);
 
-            if (y >= slider.top || index < 0 || index >= visibleCount) {
+            if (y >= canvas.clientHeight - pad.bottom || index < 0 || index >= visibleCount) {
                 state.hoverIndex = -1;
                 tooltip.style.display = 'none';
                 draw();
@@ -547,7 +557,7 @@
         }
 
         function startDrag(event) {
-            const rect = canvas.getBoundingClientRect();
+            const rect = rangeCanvas.getBoundingClientRect();
             const x = event.clientX - rect.left;
             const y = event.clientY - rect.top;
             const hit = getSliderHit(x, y);
@@ -555,19 +565,19 @@
             state.dragMode = hit;
             state.dragStartX = x;
             state.dragStartRange = { start: state.start, end: state.end };
-            canvas.classList.add('dragging');
-            canvas.setPointerCapture(event.pointerId);
+            rangeCanvas.classList.add('dragging');
+            rangeCanvas.setPointerCapture(event.pointerId);
             tooltip.style.display = 'none';
             event.preventDefault();
         }
 
         function moveDrag(event) {
-            const rect = canvas.getBoundingClientRect();
+            const rect = rangeCanvas.getBoundingClientRect();
             const x = event.clientX - rect.left;
             if (!state.dragMode) {
                 const y = event.clientY - rect.top;
                 const hit = getSliderHit(x, y);
-                canvas.style.cursor = hit === 'start' || hit === 'end' ? 'ew-resize' : hit === 'window' ? 'grab' : 'default';
+                rangeCanvas.style.cursor = hit === 'start' || hit === 'end' ? 'ew-resize' : hit === 'window' ? 'grab' : 'default';
                 return;
             }
 
@@ -588,8 +598,8 @@
             if (!state.dragMode) return;
             state.dragMode = null;
             state.dragStartRange = null;
-            canvas.classList.remove('dragging');
-            canvas.releasePointerCapture(event.pointerId);
+            rangeCanvas.classList.remove('dragging');
+            rangeCanvas.releasePointerCapture(event.pointerId);
             event.preventDefault();
         }
 
@@ -599,10 +609,10 @@
             tooltip.style.display = 'none';
             draw();
         });
-        canvas.addEventListener('pointerdown', startDrag);
-        canvas.addEventListener('pointermove', moveDrag);
-        canvas.addEventListener('pointerup', endDrag);
-        canvas.addEventListener('pointercancel', endDrag);
+        rangeCanvas.addEventListener('pointerdown', startDrag);
+        rangeCanvas.addEventListener('pointermove', moveDrag);
+        rangeCanvas.addEventListener('pointerup', endDrag);
+        rangeCanvas.addEventListener('pointercancel', endDrag);
         window.addEventListener('resize', resizeCanvas);
         setupCommoditySwitching();
         setupNavSearch();

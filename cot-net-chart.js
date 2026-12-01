@@ -5,22 +5,22 @@
   const readout = document.getElementById('cotNetValues');
   const series = [
     ['commercial', '商业', '#ff3348'],
-    ['value', '非商业', '#00cc44'],
-    ['nonreportable', '非报告', '#9180ff']
+    ['value', '非商业', '#009b42'],
+    ['nonreportable', '非报告', '#6554d9']
   ];
   let rows = [], geometry;
   const valid = value => typeof value === 'number' && Number.isFinite(value);
   const format = value => valid(value) ? value.toLocaleString('en-US') : '—';
   function show(row) {
-    readout.textContent = row ? `${row.date}  ·  ${series.map(([key, label]) => `${label} ${format(row[key])}`).join('  /  ')}` : '暂无 CFTC 数据';
+    readout.innerHTML = row ? `<strong style="color:#ddd">COT</strong>${series.map(([key, label, color]) => `<span style="color:${color}">${label} <b>${format(row[key])}</b></span>`).join('')}<span style="color:#777;font-size:11px">${row.date}</span>` : '暂无 CFTC 数据';
   }
-  window.drawCotNet = data => {
+  window.drawCotNet = (data, hover = -1, pad = null) => {
     rows = data;
     const w = canvas.clientWidth, h = canvas.clientHeight, dpr = window.devicePixelRatio || 1;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h);
-    const left = w <= 640 ? 64 : 76, right = w <= 640 ? 48 : 76;
+    const left = pad?.left ?? (w <= 640 ? 64 : 76), right = pad?.right ?? (w <= 640 ? 48 : 76);
     const top = 15, bottom = h - 32, width = Math.max(1, w - left - right);
     const values = rows.flatMap(row => series.map(([key]) => row[key])).filter(valid);
     let min = Math.min(0, ...values), max = Math.max(0, ...values);
@@ -29,14 +29,14 @@
     const y = v => top + (max - v) / (max - min) * (bottom - top);
     geometry = {left, width};
     ctx.font = '11px Geist, Arial, sans-serif';
-    for (let i = 0; i <= 4; i++) {
-      const value = min + (max - min) * i / 4, yy = y(value);
+    for (let i = 0; i <= 2; i++) {
+      const value = min + (max - min) * i / 2, yy = y(value);
       ctx.strokeStyle = '#242424'; ctx.beginPath(); ctx.moveTo(left, yy); ctx.lineTo(w - right, yy); ctx.stroke();
-      ctx.fillStyle = '#888'; ctx.textAlign = 'right'; ctx.fillText(Math.round(value).toLocaleString('en-US'), left - 8, yy + 4);
+      ctx.fillStyle = '#888'; ctx.textAlign = 'left'; ctx.fillText(Math.round(value).toLocaleString('en-US'), w - right + 5, yy + 4);
     }
     ctx.strokeStyle = '#666'; ctx.beginPath(); ctx.moveTo(left, y(0)); ctx.lineTo(w - right, y(0)); ctx.stroke();
     for (const [key, , color] of series) {
-      ctx.strokeStyle = color; ctx.lineWidth = 1.7; ctx.beginPath(); let previous = null;
+      ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.beginPath(); let previous = null;
       rows.forEach((row, i) => {
         if (!valid(row[key])) { previous = null; return; }
         const xx = x(i), yy = y(row[key]);
@@ -46,17 +46,32 @@
         previous = row;
       }); ctx.stroke();
     }
+    const latest = rows.at(-1);
+    let lastLabelY = -Infinity;
+    const labels = series.filter(([key]) => valid(latest?.[key])).map(([key, label, color]) => ({value:latest[key], color, yy:y(latest[key])})).sort((a,b) => a.yy-b.yy);
+    for (const label of labels) {
+      const yy = Math.max(label.yy, lastLabelY + 20); lastLabelY = yy;
+      const text = format(label.value), boxWidth = ctx.measureText(text).width + 10;
+      ctx.fillStyle = label.color; ctx.fillRect(w-right+2, yy-9, boxWidth, 18);
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(text, w-right+7, yy+4);
+    }
     ctx.lineWidth = 1; ctx.fillStyle = '#888';
     if (rows.length) {
       ctx.textAlign = 'left'; ctx.fillText(rows[0].date, left, h - 8);
       ctx.textAlign = 'right'; ctx.fillText(rows.at(-1).date, w - right, h - 8);
     }
-    show(rows.at(-1));
+    if (hover >= 0 && rows[hover]) {
+      for (const [key, , color] of series) {
+        if (!valid(rows[hover][key])) continue;
+        ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x(hover), y(rows[hover][key]), 3, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    show(rows[hover] || rows.at(-1));
   };
   canvas.addEventListener('pointermove', event => {
     if (!geometry || !rows.length) return;
     const index = Math.max(0, Math.min(rows.length - 1, Math.floor((event.clientX - canvas.getBoundingClientRect().left - geometry.left) / geometry.width * rows.length)));
-    show(rows[index]);
+    window.setCotHover?.(index);
   });
-  canvas.addEventListener('pointerleave', () => show(rows.at(-1)));
+  canvas.addEventListener('pointerleave', () => window.setCotHover?.(-1));
 })();
