@@ -332,7 +332,7 @@ body:has(.group-head) .table-scroll{border:0!important;border-radius:4px!importa
  #cotNetPanel{padding:0!important}
  #cotNetValues{font-size:11px!important;gap:8px!important;min-height:20px!important;margin-inline:16px!important}
  #cotNetChart{height:100px!important}
- #rangeChart{height:56px!important}
+ #rangeChart{height:70px!important}
  body:has(.commodity-sidebar) .commodity-switcher{gap:8px;margin-top:0}
  body:has(.commodity-sidebar) .commodity-switcher button{min-height:36px;padding:6px 10px;font-size:13px!important}
 }
