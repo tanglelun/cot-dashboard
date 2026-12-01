@@ -12,7 +12,7 @@
   const valid = value => typeof value === 'number' && Number.isFinite(value);
   const format = value => valid(value) ? value.toLocaleString('en-US') : '—';
   function show(row) {
-    readout.innerHTML = row ? `<strong style="color:#ddd">COT</strong>${series.map(([key, label, color]) => `<span style="color:${color}">${label} <b>${format(row[key])}</b></span>`).join('')}<span style="color:#777;font-size:11px">${row.date}</span>` : '暂无 CFTC 数据';
+    readout.innerHTML = row ? `<strong style="color:#ddd">COT</strong>${series.map(([key, label, color]) => `<span style="color:${color}">${label} <b>${format(row[key])}</b></span>`).join('')}` : '暂无 CFTC 数据';
   }
   window.drawCotNet = (data, hover = -1, pad = null) => {
     rows = data;
