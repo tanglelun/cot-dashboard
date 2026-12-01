@@ -263,14 +263,14 @@ tr:hover td:first-child{background:var(--tv-hover)}
 
 <div class="market-view" id="stockMarketView">
   <div class="tabs" id="tabHeaders">
-    <button class="tab active" data-tab="r2000" onclick="switchTab('r2000')" title="Russell 2000（IWM近似）">Russell 2000</button>
+    <button class="tab active" data-tab="nasdaq" onclick="switchTab('nasdaq')">Nasdaq 100</button>
     <button class="tab" data-tab="sp500" onclick="switchTab('sp500')">S&P 500</button>
-    <button class="tab" data-tab="nasdaq" onclick="switchTab('nasdaq')">Nasdaq 100</button>
+    <button class="tab" data-tab="r2000" onclick="switchTab('r2000')" title="Russell 2000（IWM近似）">Russell 2000</button>
   </div>
 
-  <div class="tab-pane active" id="pane-r2000"><div id="app-r2000"></div></div>
+  <div class="tab-pane" id="pane-r2000"><div id="app-r2000"></div></div>
   <div class="tab-pane" id="pane-sp500"><div id="app-sp500"></div></div>
-  <div class="tab-pane" id="pane-nasdaq"><div id="app-nasdaq"></div></div>
+  <div class="tab-pane active" id="pane-nasdaq"><div id="app-nasdaq"></div></div>
 </div>
 
 <div class="market-view hidden" id="sharesMarketView">
