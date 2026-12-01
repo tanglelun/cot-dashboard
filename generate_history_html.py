@@ -253,7 +253,7 @@ def write_chart_html(comm, code, chart_dates, net_values, filename):
             .chart-wrap {{ min-height: 360px; }}
         }}
     </style>
-<link rel="stylesheet" href="../ui.css?v=sidebar-280">
+<link rel="stylesheet" href="../ui.css?v=mobile-range-2">
 <script src="../ui.js?v=search-24" defer></script>
 </head>
 <body>
@@ -430,9 +430,9 @@ def write_chart_html(comm, code, chart_dates, net_values, filename):
             const slider = {{
                 left: pad.left,
                 right: width - pad.right,
-                top: 8,
-                height: 34,
-                bottom: 42
+                top: compact ? 6 : 8,
+                height: compact ? 26 : 34,
+                bottom: compact ? 32 : 42
             }};
             layout = {{ pad, plotW, plotH, slider }};
 
@@ -959,7 +959,7 @@ html = f'''---
             tr.category th:first-child {{ width: auto; min-width: auto; max-width: none; white-space: normal; }}
         }}
     </style>
-<link rel="stylesheet" href="ui.css?v=sidebar-280">
+<link rel="stylesheet" href="ui.css?v=mobile-range-2">
 <script src="ui.js?v=search-24" defer></script>
 </head>
 <body>
