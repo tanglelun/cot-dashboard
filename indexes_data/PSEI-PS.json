@@ -7,14 +7,14 @@
   "flag": "🇵🇭",
   "sector": "Asia",
   "unit": "Index Points",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "prices": [
     {
-      "time": "2026-12-02",
-      "open": 5631.0,
-      "high": 5631.0,
-      "low": 5530.5801,
-      "close": 5539.5498,
+      "time": "2026-12-03",
+      "open": 5564.29,
+      "high": 5596.8901,
+      "low": 5564.29,
+      "close": 5596.8901,
       "volume": 0
     }
   ]
