@@ -7,7 +7,7 @@
   "flag": "🇧🇪",
   "sector": "Europe",
   "unit": "Index Points",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "prices": [
     {
       "time": "1991-04-09",
@@ -72455,7 +72455,7 @@
       "high": 6265.2998,
       "low": 6196.46,
       "close": 6253.6099,
-      "volume": 0
+      "volume": 4703600
     }
   ]
 }
