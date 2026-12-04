@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-04T05:37:07.482213+00:00",
+  "updated": "2026-12-04T11:19:57.896375+00:00",
   "as_of": "2026-12-03",
-  "universe_count": 2466,
+  "universe_count": 2467,
   "scanned": 2454,
   "skipped": [
     {
@@ -33,6 +33,10 @@
       "reason": "[Errno 2] No such file or directory: '/home/runner/work/cot-dashboard/cot-dashboard/market_data/SBT.json'"
     },
     {
+      "symbol": "SNDK",
+      "reason": "Missing/stale daily history"
+    },
+    {
       "symbol": "TECH",
       "reason": "Missing/stale daily history"
     },
@@ -59,7 +63,7 @@
       "source": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv",
       "label": "S&P 500",
       "count": 503,
-      "scanned": 500,
+      "scanned": 499,
       "proxy": false
     },
     "nasdaq100": {
@@ -67,18 +71,18 @@
       "source": "https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies",
       "label": "Nasdaq 100",
       "count": 101,
-      "scanned": 101,
+      "scanned": 100,
       "proxy": false
     },
     "russell2000": {
       "date": "2026-12-04",
       "source": "https://www.ishares.com/us/products/239710/ishares-russell-2000-etf/latest-holdings.csv",
       "label": "Russell 2000 (IWM近似)",
-      "count": 1948,
-      "scanned": 1939,
+      "count": 1949,
+      "scanned": 1940,
       "proxy": true,
-      "source_as_of": "2026-12-02",
-      "excluded_equity_holdings": 11
+      "source_as_of": "2026-12-03",
+      "excluded_equity_holdings": 10
     }
   },
   "method_version": 3,

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04 05:37 UTC",
+  "updated": "2026-12-04 11:19 UTC",
   "stocks": [
     {
       "symbol": "SAFX",
@@ -19,16 +19,6 @@
       "direction": "down",
       "prev_color": "green",
       "cur_color": "red",
-      "date": "2026-12-03"
-    },
-    {
-      "symbol": "SNDK",
-      "name": "Sandisk Corporation - Common Stock When-Issued",
-      "price": 101.12,
-      "change_pct": 12.27,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
       "date": "2026-12-03"
     },
     {
@@ -122,9 +112,9 @@
       "date": "2026-12-03"
     },
     {
-      "symbol": "MU",
-      "name": "Micron Technology, Inc. - Common Stock",
-      "price": 761.1,
+      "symbol": "TER",
+      "name": "Teradyne, Inc. - Common Stock",
+      "price": 254.92,
       "change_pct": 5.78,
       "direction": "up",
       "prev_color": "white",
@@ -132,9 +122,9 @@
       "date": "2026-12-03"
     },
     {
-      "symbol": "TER",
-      "name": "Teradyne, Inc. - Common Stock",
-      "price": 254.92,
+      "symbol": "MU",
+      "name": "Micron Technology, Inc. - Common Stock",
+      "price": 761.1,
       "change_pct": 5.78,
       "direction": "up",
       "prev_color": "white",
@@ -252,16 +242,6 @@
       "date": "2026-12-03"
     },
     {
-      "symbol": "VRSK",
-      "name": "Verisk Analytics, Inc. - Common Stock",
-      "price": 196.76,
-      "change_pct": -4.09,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "red",
-      "date": "2026-12-03"
-    },
-    {
       "symbol": "CEVA",
       "name": "CEVA, Inc. - Common Stock",
       "price": 26.74,
@@ -269,6 +249,16 @@
       "direction": "up",
       "prev_color": "white",
       "cur_color": "green",
+      "date": "2026-12-03"
+    },
+    {
+      "symbol": "VRSK",
+      "name": "Verisk Analytics, Inc. - Common Stock",
+      "price": 196.76,
+      "change_pct": -4.09,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "red",
       "date": "2026-12-03"
     },
     {
@@ -462,16 +452,6 @@
       "date": "2026-12-03"
     },
     {
-      "symbol": "OXY",
-      "name": "Occidental Petroleum Corporation Common Stock",
-      "price": 55.0,
-      "change_pct": -1.93,
-      "direction": "down",
-      "prev_color": "white",
-      "cur_color": "red",
-      "date": "2026-12-03"
-    },
-    {
       "symbol": "BHE",
       "name": "Benchmark Electronics, Inc. Common Stock",
       "price": 61.87,
@@ -479,6 +459,16 @@
       "direction": "up",
       "prev_color": "red",
       "cur_color": "white",
+      "date": "2026-12-03"
+    },
+    {
+      "symbol": "OXY",
+      "name": "Occidental Petroleum Corporation Common Stock",
+      "price": 55.0,
+      "change_pct": -1.93,
+      "direction": "down",
+      "prev_color": "white",
+      "cur_color": "red",
       "date": "2026-12-03"
     },
     {
@@ -804,32 +794,10 @@
   ],
   "commodities": [
     {
-      "symbol": "ZW=F",
-      "name": "Wheat",
-      "price": 588.75,
-      "change_pct": 4.85,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-04",
-      "sector": "Agriculture"
-    },
-    {
-      "symbol": "BZ=F",
-      "name": "Brent Crude Oil",
-      "price": 89.32,
-      "change_pct": -3.89,
-      "direction": "down",
-      "prev_color": "white",
-      "cur_color": "red",
-      "date": "2026-12-04",
-      "sector": "Energy"
-    },
-    {
       "symbol": "SI=F",
       "name": "Silver",
-      "price": 44.21,
-      "change_pct": -3.74,
+      "price": 43.62,
+      "change_pct": -5.02,
       "direction": "down",
       "prev_color": "green",
       "cur_color": "red",
@@ -837,10 +805,21 @@
       "sector": "Metals"
     },
     {
+      "symbol": "ZW=F",
+      "name": "Wheat",
+      "price": 589.25,
+      "change_pct": 4.94,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "white",
+      "date": "2026-12-04",
+      "sector": "Agriculture"
+    },
+    {
       "symbol": "KE=F",
       "name": "Hard Red Winter Wheat",
-      "price": 633.0,
-      "change_pct": 2.89,
+      "price": 632.25,
+      "change_pct": 2.76,
       "direction": "up",
       "prev_color": "red",
       "cur_color": "white",
@@ -850,13 +829,24 @@
     {
       "symbol": "GC=F",
       "name": "Gold",
-      "price": 3688.7,
-      "change_pct": -2.18,
+      "price": 3671.5,
+      "change_pct": -2.64,
       "direction": "down",
       "prev_color": "green",
       "cur_color": "red",
       "date": "2026-12-04",
       "sector": "Metals"
+    },
+    {
+      "symbol": "BZ=F",
+      "name": "Brent Crude Oil",
+      "price": 90.93,
+      "change_pct": -2.16,
+      "direction": "down",
+      "prev_color": "white",
+      "cur_color": "red",
+      "date": "2026-12-04",
+      "sector": "Energy"
     },
     {
       "symbol": "URA",
@@ -867,17 +857,6 @@
       "prev_color": "white",
       "cur_color": "green",
       "date": "2026-12-03",
-      "sector": "Indexes"
-    },
-    {
-      "symbol": "MES=F",
-      "name": "S&P 500 Micro",
-      "price": 7337.25,
-      "change_pct": -1.06,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "white",
-      "date": "2026-12-04",
       "sector": "Indexes"
     },
     {
@@ -892,15 +871,15 @@
       "sector": "Indexes"
     },
     {
-      "symbol": "SB=F",
-      "name": "Sugar",
-      "price": 18.15,
-      "change_pct": 0.17,
+      "symbol": "MES=F",
+      "name": "S&P 500 Micro",
+      "price": 7365.0,
+      "change_pct": -0.68,
       "direction": "down",
-      "prev_color": "white",
-      "cur_color": "red",
-      "date": "2026-12-03",
-      "sector": "Agriculture"
+      "prev_color": "green",
+      "cur_color": "white",
+      "date": "2026-12-04",
+      "sector": "Indexes"
     }
   ]
 }
