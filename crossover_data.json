@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05 03:57 UTC",
+  "updated": "2026-12-05 13:48 UTC",
   "stocks": [
     {
       "symbol": "WULF",
@@ -272,9 +272,9 @@
       "date": "2026-12-04"
     },
     {
-      "symbol": "LRCX",
-      "name": "Lam Research Corporation - Common Stock",
-      "price": 196.5,
+      "symbol": "TWST",
+      "name": "Twist Bioscience Corporation - Common Stock",
+      "price": 110.08,
       "change_pct": -6.85,
       "direction": "down",
       "prev_color": "white",
@@ -282,9 +282,9 @@
       "date": "2026-12-04"
     },
     {
-      "symbol": "TWST",
-      "name": "Twist Bioscience Corporation - Common Stock",
-      "price": 110.08,
+      "symbol": "LRCX",
+      "name": "Lam Research Corporation - Common Stock",
+      "price": 196.5,
       "change_pct": -6.85,
       "direction": "down",
       "prev_color": "white",
@@ -714,17 +714,6 @@
   ],
   "commodities": [
     {
-      "symbol": "ZW=F",
-      "name": "Wheat",
-      "price": 584.5,
-      "change_pct": 4.1,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-04",
-      "sector": "Agriculture"
-    },
-    {
       "symbol": "URA",
       "name": "Nuclear Energy Index",
       "price": 30.13,
@@ -747,21 +736,21 @@
       "sector": "Indexes"
     },
     {
-      "symbol": "KE=F",
-      "name": "Hard Red Winter Wheat",
-      "price": 627.0,
-      "change_pct": 1.91,
+      "symbol": "HE=F",
+      "name": "Lean Hogs",
+      "price": 54.15,
+      "change_pct": 2.17,
       "direction": "up",
       "prev_color": "red",
       "cur_color": "white",
       "date": "2026-12-04",
-      "sector": "Agriculture"
+      "sector": "Livestock"
     },
     {
       "symbol": "MES=F",
       "name": "S&P 500 Micro",
-      "price": 7299.5,
-      "change_pct": -1.56,
+      "price": 7305.0,
+      "change_pct": -1.49,
       "direction": "down",
       "prev_color": "green",
       "cur_color": "red",
@@ -780,15 +769,15 @@
       "sector": "Energy"
     },
     {
-      "symbol": "SI=F",
-      "name": "Silver",
-      "price": 46.12,
-      "change_pct": 0.43,
+      "symbol": "LE=F",
+      "name": "Live Cattle",
+      "price": 218.55,
+      "change_pct": -1.02,
       "direction": "down",
-      "prev_color": "green",
-      "cur_color": "white",
+      "prev_color": "white",
+      "cur_color": "red",
       "date": "2026-12-04",
-      "sector": "Metals"
+      "sector": "Livestock"
     },
     {
       "symbol": "GC=F",
