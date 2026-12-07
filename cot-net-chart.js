@@ -58,7 +58,7 @@
     ctx.lineWidth = 1; ctx.fillStyle = '#888';
     if (hover >= 0 && rows[hover]) {
       if (hoverY !== null) {
-        ctx.strokeStyle = "#888"; ctx.setLineDash([4, 4]); ctx.beginPath();
+        ctx.strokeStyle = "#888"; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath();
         ctx.moveTo(left, hoverY); ctx.lineTo(w-right, hoverY); ctx.stroke(); ctx.setLineDash([]);
       }
       for (const [key, , color] of series) {

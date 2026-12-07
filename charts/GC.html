@@ -409,16 +409,17 @@
 
             if (state.hoverIndex >= 0) {
                 const x = pad.left + state.hoverIndex * step + step / 2;
-                ctx.strokeStyle = '#d1d4dc';
-                ctx.globalAlpha = 0.26;
+                ctx.strokeStyle = '#888';
+                ctx.globalAlpha = 1;
+                ctx.lineWidth = 1;
+                ctx.setLineDash([3, 3]);
                 ctx.beginPath();
-                ctx.moveTo(x, pad.top);
-                ctx.lineTo(x, height - pad.bottom);
                 if (Number.isFinite(state.hoverY)) {
                     ctx.moveTo(pad.left, state.hoverY);
                     ctx.lineTo(width - pad.right, state.hoverY);
                 }
                 ctx.stroke();
+                ctx.setLineDash([]);
                 ctx.globalAlpha = 1;
             }
 
