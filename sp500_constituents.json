@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05 13:51 UTC",
+  "updated": "2026-12-07 23:06 UTC",
   "source": "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
   "items": [
     {
@@ -29,10 +29,6 @@
     {
       "symbol": "AMD",
       "name": "Advanced Micro Devices"
-    },
-    {
-      "symbol": "AES",
-      "name": "AES Corporation"
     },
     {
       "symbol": "AFL",
@@ -249,10 +245,6 @@
     {
       "symbol": "BBY",
       "name": "Best Buy"
-    },
-    {
-      "symbol": "TECH",
-      "name": "Bio-Techne"
     },
     {
       "symbol": "BIIB",
@@ -1579,6 +1571,10 @@
       "name": "Robinhood Markets"
     },
     {
+      "symbol": "RKT",
+      "name": "Rocket Companies"
+    },
+    {
       "symbol": "ROK",
       "name": "Rockwell Automation"
     },
@@ -1633,6 +1629,10 @@
     {
       "symbol": "NOW",
       "name": "ServiceNow"
+    },
+    {
+      "symbol": "SN",
+      "name": "SharkNinja"
     },
     {
       "symbol": "SHW",
