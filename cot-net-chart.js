@@ -8,7 +8,7 @@
     ['value', '非商业', '#009b42'],
     ['nonreportable', '非报告', '#6554d9']
   ];
-  let rows = [], geometry;
+  let rows = [], geometry, hoverY = null;
   const valid = value => typeof value === 'number' && Number.isFinite(value);
   const format = value => valid(value) ? value.toLocaleString('en-US') : '—';
   function show(row) {
@@ -27,7 +27,7 @@
     const extra = (max - min || 1) * .08; min -= extra; max += extra;
     const x = i => left + (i + .5) * width / Math.max(1, rows.length);
     const y = v => top + (max - v) / (max - min) * (bottom - top);
-    geometry = {left, width};
+    geometry = {left, width, top, bottom};
     ctx.font = '11px Geist, Arial, sans-serif';
     for (let i = 0; i <= 2; i++) {
       const value = min + (max - min) * i / 2, yy = y(value);
@@ -57,6 +57,10 @@
     }
     ctx.lineWidth = 1; ctx.fillStyle = '#888';
     if (hover >= 0 && rows[hover]) {
+      if (hoverY !== null) {
+        ctx.strokeStyle = "#888"; ctx.setLineDash([4, 4]); ctx.beginPath();
+        ctx.moveTo(left, hoverY); ctx.lineTo(w-right, hoverY); ctx.stroke(); ctx.setLineDash([]);
+      }
       for (const [key, , color] of series) {
         if (!valid(rows[hover][key])) continue;
         ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x(hover), y(rows[hover][key]), 3, 0, Math.PI * 2); ctx.fill();
@@ -67,7 +71,8 @@
   canvas.addEventListener('pointermove', event => {
     if (!geometry || !rows.length) return;
     const index = Math.max(0, Math.min(rows.length - 1, Math.floor((event.clientX - canvas.getBoundingClientRect().left - geometry.left) / geometry.width * rows.length)));
+    hoverY = Math.max(geometry.top, Math.min(geometry.bottom, event.clientY - canvas.getBoundingClientRect().top));
     window.setCotHover?.(index);
   });
-  canvas.addEventListener('pointerleave', () => window.setCotHover?.(-1));
+  canvas.addEventListener('pointerleave', () => { hoverY = null; window.setCotHover?.(-1); });
 })();

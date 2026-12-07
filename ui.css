@@ -336,3 +336,5 @@ body:has(.group-head) .table-scroll{border:0!important;border-radius:4px!importa
  body:has(.commodity-sidebar) .commodity-switcher{gap:8px;margin-top:0}
  body:has(.commodity-sidebar) .commodity-switcher button{min-height:36px;padding:6px 10px;font-size:13px!important}
 }
+
+#chart,#cotNetChart{cursor:crosshair}

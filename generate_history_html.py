@@ -301,7 +301,7 @@ def write_chart_html(comm, code, chart_dates, net_values, filename):
         const rangeCanvas = document.getElementById('rangeChart');
         const rangeCtx = rangeCanvas.getContext('2d');
         const crosshair = document.getElementById('cotCrosshair');
-        window.setCotHover = index => {{ state.hoverIndex = index; tooltip.style.display = 'none'; draw(); }};
+        window.setCotHover = index => {{ state.hoverIndex = index; state.hoverY = null; tooltip.style.display = 'none'; draw(); }};
         function setupNavSearch() {{
             const form = document.querySelector('.nav-search');
             if (!form) return;
@@ -560,6 +560,10 @@ def write_chart_html(comm, code, chart_dates, net_values, filename):
                 ctx.beginPath();
                 ctx.moveTo(x, pad.top);
                 ctx.lineTo(x, height - pad.bottom);
+                if (Number.isFinite(state.hoverY)) {{
+                    ctx.moveTo(pad.left, state.hoverY);
+                    ctx.lineTo(width - pad.right, state.hoverY);
+                }}
                 ctx.stroke();
                 ctx.globalAlpha = 1;
             }}
@@ -660,7 +664,7 @@ def write_chart_html(comm, code, chart_dates, net_values, filename):
             const step = plotW / visibleCount;
             const index = Math.round((x - pad.left - step / 2) / step);
 
-            if (y >= canvas.clientHeight - pad.bottom || index < 0 || index >= visibleCount) {{
+            if (y < pad.top || y >= canvas.clientHeight - pad.bottom || index < 0 || index >= visibleCount) {{
                 state.hoverIndex = -1;
                 tooltip.style.display = 'none';
                 draw();
@@ -668,6 +672,7 @@ def write_chart_html(comm, code, chart_dates, net_values, filename):
             }}
 
             state.hoverIndex = index;
+            state.hoverY = y;
             const point = points[state.start + index];
             const indexLine = point.index === null ? '' : `<br><span style="color:#fff">Futures Index: ${{point.index.toFixed(2)}}</span>`;
             tooltip.innerHTML = `<strong>${{point.date}}</strong><br><span class="${{point.value >= 0 ? 'value-pos' : 'value-neg'}}">Net: ${{formatNumber(point.value)}}</span>${{indexLine}}`;

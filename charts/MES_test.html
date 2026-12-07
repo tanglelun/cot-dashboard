@@ -259,6 +259,10 @@
                 ctx.beginPath();
                 ctx.moveTo(x, pad.top);
                 ctx.lineTo(x, height - pad.bottom);
+                if (Number.isFinite(state.hoverY)) {
+                    ctx.moveTo(pad.left, state.hoverY);
+                    ctx.lineTo(width - pad.right, state.hoverY);
+                }
                 ctx.stroke();
                 ctx.globalAlpha = 1;
             }
@@ -355,6 +359,7 @@
             }
 
             state.hoverIndex = index;
+            state.hoverY = y;
             const point = points[state.start + index];
             const indexLine = point.index === null ? '' : `<br><span style="color:#72a8ff">Futures Index: ${point.index.toFixed(2)}</span>`;
             tooltip.innerHTML = `<strong>${point.date}</strong><br><span class="${point.value >= 0 ? 'value-pos' : 'value-neg'}">Net: ${formatNumber(point.value)}</span>${indexLine}`;
