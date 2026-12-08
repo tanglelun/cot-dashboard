@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T07:59:44.833672+00:00",
+  "updated": "2026-12-08T15:59:31.421447+00:00",
   "as_of": "2026-12-07",
   "universe_count": 2466,
   "scanned": 2457,
@@ -65,7 +65,7 @@
       "count": 1948,
       "scanned": 1940,
       "proxy": true,
-      "source_as_of": "2026-12-04",
+      "source_as_of": "2026-12-07",
       "excluded_equity_holdings": 10
     }
   },
