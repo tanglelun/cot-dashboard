@@ -7,7 +7,7 @@
   "flag": "🇺🇸",
   "sector": "Major",
   "unit": "Index Points",
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "prices": [
     {
       "time": "1992-01-02",
@@ -70367,7 +70367,7 @@
       "high": 50905.9219,
       "low": 50322.2109,
       "close": 50420.6094,
-      "volume": 613189506
+      "volume": 613180000
     }
   ]
 }

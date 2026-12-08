@@ -7,7 +7,7 @@
   "flag": "🇪🇺",
   "sector": "Europe",
   "unit": "Index Points",
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "prices": [
     {
       "time": "2007-03-30",
@@ -39503,7 +39503,7 @@
       "high": 6217.8999,
       "low": 6179.8398,
       "close": 6188.3901,
-      "volume": 0
+      "volume": 14395700
     }
   ]
 }
