@@ -4,7 +4,7 @@ body:has(#fearView) .wrap{max-width:1440px;margin-inline:auto}
 #tabs .tab{border:0!important}
 #fearView{padding:0!important;min-height:0}
 #fearModeTabs{margin:0 0 32px!important;padding:4px!important;border-radius:12px!important}
-#fearOverview{grid-template-columns:minmax(0,640px) minmax(280px,1fr)!important;gap:64px!important;padding:0!important;min-height:0;align-items:center}
+#fearOverview{grid-template-columns:minmax(0,640px) minmax(280px,480px)!important;gap:32px!important;padding:0!important;min-height:0;align-items:center}
 #fearOverview .gauge-card{max-width:640px;width:100%}
 #fearOverview .gauge-title{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0 0 16px}
 #fearTitle{font-size:18px;font-weight:600;letter-spacing:0;text-transform:none}
@@ -12,7 +12,7 @@ body:has(#fearView) .wrap{max-width:1440px;margin-inline:auto}
 #fearOverview .gauge-wrap{width:100%;min-height:0;margin:0}
 #fearScore{font-size:40px;bottom:8px;font-weight:600}
 #fearState{font-size:18px;font-weight:500;margin:8px 0 0}
-#fearPrevious{min-height:0;padding:0;gap:24px;width:100%;max-width:480px;justify-self:end}
+#fearPrevious{min-height:0;padding:0;gap:24px;width:100%;max-width:480px;justify-self:start}
 #fearPrevious .previous-row{grid-template-columns:minmax(96px,1fr) minmax(100px,1.2fr) 48px;gap:16px;padding:16px 0!important}
 #fearPrevious .previous-label{font-weight:400;line-height:1.5}
 #fearPrevious .previous-rating{font-size:16px;font-weight:500;line-height:1.5}
