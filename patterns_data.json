@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T05:50:23.536920+00:00",
+  "updated": "2026-12-09T07:06:51.611298+00:00",
   "as_of": "2026-12-08",
   "universe_count": 2466,
   "scanned": 2457,
@@ -61,7 +61,7 @@
     "russell2000": {
       "date": "2026-12-09",
       "source": "https://www.ishares.com/us/products/239710/ishares-russell-2000-etf/latest-holdings.csv",
-      "label": "Russell 2000 (IWM近似)",
+      "label": "Russell 2000 (IWM proxy)",
       "count": 1948,
       "scanned": 1940,
       "proxy": true,
@@ -76,7 +76,7 @@
       "name": "Q2 HOLDINGS INC",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -297,7 +297,7 @@
       "name": "VERADERMICS",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -738,7 +738,7 @@
       "name": "AAR",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -1058,7 +1058,7 @@
       "name": "APOGEE ENTERPRISES",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -1394,7 +1394,7 @@
       "name": "AERSALE CORP",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -1554,7 +1554,7 @@
       "name": "ATMUS FILTRATION TECHNOLOGIES",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -1714,7 +1714,7 @@
       "name": "CONCRETE PUMPING HOLDINGS INC",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -2207,7 +2207,7 @@
       "name": "CENTURI HOLDINGS INC",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -2367,7 +2367,7 @@
       "name": "CTS CORP",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -2527,7 +2527,7 @@
       "name": "COVENANT LOGISTICS GROUP INC CLASS",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -2687,7 +2687,7 @@
       "name": "ENERGY RECOVERY",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -3155,7 +3155,7 @@
       "name": "FRANKLIN ELECTRIC",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -3536,7 +3536,7 @@
       "name": "JETBLUE AIRWAYS",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -3696,7 +3696,7 @@
       "name": "KAILERA THERAPEUTICS INC",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -3856,7 +3856,7 @@
       "name": "MAZE THERAPEUTICS",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -4016,7 +4016,7 @@
       "name": "MIRION TECHNOLOGIES CLASS A",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -4525,7 +4525,7 @@
       "name": "PERIMETER GROUP",
       "sector": "Materials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -4693,7 +4693,7 @@
       "name": "RELAY THERAPEUTICS",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -4861,7 +4861,7 @@
       "name": "SKY HARBOUR GROUP CLASS A",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -5013,7 +5013,7 @@
       "name": "STAGWELL CLASS A",
       "sector": "Communication",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -5365,7 +5365,7 @@
       "name": "TRUSTCO BANK CORP",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -5689,7 +5689,7 @@
       "name": "VICTORY CAPITAL HOLDINGS CLASS A",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -6205,7 +6205,7 @@
       "name": "ENTRAVISION COMMUNICATIONS CORP CL",
       "sector": "Communication",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -6365,7 +6365,7 @@
       "name": "EDGEWISE THERAPEUTICS",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -6681,7 +6681,7 @@
       "name": "FOSSIL GROUP",
       "sector": "Consumer Discretionary",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -6841,7 +6841,7 @@
       "name": "HIMALAYA SHIPPING LTD",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -7638,7 +7638,7 @@
       "name": "NEXTDECADE",
       "sector": "Energy",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -7798,7 +7798,7 @@
       "name": "OMNIAB INC",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -7966,7 +7966,7 @@
       "name": "PRIME MEDICINE",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -8146,7 +8146,7 @@
       "name": "RHINEBECK BANCORP INC",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -8414,7 +8414,7 @@
       "name": "REGENXBIO",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -8742,7 +8742,7 @@
       "name": "SEPTERNA",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -8906,7 +8906,7 @@
       "name": "SUPER GROUP LTD",
       "sector": "Consumer Discretionary",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -9106,7 +9106,7 @@
       "name": "SI BONE",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -9274,7 +9274,7 @@
       "name": "SPYRE THERAPEUTICS INC",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -9759,7 +9759,7 @@
       "name": "VERASTEM INC",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -9919,7 +9919,7 @@
       "name": "ZETA GLOBAL HOLDINGS CLASS A",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -10079,7 +10079,7 @@
       "name": "COLUMBUS MCKINNON CORP",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -10699,7 +10699,7 @@
       "name": "FIGS CLASS A",
       "sector": "Consumer Discretionary",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -10859,7 +10859,7 @@
       "name": "ENERGY VAULT HOLDINGS",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -11019,7 +11019,7 @@
       "name": "ENERGY VAULT HOLDINGS",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -11692,7 +11692,7 @@
       "name": "RCI HOSPITALITY HOLDINGS INC",
       "sector": "Consumer Discretionary",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -11924,7 +11924,7 @@
       "name": "RYERSON HOLDING",
       "sector": "Materials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -12252,7 +12252,7 @@
       "name": "TRANSCAT",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -12420,7 +12420,7 @@
       "name": "CLEAR SECURE CLASS A",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -12572,7 +12572,7 @@
       "name": "CONCRETE PUMPING HOLDINGS INC",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -12800,7 +12800,7 @@
       "name": "BENITEC BIOPHARMA INC",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -13032,7 +13032,7 @@
       "name": "PATHWARD FINANCIAL INC",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -13532,7 +13532,7 @@
       "name": "VIANT TECHNOLOGY INC CLASS A",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -14088,7 +14088,7 @@
       "name": "STARFIGHTERS SPACE INC",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -14296,7 +14296,7 @@
       "name": "FLUOR CORP",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -14688,7 +14688,7 @@
       "name": "ACUSHNET HOLDINGS CORP",
       "sector": "Consumer Discretionary",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -14928,7 +14928,7 @@
       "name": "LIONSGATE STUDIOS",
       "sector": "Communication",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -15628,7 +15628,7 @@
       "name": "OVID THERAPEUTICS",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -15860,7 +15860,7 @@
       "name": "PIONEER BANCORP INC",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -16408,7 +16408,7 @@
       "name": "STEPSTONE GROUP INC CLASS A",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -16572,7 +16572,7 @@
       "name": "SUNCOKE ENERGY",
       "sector": "Materials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -16856,7 +16856,7 @@
       "name": "FIRST TRACKS BIOTHERAPEUTICS INC",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -17020,7 +17020,7 @@
       "name": "JOHN WILEY AND SONS CLASS A",
       "sector": "Communication",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -17324,7 +17324,7 @@
       "name": "ACCEL ENTERTAINMENT CLASS A",
       "sector": "Consumer Discretionary",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -17484,7 +17484,7 @@
       "name": "AMPCO PITTSBURGH CORP",
       "sector": "Materials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -17824,7 +17824,7 @@
       "name": "HELEN OF TROY LTD",
       "sector": "Consumer Discretionary",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -18412,7 +18412,7 @@
       "name": "LIGAND PHARMACEUTICALS",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -18572,7 +18572,7 @@
       "name": "ORUKA THERAPEUTICS",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -18736,7 +18736,7 @@
       "name": "RELAY THERAPEUTICS",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -19128,7 +19128,7 @@
       "name": "UFP INDUSTRIES",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -19308,7 +19308,7 @@
       "name": "US PHYSICAL THERAPY INC",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -19468,7 +19468,7 @@
       "name": "WORKIVA CLASS A",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -19752,7 +19752,7 @@
       "name": "ACI WORLDWIDE",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -20208,7 +20208,7 @@
       "name": "ALEXANDERS REIT INC",
       "sector": "Real Estate",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -21310,7 +21310,7 @@
       "name": "ADTRAN HOLDINGS INC",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -21482,7 +21482,7 @@
       "name": "AH REALTY INC",
       "sector": "Real Estate",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -21950,7 +21950,7 @@
       "name": "BEL FUSE CLASS B",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -22126,7 +22126,7 @@
       "name": "ERASCA",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -22302,7 +22302,7 @@
       "name": "ENERGY RECOVERY",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -22810,7 +22810,7 @@
       "name": "OPPFI INC CLASS A",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -23022,7 +23022,7 @@
       "name": "PERMA FIX ENVIRONMENTAL SERVICES I",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -23442,7 +23442,7 @@
       "name": "PENNYMAC FINANCIAL SERVICES",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -24122,7 +24122,7 @@
       "name": "PROPETRO HOLDING",
       "sector": "Energy",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -24526,7 +24526,7 @@
       "name": "SCHRODINGER INC",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -24758,7 +24758,7 @@
       "name": "SL GREEN REALTY REIT CORP",
       "sector": "Real Estate",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -25706,7 +25706,7 @@
       "name": "BANNER CORP",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -26146,7 +26146,7 @@
       "name": "GULFPORT ENERGY",
       "sector": "Energy",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -26318,7 +26318,7 @@
       "name": "MAGNOLIA OIL GAS CORP CLASS A",
       "sector": "Energy",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -26486,7 +26486,7 @@
       "name": "NORTHERN OIL AND GAS",
       "sector": "Energy",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -26662,7 +26662,7 @@
       "name": "PULSE BIOSCIENCES",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -26894,7 +26894,7 @@
       "name": "ARS PHARMACEUTICALS",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -27070,7 +27070,7 @@
       "name": "UNIVERSAL HEALTH REALTY INCOME TRU",
       "sector": "Real Estate",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -27298,7 +27298,7 @@
       "name": "AXCELIS TECHNOLOGIES",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -27474,7 +27474,7 @@
       "name": "ACM RESEARCH CLASS A",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -27650,7 +27650,7 @@
       "name": "ARGAN",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -28002,7 +28002,7 @@
       "name": "ALKAMI TECHNOLOGY",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -28370,7 +28370,7 @@
       "name": "ANAPTYSBIO",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -28594,7 +28594,7 @@
       "name": "ARDMORE SHIPPING CORP",
       "sector": "Energy",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -28770,7 +28770,7 @@
       "name": "BLACKSTONE MORTGAGE TRUST REIT CLA",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -29518,7 +29518,7 @@
       "name": "KADANT INC",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -30131,7 +30131,7 @@
       "name": "KNIFE RIVER CORP",
       "sector": "Materials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -30371,7 +30371,7 @@
       "name": "KRONOS WORLDWIDE",
       "sector": "Materials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -30724,7 +30724,7 @@
       "name": "INTUITIVE MACHINES INC CLASS A",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -31077,7 +31077,7 @@
       "name": "METALLUS INC",
       "sector": "Materials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -31253,7 +31253,7 @@
       "name": "NABORS INDUSTRIES",
       "sector": "Energy",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -31429,7 +31429,7 @@
       "name": "ENPRO",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -31605,7 +31605,7 @@
       "name": "ONITY GROUP INC",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -31825,7 +31825,7 @@
       "name": "PARK AEROSPACE CORP",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -32001,7 +32001,7 @@
       "name": "PREFORMED LINE PRODUCTS",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -32177,7 +32177,7 @@
       "name": "POWER INTEGRATIONS",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -32353,7 +32353,7 @@
       "name": "RAPPORT THERAPEUTICS",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -32905,7 +32905,7 @@
       "name": "WISDOMTREE",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -33081,7 +33081,7 @@
       "name": "DENALI THERAPEUTICS",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -33293,7 +33293,7 @@
       "name": "8X8 INC",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -33569,7 +33569,7 @@
       "name": "GMR SOLUTIONS INC CLASS A",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -33797,7 +33797,7 @@
       "name": "PROFICIENT AUTO LOGISTICS",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -34521,7 +34521,7 @@
       "name": "SCHOLASTIC",
       "sector": "Communication",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -34713,7 +34713,7 @@
       "name": "AGILYSYS INC",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -35085,7 +35085,7 @@
       "name": "AMERICAN STATES WATER",
       "sector": "Utilities",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -35469,7 +35469,7 @@
       "name": "CAMPING WORLD HOLDINGS INC CLASS A",
       "sector": "Consumer Discretionary",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "clear",
@@ -35681,7 +35681,7 @@
       "name": "HIPPO HOLDINGS",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -35897,7 +35897,7 @@
       "name": "YESWAY INC CLASS A",
       "sector": "Consumer Staples",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -36293,7 +36293,7 @@
       "name": "SCHRODINGER INC",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "clear",
@@ -36561,7 +36561,7 @@
       "name": "ACLARIS THERAPEUTICS",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -37029,7 +37029,7 @@
       "name": "BENITEC BIOPHARMA INC",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -37199,7 +37199,7 @@
       "name": "CIVEO CORP",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -37519,7 +37519,7 @@
       "name": "NLIGHT",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -37681,7 +37681,7 @@
       "name": "MITEK SYSTEMS INC",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -37923,7 +37923,7 @@
       "name": "MINIMED INC",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -38347,7 +38347,7 @@
       "name": "PHIBRO ANIMAL HEALTH CORP CLASS A",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -38907,7 +38907,7 @@
       "name": "AMYLYX PHARMACEUTICALS",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -39069,7 +39069,7 @@
       "name": "BROOKFIELD BUSINESS CORP CLASS A",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -39251,7 +39251,7 @@
       "name": "CERTARA",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -39742,7 +39742,7 @@
       "name": "DYNE THERAPEUTICS",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -40078,7 +40078,7 @@
       "name": "ENLIVEN THERAPEUTICS",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -40248,7 +40248,7 @@
       "name": "GREENE BANCORP",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -40740,7 +40740,7 @@
       "name": "PROTHENA PLC",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -41108,7 +41108,7 @@
       "name": "SAFE BULKERS",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -41286,7 +41286,7 @@
       "name": "SPRUCE BIOSCIENCES",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -41456,7 +41456,7 @@
       "name": "TREVI THERAPEUTICS",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -41627,7 +41627,7 @@
       "name": "ATLANTA BRAVES HOLDINGS SERIES A",
       "sector": "Communication",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -42071,7 +42071,7 @@
       "name": "BURFORD CAPITAL LTD",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -42221,7 +42221,7 @@
       "name": "CNO FINANCIAL GROUP",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -42383,7 +42383,7 @@
       "name": "TORRID HOLDINGS INC",
       "sector": "Consumer Discretionary",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -42919,7 +42919,7 @@
       "name": "JBG SMITH PROPERTIES",
       "sector": "Real Estate",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -43070,7 +43070,7 @@
       "name": "CS DISCO",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -43220,7 +43220,7 @@
       "name": "NABORS INDUSTRIES",
       "sector": "Energy",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -43374,7 +43374,7 @@
       "name": "OCUGEN",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -43854,7 +43854,7 @@
       "name": "SMITH MIDLAND CORP",
       "sector": "Materials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -44024,7 +44024,7 @@
       "name": "TURTLE BEACH",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -44194,7 +44194,7 @@
       "name": "ARDAGH METAL PACKAGING SA",
       "sector": "Materials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -44925,7 +44925,7 @@
       "name": "BEL FUSE CLASS A",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -45139,7 +45139,7 @@
       "name": "CTS CORP",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -45665,7 +45665,7 @@
       "name": "GRAFTECH INTERNATIONAL LTD",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -46178,7 +46178,7 @@
       "name": "LADDER CAPITAL CORP CLASS A",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -46448,7 +46448,7 @@
       "name": "STRIDE INC",
       "sector": "Consumer Discretionary",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -46734,7 +46734,7 @@
       "name": "NEXTDECADE",
       "sector": "Energy",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -47615,7 +47615,7 @@
       "name": "VIASAT INC",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -47850,7 +47850,7 @@
       "name": "ZYMEWORKS",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -48198,7 +48198,7 @@
       "name": "ASHLAND",
       "sector": "Materials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -48662,7 +48662,7 @@
       "name": "BLACKBAUD",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -49391,7 +49391,7 @@
       "name": "GLOBANT",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -49569,7 +49569,7 @@
       "name": "HUNTSMAN CORP",
       "sector": "Materials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -49731,7 +49731,7 @@
       "name": "DISC MEDICINE",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -50056,7 +50056,7 @@
       "name": "MATIV HOLDINGS",
       "sector": "Materials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -50400,7 +50400,7 @@
       "name": "RGC RESOURCES INC",
       "sector": "Utilities",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -50886,7 +50886,7 @@
       "name": "SOLID BIOSCIENCES INC",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -52097,7 +52097,7 @@
       "name": "ZENAS BIOPHARMA",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -52793,7 +52793,7 @@
       "name": "SEVEN HILLS REALTY TRUST",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -53195,7 +53195,7 @@
       "name": "YORK WATER",
       "sector": "Utilities",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -54128,7 +54128,7 @@
       "name": "CRESCENT BIOPHARMA",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -54363,7 +54363,7 @@
       "name": "COMMERCIAL BANCGROUP INC",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -54617,7 +54617,7 @@
       "name": "COHEN & STEERS INC",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -55331,7 +55331,7 @@
       "name": "FREQUENCY ELECTRONICS INC",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -55723,7 +55723,7 @@
       "name": "HIGHWOODS PROPERTIES REIT",
       "sector": "Real Estate",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -55965,7 +55965,7 @@
       "name": "HUNTSMAN CORP",
       "sector": "Materials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -56215,7 +56215,7 @@
       "name": "IMMUNOME",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -56727,7 +56727,7 @@
       "name": "MAUI LAND AND PINEAPPLE INC",
       "sector": "Real Estate",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -57156,7 +57156,7 @@
       "name": "QUANEX BUILDING PRODUCTS CORP",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -57398,7 +57398,7 @@
       "name": "ORMAT TECH INC",
       "sector": "Utilities",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -57628,7 +57628,7 @@
       "name": "PERIMETER GROUP",
       "sector": "Materials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -57858,7 +57858,7 @@
       "name": "PTC THERAPEUTICS",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -58092,7 +58092,7 @@
       "name": "REMITLY GLOBAL",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -58394,7 +58394,7 @@
       "name": "SUNRUN INC",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -58624,7 +58624,7 @@
       "name": "UNITED STATES LIME AND MINERALS IN",
       "sector": "Materials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -58866,7 +58866,7 @@
       "name": "VISHAY PRECISION GROUP",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -59044,7 +59044,7 @@
       "name": "VISHAY INTERTECHNOLOGY",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -59504,7 +59504,7 @@
       "name": "WEIS MARKETS",
       "sector": "Consumer Staples",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -59723,7 +59723,7 @@
       "name": "MISSION PRODUCE INC",
       "sector": "Consumer Staples",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -59910,7 +59910,7 @@
       "name": "DIVERSIFIED ENERGY COMPANY",
       "sector": "Energy",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -60258,7 +60258,7 @@
       "name": "ECB BANCORP INC",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -60488,7 +60488,7 @@
       "name": "HIGHPEAK ENERGY INC",
       "sector": "Energy",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -60659,7 +60659,7 @@
       "name": "LEE ENTERPRISES INC",
       "sector": "Communication",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -60849,7 +60849,7 @@
       "name": "SM ENERGY",
       "sector": "Energy",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -61020,7 +61020,7 @@
       "name": "WHITEHAWK THERAPEUTICS",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -61472,7 +61472,7 @@
       "name": "ARTERIS INC",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -61650,7 +61650,7 @@
       "name": "ATN INTERNATIONAL INC",
       "sector": "Communication",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -62046,7 +62046,7 @@
       "name": "EDGEWELL PERSONAL CARE",
       "sector": "Consumer Staples",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -62535,7 +62535,7 @@
       "name": "FIRSTCASH HOLDINGS INC",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -62749,7 +62749,7 @@
       "name": "GERON",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -62943,7 +62943,7 @@
       "name": "HALLADOR ENERGY",
       "sector": "Utilities",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -63121,7 +63121,7 @@
       "name": "H2O AMERICA",
       "sector": "Utilities",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -63351,7 +63351,7 @@
       "name": "IMMIX BIOPHARMA",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -63529,7 +63529,7 @@
       "name": "INHIBRX BIOSCIENCES INC",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -64353,7 +64353,7 @@
       "name": "PENGUIN SOLUTIONS INC",
       "sector": "Information Technology",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -64531,7 +64531,7 @@
       "name": "FREIGHTCAR AMERICA INC",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -64900,7 +64900,7 @@
       "name": "LIBERTY CAPITAL SERIES A",
       "sector": "Communication",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -65310,7 +65310,7 @@
       "name": "USA TODAY INC",
       "sector": "Communication",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -65715,7 +65715,7 @@
       "name": "GULFPORT ENERGY",
       "sector": "Energy",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -65921,7 +65921,7 @@
       "name": "SOLID BIOSCIENCES INC",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -66111,7 +66111,7 @@
       "name": "SMITH MIDLAND CORP",
       "sector": "Materials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -66515,7 +66515,7 @@
       "name": "PRO DEX INC",
       "sector": "Health Care",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -66813,7 +66813,7 @@
       "name": "USA TODAY INC",
       "sector": "Communication",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -67083,7 +67083,7 @@
       "name": "XPONENTIAL FITNESS CLASS A",
       "sector": "Consumer Discretionary",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -67341,7 +67341,7 @@
       "name": "STEWART INFO SERVICES CORP",
       "sector": "Financials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "bottom",
       "structure": "potential",
@@ -67551,7 +67551,7 @@
       "name": "CADRE HOLDINGS",
       "sector": "Industrials",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -67985,7 +67985,7 @@
       "name": "SAVERS VALUE VILLAGE",
       "sector": "Consumer Discretionary",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",
@@ -68223,7 +68223,7 @@
       "name": "NATIONAL VISION HOLDINGS",
       "sector": "Consumer Discretionary",
       "indexes": [
-        "Russell 2000 (IWM近似)"
+        "Russell 2000 (IWM proxy)"
       ],
       "kind": "top",
       "structure": "potential",

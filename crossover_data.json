@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09 05:50 UTC",
+  "updated": "2026-12-09 07:06 UTC",
   "stocks": [
     {
       "symbol": "APP",
@@ -762,20 +762,20 @@
       "date": "2026-12-08"
     },
     {
-      "symbol": "MRVL",
-      "name": "Marvell Technology, Inc. - Common Stock",
-      "price": 146.79,
-      "change_pct": 0.05,
+      "symbol": "CAT",
+      "name": "Caterpillar, Inc. Common Stock",
+      "price": 563.4,
+      "change_pct": -0.05,
       "direction": "down",
       "prev_color": "white",
       "cur_color": "red",
       "date": "2026-12-08"
     },
     {
-      "symbol": "CAT",
-      "name": "Caterpillar, Inc. Common Stock",
-      "price": 563.4,
-      "change_pct": -0.05,
+      "symbol": "MRVL",
+      "name": "Marvell Technology, Inc. - Common Stock",
+      "price": 146.79,
+      "change_pct": 0.05,
       "direction": "down",
       "prev_color": "white",
       "cur_color": "red",
@@ -786,8 +786,8 @@
     {
       "symbol": "ZW=F",
       "name": "Wheat",
-      "price": 580.25,
-      "change_pct": 4.88,
+      "price": 580.0,
+      "change_pct": 4.84,
       "direction": "up",
       "prev_color": "red",
       "cur_color": "white",
@@ -797,8 +797,8 @@
     {
       "symbol": "ZC=F",
       "name": "Corn",
-      "price": 452.5,
-      "change_pct": 3.55,
+      "price": 453.0,
+      "change_pct": 3.66,
       "direction": "up",
       "prev_color": "red",
       "cur_color": "green",
@@ -808,24 +808,13 @@
     {
       "symbol": "KE=F",
       "name": "Hard Red Winter Wheat",
-      "price": 625.25,
-      "change_pct": 2.37,
+      "price": 626.0,
+      "change_pct": 2.5,
       "direction": "up",
       "prev_color": "red",
       "cur_color": "white",
       "date": "2026-12-09",
       "sector": "Agriculture"
-    },
-    {
-      "symbol": "SI=F",
-      "name": "Silver",
-      "price": 45.44,
-      "change_pct": 1.15,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "green",
-      "date": "2026-12-09",
-      "sector": "Metals"
     },
     {
       "symbol": "FAN",
@@ -837,6 +826,17 @@
       "cur_color": "red",
       "date": "2026-12-08",
       "sector": "Indexes"
+    },
+    {
+      "symbol": "SI=F",
+      "name": "Silver",
+      "price": 45.02,
+      "change_pct": 0.22,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "white",
+      "date": "2026-12-09",
+      "sector": "Metals"
     }
   ]
 }
