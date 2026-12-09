@@ -4,7 +4,7 @@ body:has(#fearView) .wrap{max-width:1440px;margin-inline:auto}
 #tabs .tab{border:0!important}
 #fearView{padding:0!important;min-height:0}
 #fearModeTabs{margin:0 0 32px!important;padding:4px!important;border-radius:12px!important}
-#fearOverview{grid-template-columns:minmax(0,640px) minmax(280px,480px)!important;gap:32px!important;padding:0!important;min-height:0;align-items:center}
+#fearOverview{grid-template-columns:minmax(0,640px) minmax(280px,480px)!important;gap:32px!important;padding:0!important;min-height:0;align-items:center;justify-content:center}
 #fearOverview .gauge-card{max-width:640px;width:100%}
 #fearOverview .gauge-title{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0 0 16px}
 #fearTitle{font-size:18px;font-weight:600;letter-spacing:0;text-transform:none}
@@ -55,3 +55,6 @@ body:has(#fearView) .site-nav{flex-shrink:0}
 body:has(#fearView) .wrap{flex:1;display:flex;flex-direction:column;width:100%;box-sizing:border-box}
 body:has(#fearView) .top{flex-shrink:0}
 body:has(#fearView) .chart-card{flex:1;margin-bottom:0}
+
+/* Keep the view switch on the right above the centered overview. */
+@media(min-width:721px){#fearModeTabs{display:flex;width:max-content;margin-left:auto!important}}
