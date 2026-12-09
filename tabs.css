@@ -1,0 +1,9 @@
+/* Shared segmented tabs. Layered important rules override legacy page themes. */
+@layer site-tabs {
+ :is(.tabs,.cross-tabs,.compare-tabs,.fear-mode-tabs,.pulse-tabs,.indicator-tabs,.subtabs,.range-tabs,#ranges,.cg:has(>.cb)){background:#141414!important;border:0!important;border-radius:6px!important;padding:4px!important;gap:4px!important;box-shadow:none!important;max-width:100%;box-sizing:border-box}
+ :is(.tab,.cross-tab,.compare-tab,.fear-mode-tab,.pulse-tab,.indicator-tab,.subtab,.range-tab:not([data-ma]),.cb,button[data-range]){background:transparent!important;color:#888!important;border:0!important;border-radius:4px!important;box-shadow:none!important;min-height:40px!important;padding:8px 16px!important;font-weight:500!important;text-decoration:none!important}
+ :is(.tab,.cross-tab,.compare-tab,.fear-mode-tab,.pulse-tab,.indicator-tab,.subtab,.range-tab:not([data-ma]),.cb,button[data-range]):hover{background:#202020!important;color:#fff!important}
+ :is(.tab,.cross-tab,.compare-tab,.fear-mode-tab,.pulse-tab,.indicator-tab,.subtab,.range-tab:not([data-ma]),.cb,button[data-range]):is(.active,[aria-selected="true"]){background:#fff!important;color:#000!important}
+ :is(.tab,.cross-tab,.compare-tab,.fear-mode-tab,.pulse-tab,.indicator-tab,.subtab,.range-tab:not([data-ma]),.cb,button[data-range]):focus-visible{outline:2px solid #aaa!important;outline-offset:2px!important}
+ :is(.tab,.cross-tab,.compare-tab,.fear-mode-tab,.pulse-tab,.indicator-tab,.subtab,.range-tab:not([data-ma]),.cb,button[data-range])::after{border:0!important}
+}
