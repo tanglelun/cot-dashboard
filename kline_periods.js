@@ -41,7 +41,7 @@
   function status(text){notice.textContent=text;notice.style.display=text?'block':'none';}
   function apply(target,data){
    period=target;select.value=target;hourData=data||null;
-   if(data)status(`Actual hourly quotes · ${data.source} · ${data.timezone} · As of ${format(data.as_of)} · Fetched ${data.fetched_at} · Last month / hourly snapshots, not real-time · The latest 2h/4h bar may be incomplete${Date.now()-Date.parse(data.fetched_at)>3*3600000?" · Snapshot is over 3 hours old":""}`);
+   if(data)status(`Actual hourly quotes · ${data.source} · ${data.timezone} · As of ${format(data.as_of)} · Fetched ${data.fetched_at} · History from ${format(data.prices[0].time)} / hourly snapshots, not real-time · The latest 2h/4h bar may be incomplete${Date.now()-Date.parse(data.fetched_at)>3*3600000?" · Snapshot is over 3 hours old":""}`);
    else status('');
    onChange(data?hourly(data.prices,target):aggregate(daily,target));
   }

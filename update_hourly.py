@@ -50,15 +50,27 @@ def inventory(root):
         for symbol in sorted({r['symbol'] for r in data[key] if r.get('symbol')}):result.append((group,symbol))
     return result
 
+def merge_history(payload, previous):
+    cutoff=int(time.time())-366*86400
+    bars={b['timestamp']:b for b in previous.get('prices',[]) if b['timestamp']>=cutoff}
+    bars.update({b['timestamp']:b for b in payload['prices']})
+    payload['prices']=sorted(bars.values(),key=lambda b:b['timestamp'])
+    payload['history_backfilled']=True
+    return payload
+
 def download(item,root):
     group,symbol=item;provider=symbol.replace('.','-') if group=='stocks' else symbol
+    target=root/'hourly_data'/group/filename(symbol)
+    try: previous=json.loads(target.read_text())
+    except (OSError,ValueError): previous={}
+    history_range='1mo' if previous.get('history_backfilled') else '1y'
     for attempt in range(3):
         try:
-            r=requests.get('https://query1.finance.yahoo.com/v8/finance/chart/'+requests.utils.quote(provider,safe=''),params={'interval':'60m','range':'1mo','includePrePost':'false'},headers={'User-Agent':'Mozilla/5.0'},timeout=25)
+            r=requests.get('https://query1.finance.yahoo.com/v8/finance/chart/'+requests.utils.quote(provider,safe=''),params={'interval':'60m','range':history_range,'includePrePost':'false'},headers={'User-Agent':'Mozilla/5.0'},timeout=25)
             if r.status_code==429:
                 time.sleep(5*(attempt+1));continue
             r.raise_for_status();body=r.json()['chart'];chart=body['result'][0]
-            payload=parse_chart(chart,symbol,int(time.time()));target=root/'hourly_data'/group/filename(symbol);target.parent.mkdir(parents=True,exist_ok=True)
+            payload=merge_history(parse_chart(chart,symbol,int(time.time())),previous);target.parent.mkdir(parents=True,exist_ok=True)
             tmp=target.with_suffix('.tmp');tmp.write_text(json.dumps(payload,separators=(',',':'))+'\n');tmp.replace(target)
             return {'group':group,'symbol':symbol,'status':'ok','as_of':payload['as_of'],'bars':len(payload['prices'])}
         except (requests.RequestException,ValueError,KeyError,TypeError,IndexError) as exc:
@@ -77,7 +89,7 @@ def main():
         for i,job in enumerate(as_completed(jobs),1):
             results.append(job.result())
             if i%100==0:print(f'Hourly {i}/{len(items)}; success {sum(r["status"]=="ok" for r in results)}',flush=True)
-    report={'updated':datetime.now(timezone.utc).isoformat(),'source':'Yahoo Finance','range':'1mo','interval':'1h','total':len(items),'success':sum(r['status']=='ok' for r in results),'results':results}
+    report={'updated':datetime.now(timezone.utc).isoformat(),'source':'Yahoo Finance','range':'1y rolling history','interval':'1h','total':len(items),'success':sum(r['status']=='ok' for r in results),'results':results}
     (output/('status-smoke.json' if args.symbols else 'status.json')).write_text(json.dumps(report,separators=(',',':'))+'\n');print(f'Hourly: {report["success"]}/{len(items)}')
     if items and report['success']<len(items)*.9:raise SystemExit('Hourly coverage below 90%; review status.json')
 
