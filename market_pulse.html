@@ -170,7 +170,7 @@ canvas{display:block;width:100%;height:100%}
 </style>
 <link rel="stylesheet" href="ui.css?v=4">
 <script src="ui.js?v=search-24" defer></script>
-<link rel="stylesheet" href="insight.css?v=5">
+<link rel="stylesheet" href="insight.css?v=6">
 </head>
 <body>
 <div class="spinner-wrap" id="spinner"><div class="spinner"></div></div>
@@ -191,16 +191,18 @@ canvas{display:block;width:100%;height:100%}
   </section>
 
   <section class="chart-card fear-board" id="fearView">
-    <div class="fear-mode-tabs" id="fearModeTabs" aria-label="Fear and greed view mode">
-      <button class="fear-mode-tab active" data-fear-mode="overview">Overview</button>
-      <button class="fear-mode-tab" data-fear-mode="timeline">Timeline</button>
-    </div>
-    <div class="fear-overview" id="fearOverview">
-      <div class="gauge-card">
+    <div class="fear-header">
         <div class="gauge-title">
           <div class="section-title" id="fearTitle">CNN Fear & Greed Index</div>
           <span class="pill" id="fearDate">--</span>
         </div>
+    <div class="fear-mode-tabs" id="fearModeTabs" aria-label="Fear and greed view mode">
+      <button class="fear-mode-tab active" data-fear-mode="overview">Overview</button>
+      <button class="fear-mode-tab" data-fear-mode="timeline">Timeline</button>
+    </div>
+    </div>
+    <div class="fear-overview" id="fearOverview">
+      <div class="gauge-card">
         <div class="gauge-wrap">
           <svg class="gauge-svg" viewBox="0 0 560 330" aria-hidden="true">
             <g id="gaugeSegments"></g>
