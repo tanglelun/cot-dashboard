@@ -55,7 +55,7 @@
     let data=cache.get(symbol);
     if(!data){
      const file=symbol.replace(/[^\w.-]/g,'_')+'.json';
-     const path='hourly_data/'+group+'/'+encodeURIComponent(file);
+     const path='hourly_data/'+group+'/'+encodeURIComponent(file)+'?history=2';
      // Raw branch data updates independently of the static Pages deployment.
      for(const url of ['https://raw.githubusercontent.com/tanglelun/cot-dashboard/main/'+path,path]){
       try{
