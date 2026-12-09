@@ -53,3 +53,8 @@
 
 /* Active, hover and focus states must not change navigation weight. */
 .site-nav .nav-link,.nav .nav-link,.site-nav .nav-link:is(.active,:hover,:focus),.nav .nav-link:is(.active,:hover,:focus){font-family:Geist,Arial,sans-serif!important;font-weight:500!important;font-synthesis:none}
+
+/* Opaque neutral surfaces for both navigation menu levels. */
+.site-nav .market-menu,.site-nav .ui-submenu,.nav .market-menu,.nav .ui-submenu{background:#161616!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important}
+.site-nav .market-menu-link:hover,.nav .market-menu-link:hover,.ui-sub-open>.market-menu-link{background:#262626!important;color:#fff!important}
+.site-nav .market-menu-link.active,.nav .market-menu-link.active{background:#00d109!important;color:#000!important}
