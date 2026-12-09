@@ -58,3 +58,7 @@
 .site-nav .market-menu,.site-nav .ui-submenu,.nav .market-menu,.nav .ui-submenu{background:#161616!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important}
 .site-nav .market-menu-link:hover,.nav .market-menu-link:hover,.ui-sub-open>.market-menu-link{background:#262626!important;color:#fff!important}
 .site-nav .market-menu-link.active,.nav .market-menu-link.active{background:#00d109!important;color:#000!important}
+
+/* Compact chevrons; retain the full menu trigger hit area. */
+.site-nav .market-trigger .ui-icon,.nav .market-trigger .ui-icon,.site-nav .ui-group-trigger .ui-icon,.nav .ui-group-trigger .ui-icon{width:14px!important;height:14px!important;flex:0 0 14px!important}
+.site-nav .market-trigger .ui-icon svg,.nav .market-trigger .ui-icon svg,.site-nav .ui-group-trigger .ui-icon svg,.nav .ui-group-trigger .ui-icon svg{width:14px!important;height:14px!important}
