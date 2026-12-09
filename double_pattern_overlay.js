@@ -10,9 +10,9 @@ window.doublePatternOverlay = (() => {
   }
   function draw(ctx, symbol, candles, xFor, yFor, bounds, notice, allBars, refresh) {
     load(refresh);
-    if(!payload){notice.textContent=error?'双底／双顶日线形态读取失败，请刷新重试。':'正在读取双底／双顶日线形态…';return;}
+    if(!payload){notice.textContent=error?'Unable to load daily double patterns. Refresh to retry.':'Loading daily double patterns…';return;}
     if(allBars[0]?.time.includes('T')){
-      notice.textContent='双底／双顶：当前标记来自首页日线扫描，请切换日、周或月K线查看。';return;
+      notice.textContent='Double patterns use the daily scan. Switch to daily, weekly or monthly bars to view them.';return;
     }
     const rows=payload.double_patterns.filter(r=>r.symbol===symbol);
     const first=candles[0].time, last=candles.at(-1).periodEnd || candles.at(-1).time;
@@ -33,18 +33,18 @@ window.doublePatternOverlay = (() => {
       const label=(text,x,y,fill)=>{ctx.strokeStyle='#000';ctx.lineWidth=3;ctx.strokeText(text,x,y);ctx.fillStyle=fill;ctx.fillText(text,x,y);};
       [0,2].forEach((n,j)=>{
         const [x,y]=xy(points[n]);ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();
-        const text=(j===0?'第一':'第二')+(row.kind==='bottom'?'底':'顶');
+        const text=(j===0?'First':'Second')+(row.kind==='bottom'?' low':' high');
         label(text,x,Math.max(bounds.top+14,Math.min(bounds.bottom-5,y+(row.kind==='bottom'?19:-12))),color);
       });
       const x1=xFor(points[0].index-offset),x2=xFor(points[2].index-offset),y=yFor(row.neckline);
       ctx.strokeStyle='#e4b85b';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke();
       ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(x2,y);ctx.lineTo(Math.min(bounds.right,xFor(indexFor(row.as_of)-offset)),y);ctx.stroke();ctx.setLineDash([]);
-      const text=(row.kind==='bottom'?'双底':'双顶')+'颈线 '+Number(row.neckline).toFixed(2);
+      const text=(row.kind==='bottom'?'Double Bottom':'Double Top')+' neckline '+Number(row.neckline).toFixed(2);
       label(text,Math.max(bounds.left+65,Math.min(bounds.right-65,(x1+x2)/2)),Math.max(bounds.top+14,y-8),'#e4b85b');
     }
     ctx.restore();
-    notice.textContent=`双底／双顶 · 首页日线扫描截至 ${payload.as_of} · `+(rows.length?`当前窗口显示 ${visible}/${rows.length} 个结构 · 实线为颈线，虚线为延伸`:'当前股票暂无符合首页筛选规则的结构');
-    notice.title=rows.map(r=>`${r.kind==='bottom'?'双底':'双顶'} · ${r.structure==='clear'?'明确结构':'潜在结构'} · ${r.has_breakout?'已突破':'未突破'} · ${r.points[0].date} / ${r.points[2].date}`).join('\n');
+    notice.textContent=`Double Bottom / Double Top · Homepage daily scan as of ${payload.as_of} · `+(rows.length?`Visible in this window ${visible}/${rows.length}  patterns · Solid line: neckline; dashed line: extension`:'No patterns match the homepage screening rules for this stock');
+    notice.title=rows.map(r=>`${r.kind==='bottom'?'Double Bottom':'Double Top'} · ${r.structure==='clear'?'Clear structure':'Potential structure'} · ${r.has_breakout?'Broken out':'Not broken'} · ${r.points[0].date} / ${r.points[2].date}`).join('\n');
   }
   return {draw};
 })();

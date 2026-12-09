@@ -1,7 +1,7 @@
 ---
 ---
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -214,8 +214,8 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:cro
         </span>
       </div>
       <div class="stock-panel-body">
-        <button class="favorite-btn favorites-view" id="favoritesView" type="button" aria-pressed="false">☆ 我的收藏 (0)</button>
-        <div class="favorites-note" id="favoritesNotice" role="status">收藏保存在当前浏览器</div>
+        <button class="favorite-btn favorites-view" id="favoritesView" type="button" aria-pressed="false">☆ My Favorites (0)</button>
+        <div class="favorites-note" id="favoritesNotice" role="status">Favorites are saved in this browser</div>
         <details class="filter-drawer" id="filterDrawer">
           <summary>
             <span class="filter-summary">
@@ -266,7 +266,7 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:cro
 
     <section class="main-panel">
       <div class="mobile-switcher">
-        <button class="btn" id="mobileListToggle" type="button">Stocks / 收藏</button>
+        <button class="btn" id="mobileListToggle" type="button">Stocks / Favorites</button>
         <select class="select" id="mobileSortSelect" aria-label="Mobile stock sort">
           <option value="gain">Gain</option>
           <option value="rank">Rank</option>
@@ -279,7 +279,7 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:cro
   <div class="topbar">
     <div class="identity">
       <div class="symbol-line">
-        <h1 id="symbol">---</h1><button class="favorite-btn" id="favoriteCurrent" type="button" aria-label="收藏当前股票" aria-pressed="false">☆</button>
+        <h1 id="symbol">---</h1><button class="favorite-btn" id="favoriteCurrent" type="button" aria-label="Add current stock to favorites" aria-pressed="false">☆</button>
         <span class="badge" id="sector">---</span>
         <span class="badge" id="mcap">---</span>
       </div>
@@ -310,8 +310,8 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:cro
             <label class="indicator-option"><span>RSI (14)</span><input type="checkbox" data-indicator="showRsi"></label>
             <label class="indicator-option"><span>MACD</span><input type="checkbox" data-indicator="showMacd" checked></label>
             <label class="indicator-option"><span title="Green: bullish; red: bearish; white: transition. Hollow: close above open; filled: close below open.">TD Sequential + LifeLine</span><input type="checkbox" data-indicator="showTongDaXin"></label>
-            <label class="indicator-option"><span>头肩顶 / 头肩底</span><input type="checkbox" data-indicator="showPatterns"></label>
-            <label class="indicator-option"><span>双底 / 双顶（日线）</span><input type="checkbox" data-indicator="showDoublePatterns"></label>
+            <label class="indicator-option"><span>Head & Shoulders / Inverse H&S</span><input type="checkbox" data-indicator="showPatterns"></label>
+            <label class="indicator-option"><span>Double Bottom / Double Top (Daily)</span><input type="checkbox" data-indicator="showDoublePatterns"></label>
           </div>
         </div>
         <div class="ma-group" id="maGroup">
@@ -335,10 +335,10 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:cro
   </div>
 </main>
 
-<script src="pattern_overlay.js?v=4"></script>
-<script src="double_pattern_overlay.js?v=1"></script>
+<script src="pattern_overlay.js?v=english-1"></script>
+<script src="double_pattern_overlay.js?v=english-1"></script>
 <script src="ranking_utils.js?v=1"></script>
-<script src="kline_periods.js?v=3"></script>
+<script src="kline_periods.js?v=english-1"></script>
 <script>
 const params = new URLSearchParams(window.location.search);
 let currentSymbol = (params.get('symbol') || '').trim().toUpperCase();
@@ -356,11 +356,11 @@ function syncFavoriteControls(){
   const saved = favoriteSymbols.has(currentSymbol);
   button.textContent = saved ? '★' : '☆';
   button.setAttribute('aria-pressed', String(saved));
-  button.setAttribute('aria-label', (saved ? '取消收藏 ' : '收藏 ') + currentSymbol);
+  button.setAttribute('aria-label', (saved ? 'Remove favorite ' : 'Favorites ') + currentSymbol);
   button.title = button.getAttribute('aria-label');
   button.disabled = !currentSymbol;
   const view = document.getElementById('favoritesView');
-  view.textContent = '★ 我的收藏 (' + favoriteSymbols.size + ')';
+  view.textContent = '★ My Favorites (' + favoriteSymbols.size + ')';
   view.setAttribute('aria-pressed', String(state.universe === 'favorites'));
 }
 function toggleFavorite(symbol){
@@ -371,12 +371,12 @@ function toggleFavorite(symbol){
   try{
     localStorage.setItem(FAVORITES_KEY, JSON.stringify([...next]));
     favoriteSymbols = next;
-    document.getElementById('favoritesNotice').textContent = '收藏保存在当前浏览器';
+    document.getElementById('favoritesNotice').textContent = 'Favorites are saved in this browser';
     const scroll = stockListEl.scrollTop;
     renderStockList();
     stockListEl.scrollTop = scroll;
   }catch(error){
-    document.getElementById('favoritesNotice').textContent = '浏览器无法保存收藏，请允许本地存储后重试。';
+    document.getElementById('favoritesNotice').textContent = 'Unable to save favorites. Enable local storage and retry.';
   }
 }
 const canvas = document.getElementById('chart');
@@ -539,8 +539,8 @@ function updateHeaderPrice(index=null){
   if(!quote)return;
   const close=Number(quote.close);
   const prevClose=Number(quote.previousClose);
-  document.getElementById('lastPrice').title=(candle?'所选K线收盘价 · ':'最新日K收盘价 · ')+quote.time;
-  document.getElementById('change').title=candle?'较前一根K线收盘价':'较上一交易日日K收盘价';
+  document.getElementById('lastPrice').title=(candle?'Selected candle close · ':'Latest daily close · ')+quote.time;
+  document.getElementById('change').title=candle?'Change from previous candle close':'Change from previous daily close';
   const diff = close - prevClose;
   const pct = prevClose ? diff / prevClose * 100 : 0;
   const changeEl = document.getElementById('change');
@@ -1018,7 +1018,7 @@ function drawTongDaXin(candles, xFor, yFor, bodyWidth, wickWidth, chartTop, pric
     }
   }
 
-  // ── 生命线: EMA(EMA(C,10),10) blue=rising, red=falling ──
+  // ── Trend line: EMA(EMA(C,10),10) blue=rising, red=falling ──
   ctx.lineWidth=3;ctx.lineJoin='round';
   let lastUp=null,segStart=false;
   for(let i=0;i<candles.length;i++){
@@ -1038,7 +1038,7 @@ function drawTongDaXin(candles, xFor, yFor, bodyWidth, wickWidth, chartTop, pric
   }
   if(segStart)ctx.stroke();
 
-  // ── 缠论 pivot support/resistance ──
+  // ── Chan theory pivot support/resistance ──
   const HI=10,LO=10;
   const pivotsH=[],pivotsL=[];
   for(let i=HI;i<candles.length-HI;i++){
@@ -1544,7 +1544,7 @@ function setupNavSearch(){
     try{
       const response = await fetch(root + 'market_data/index.json', { cache:'no-store' });
       if(!response.ok) throw new Error('No market index');
-      const index = await response.json();
+      const index = EnglishLabels.data(await response.json());
       const groups = index.groups || {};
       const source = Object.keys(groups).length
         ? Object.values(groups).flatMap(group => group.stocks || [])
@@ -1672,12 +1672,12 @@ function groupEntries(){
   const groups = state.marketIndex && state.marketIndex.groups ? state.marketIndex.groups : {};
   const entries = Object.keys(groups).map(key => ({ key, label: groups[key].label || UNIVERSE_LABELS[key] || key }));
   if(entries.length) entries.push({ key:'all', label:'All Stocks' });
-  return [...(entries.length ? entries : [{ key:'all', label:'All Stocks' }]), {key:'favorites', label:'我的收藏'}];
+  return [...(entries.length ? entries : [{ key:'all', label:'All Stocks' }]), {key:'favorites', label:'My Favorites'}];
 }
 
 function getBaseRows(){
   if(state.rankingSource && state.universe === params.get('universe')){
-    const query=(params.get('q')||'').toLowerCase(),sector=params.get('sector')||'all';
+    const query=(params.get('q')||'').toLowerCase(),sector=EnglishLabels.label(params.get('sector')||'all');
     return rankingUtils.topRows(state.rankingSource,state.metric)
       .filter(r=>(sector==='all'||r.s===sector)&&(!query||r.t.toLowerCase().includes(query)||r.n.toLowerCase().includes(query)))
       .map(r=>({...r,symbol:r.t,name:r.n,price:r.p,sector:r.s,rank:r.r,marketCap:r.c,marketCapNum:r.mn}));
@@ -1763,8 +1763,8 @@ function renderStockList(){
       '<span class="stock-rank">'+(index + 1)+'</span>' +
       '<span class="stock-main"><span class="stock-symbol">'+symbol+'</span></span>' +
       '<span class="stock-value'+valueClass+'">'+(row.unavailable ? '—' : fmtPct(metric))+'</span>' +
-      '</button><button class="favorite-btn" type="button" data-favorite="'+symbol+'" aria-label="'+(favoriteSymbols.has(symbol) ? '取消收藏 ' : '收藏 ')+symbol+'" aria-pressed="'+favoriteSymbols.has(symbol)+'">'+(favoriteSymbols.has(symbol) ? '★' : '☆')+'</button></div>';
-  }).join('') || '<div class="favorites-empty">'+(state.universe === 'favorites' ? '还没有收藏。点击股票旁的 ☆，即可加入这里。' : '当前列表暂无符合条件的股票。')+'</div>';
+      '</button><button class="favorite-btn" type="button" data-favorite="'+symbol+'" aria-label="'+(favoriteSymbols.has(symbol) ? 'Remove favorite ' : 'Favorites ')+symbol+'" aria-pressed="'+favoriteSymbols.has(symbol)+'">'+(favoriteSymbols.has(symbol) ? '★' : '☆')+'</button></div>';
+  }).join('') || '<div class="favorites-empty">'+(state.universe === 'favorites' ? 'No favorites yet. Click the star beside a stock to add it.' : 'No stocks match the current filters.')+'</div>';
   stockListEl.querySelectorAll('.stock-row[data-symbol]').forEach(button => {
     stockButtonBySymbol.set(button.dataset.symbol, button);
   });
@@ -1888,25 +1888,25 @@ async function loadMarketIndex(){
     if(params.get('list') === 'ranking'){
       const response=await fetch('rankings_data.json',{cache:'no-store'});
       if(!response.ok)throw Error('Rankings unavailable');
-      const payload=await response.json(),key=params.get('universe'),group=payload.groups[key];
+      const payload=EnglishLabels.data(await response.json()),key=params.get('universe'),group=payload.groups[key];
       if(!group)throw Error('Unknown ranking universe');
       state.rankingSource=group.stocks;
-      const query=(params.get('q')||'').toLowerCase(),sector=params.get('sector')||'all';
+      const query=(params.get('q')||'').toLowerCase(),sector=EnglishLabels.label(params.get('sector')||'all');
       const stocks=rankingUtils.topRows(group.stocks,state.metric)
         .filter(r=>(sector==='all'||r.s===sector)&&(!query||r.t.toLowerCase().includes(query)||r.n.toLowerCase().includes(query)))
         .map(r=>({...r,symbol:r.t,name:r.n,price:r.p,sector:r.s,rank:r.r,marketCap:r.c,marketCapNum:r.mn}));
-      data={stocks,groups:{[key]:{label:group.label+' · 涨幅前100',stocks}}};
+      data={stocks,groups:{[key]:{label:group.label+' · Top 100 gainers',stocks}}};
     }else if(['patterns','double-patterns'].includes(params.get('list'))){
       const response = await fetch('patterns_data.json', {cache:'no-store'});
-      if(!response.ok) throw new Error('形态列表暂时无法读取');
-      const payload = await response.json();
+      if(!response.ok) throw new Error('Pattern list unavailable');
+      const payload = EnglishLabels.data(await response.json());
       const doubles = params.get('list') === 'double-patterns';
       const source = doubles ? payload.double_patterns : payload.patterns;
-      if(!Array.isArray(source)) throw new Error('形态列表暂时无法读取');
+      if(!Array.isArray(source)) throw new Error('Pattern list unavailable');
       const kind = params.get('kind') === 'top' ? 'top' : 'bottom';
       const tier = params.get('structure') || 'all';
       const patternIndex=params.get('patternIndex') || 'all';
-      const indexLabel=payload.constituents[patternIndex]?.label || {sp500:'S&P 500',nasdaq100:'Nasdaq 100',russell2000:'Russell 2000 (IWM近似)'}[patternIndex];
+      const indexLabel=payload.constituents[patternIndex]?.label || {sp500:'S&P 500',nasdaq100:'Nasdaq 100',russell2000:'Russell 2000 (IWM proxy)'}[patternIndex];
       const selected = source.filter(r=>(patternIndex==='all'||r.indexes.includes(indexLabel)) && r.kind===kind && (tier==='all' || r.structure===tier) && (params.get('breakout')!=='true' || r.has_breakout));
       let quotes = [];
       try {
@@ -1918,21 +1918,21 @@ async function loadMarketIndex(){
       } catch(error) { /* Pattern navigation remains usable without quote metadata. */ }
       const bySymbol = new Map(quotes.map(r=>[rowSymbol(r),r]));
       const stocks = selected.map((r,i)=>({...bySymbol.get(r.symbol),unavailable:!bySymbol.has(r.symbol),symbol:r.symbol,name:r.name,price:r.price,rank:i+1}));
-      const label = (doubles ? (kind==='bottom'?'双底（W底）':'双顶（M顶）') : (kind==='bottom'?'头肩底':'头肩顶')) +
-        (patternIndex==='all'?'':' · '+indexLabel) + ' · ' + (tier==='clear'?'明确结构':tier==='potential'?'潜在结构':'全部结构') + (params.get('breakout')==='true'?' · 已突破':'');
+      const label = (doubles ? (kind==='bottom'?'Double Bottom (W)':'Double Top (M)') : (kind==='bottom'?'Inverse H&S':'Head & Shoulders')) +
+        (patternIndex==='all'?'':' · '+indexLabel) + ' · ' + (tier==='clear'?'Clear structure':tier==='potential'?'Potential structure':'All structures') + (params.get('breakout')==='true'?' · Broken out':'');
       data = {stocks, groups:{'home-patterns':{label,stocks}}};
       document.querySelector('.stock-panel-title').textContent = label.split(' · ')[0] + ' (' + stocks.length + ')';
     }else if(params.get('list') === 'crossover'){
       const response = await fetch('crossover_data.json', { cache:'no-store' });
       if(!response.ok) throw new Error('No crossover data');
-      const cd = await response.json();
+      const cd = EnglishLabels.data(await response.json());
       data = { stocks: (cd.stocks || []).map(s => ({
         symbol: s.symbol, name: s.name, price: s.price, d: s.change_pct, sector: ''
       })) };
     }else{
       const response = await fetch('market_data/index.json', { cache:'no-store' });
       if(!response.ok) throw new Error('No market index');
-      data = await response.json();
+      data = EnglishLabels.data(await response.json());
     }
     state.marketIndex = data;
   }catch(error){
@@ -1959,7 +1959,7 @@ async function prefetchCharts(){
       try{
         const response = await fetch('market_data/' + encodeURIComponent(symbol) + '.json', { cache:'no-store' });
         if(!response.ok) continue;
-        const data = await response.json();
+        const data = EnglishLabels.data(await response.json());
         if(!data || !data.prices || !data.prices.length) continue;
         if(chartCache.size > CHART_CACHE_LIMIT) chartCache.delete(chartCache.keys().next().value);
         chartCache.set(symbol, data);
@@ -1986,7 +1986,7 @@ async function loadChart(){
       setStatus('Loading price data...');
       const response = await fetch('market_data/' + encodeURIComponent(symbol) + '.json', { cache:'no-store' });
       if(!response.ok) throw new Error('No chart data found for ' + symbol);
-      data = await response.json();
+      data = EnglishLabels.data(await response.json());
       if(chartCache.size > CHART_CACHE_LIMIT) chartCache.delete(chartCache.keys().next().value);
       chartCache.set(symbol, data);
     }

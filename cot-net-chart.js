@@ -4,15 +4,15 @@
   const ctx = canvas.getContext('2d');
   const readout = document.getElementById('cotNetValues');
   const series = [
-    ['commercial', '商业', '#ff3348'],
-    ['value', '非商业', '#009b42'],
-    ['nonreportable', '非报告', '#6554d9']
+    ['commercial', 'Commercial', '#ff3348'],
+    ['value', 'Non-commercial', '#009b42'],
+    ['nonreportable', 'Non-reportable', '#6554d9']
   ];
   let rows = [], geometry, hoverY = null;
   const valid = value => typeof value === 'number' && Number.isFinite(value);
   const format = value => valid(value) ? value.toLocaleString('en-US') : '—';
   function show(row) {
-    readout.innerHTML = row ? `<strong style="color:#ddd">COT</strong>${series.map(([key, label, color]) => `<span style="color:${color}">${label} <b>${format(row[key])}</b></span>`).join('')}` : '暂无 CFTC 数据';
+    readout.innerHTML = row ? `<strong style="color:#ddd">COT</strong>${series.map(([key, label, color]) => `<span style="color:${color}">${label} <b>${format(row[key])}</b></span>`).join('')}` : 'No CFTC data available';
   }
   window.drawCotNet = (data, hover = -1, pad = null) => {
     rows = data;

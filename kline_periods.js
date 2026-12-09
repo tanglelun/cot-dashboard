@@ -1,8 +1,8 @@
 (function(root){
- const labels={'1h':'1小时','2h':'2小时','4h':'4小时','1d':'日','1w':'周','1mo':'月'};
+ const labels={'1h':'1h','2h':'2h','4h':'4h','1d':'Daily','1w':'Weekly','1mo':'Monthly'};
  function aggregate(bars,period){
   if(period==='1d')return bars.map(b=>({...b}));
-  if(!['1w','1mo'].includes(period))throw new Error('该周期需要真实小时行情');
+  if(!['1w','1mo'].includes(period))throw new Error('This interval requires actual hourly quotes');
   const groups=new Map();
   for(const b of bars){
    const date=new Date(b.time+'T00:00:00Z');
@@ -17,7 +17,7 @@
  }
  function hourly(bars,period){
   const hours=Number(period.slice(0,-1));
-  if(![1,2,4].includes(hours))throw new Error('无效小时周期');
+  if(![1,2,4].includes(hours))throw new Error('Invalid hourly interval');
   const groups=new Map();
   for(const b of bars){
    const slot=Math.floor((b.timestamp-b.session)/(hours*3600)),key=b.session+':'+slot;
@@ -30,15 +30,15 @@
  function mount(toolbar,onChange,group){
   let daily=[],period='1d',symbol='',requestId=0,hourData=null;
   const cache=new Map();
-  const label=document.createElement('label');label.style.cssText='display:flex;align-items:center;gap:6px;font-size:12px;color:#d1d4dc';label.textContent='K线周期';
-  const select=document.createElement('select');select.id='klinePeriod';select.setAttribute('aria-label','K线周期');select.style.cssText='padding:6px;background:#090d12;color:#d1d4dc;border:1px solid #202932;border-radius:4px';
+  const label=document.createElement('label');label.style.cssText='display:flex;align-items:center;gap:6px;font-size:12px;color:#d1d4dc';label.textContent='Interval';
+  const select=document.createElement('select');select.id='klinePeriod';select.setAttribute('aria-label','Interval');select.style.cssText='padding:6px;background:#090d12;color:#d1d4dc;border:1px solid #202932;border-radius:4px';
   for(const [key,text] of Object.entries(labels)){const o=document.createElement('option');o.value=key;o.textContent=text;select.append(o);}
   select.value='1d';label.append(select);toolbar.prepend(label);
   const notice=document.createElement('div');notice.id='klineDataStatus';notice.setAttribute('role','status');notice.style.cssText='font-size:11px;color:#9ba8b8;padding:4px 12px;display:none';toolbar.closest('.chart-toolbar').after(notice);
   function status(text){notice.textContent=text;notice.style.display=text?'block':'none';}
   function apply(target,data){
    period=target;select.value=target;hourData=data||null;
-   if(data)status(`真实小时行情 · ${data.source} · ${data.timezone} · 截至 ${format(data.as_of)} · 抓取 ${data.fetched_at} · 近一个月 / 每小时更新快照，非实时 · 尾部2/4小时柱可能尚未完整${Date.now()-Date.parse(data.fetched_at)>3*3600000?" · 快照超过3小时未刷新":""}`);
+   if(data)status(`Actual hourly quotes · ${data.source} · ${data.timezone} · As of ${format(data.as_of)} · Fetched ${data.fetched_at} · Last month / hourly snapshots, not real-time · The latest 2h/4h bar may be incomplete${Date.now()-Date.parse(data.fetched_at)>3*3600000?" · Snapshot is over 3 hours old":""}`);
    else status('');
    onChange(data?hourly(data.prices,target):aggregate(daily,target));
   }
@@ -46,8 +46,8 @@
    const id=++requestId,requestedSymbol=symbol;
    select.value=period;
    if(!target.endsWith('h')){apply(target);return;}
-   if(!symbol){status('请等待品种行情加载完成');return;}
-   status('正在加载真实小时行情…');
+   if(!symbol){status('Wait for quotes to finish loading');return;}
+   status('Loading actual hourly quotes…');
    try{
     let data=cache.get(symbol);
     if(!data){
@@ -61,12 +61,12 @@
        if(payload.symbol===requestedSymbol&&payload.interval==='1h'&&Array.isArray(payload.prices)&&payload.prices.length){data=payload;break;}
       }catch(error){/* Try the local mirror when the remote host is unavailable. */}
      }
-     if(!data)throw Error('该品种暂未获取到小时行情');
+     if(!data)throw Error('Hourly quotes are not available for this symbol');
      cache.set(requestedSymbol,data);
     }
     if(id!==requestId||symbol!==requestedSymbol)return;
     apply(target,data);
-   }catch(error){if(id===requestId)status((error.message||'小时行情加载失败')+'，仍显示'+labels[period]+'K线；重新选择可重试。');}
+   }catch(error){if(id===requestId)status((error.message||'Unable to load hourly quotes')+', Still showing '+labels[period]+'K bars; select the interval again to retry.');}
   }
   function format(time){
    if(!time.includes('T'))return time;

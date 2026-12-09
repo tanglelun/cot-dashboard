@@ -9,7 +9,7 @@
 <link rel="preload" href="assets/fonts/Geist-500.ttf" as="font" type="font/ttf" crossorigin>
 {% include navigation-styles.html %}
 <link rel="stylesheet" href="patterns.css?v=dense-2">
-<script src="double_patterns.js?v=compact-1" defer></script>
+<script src="double_patterns.js?v=english-1" defer></script>
 <link rel="prefetch" href="market_pulse_view.json" as="fetch" crossorigin="anonymous">
 <style>
 :root{--bg:#000;--panel:#050709;--panel2:#090d12;--border:#202932;--border-soft:#111820;--text:#d1d4dc;--muted:#787b86;--faint:#5d606b;--green:#00d109;--red:#ff4d00;--blue:#2962ff;--hover:#101820;--accent:#00d109}
@@ -97,22 +97,22 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Geist,Arial,san
 
 <main class="container">
   <div class="main-col">
-    <section class="section" id="doublePatternSection" aria-label="双底双顶股票筛选">
-      <div class="section-head"><div><h2>双底 / 双顶 · W Bottom / M Top</h2><div class="section-meta" id="doublePatternMeta" role="status">正在读取形态扫描结果…</div></div></div>
+    <section class="section" id="doublePatternSection" aria-label="Double bottom and double top stock scanner">
+      <div class="section-head"><div><h2>Double Bottom / Double Top</h2><div class="section-meta" id="doublePatternMeta" role="status">Loading pattern scan results…</div></div></div>
       <div class="pattern-toolbar">
-        <div class="cross-tabs"><button type="button" class="cross-tab active" data-pattern="bottom" aria-pressed="true">双底（W底）</button><button type="button" class="cross-tab" data-pattern="top" aria-pressed="false">双顶（M顶）</button></div>
-        <label>指数 <select id="doublePatternIndex" aria-label="指数筛选"><option value="all">全部</option><option value="sp500">标普500</option><option value="nasdaq100">纳指100</option><option value="russell2000">罗素2000（IWM近似）</option></select></label>
-        <label>结构 <select id="doublePatternStructure" aria-label="结构档位"><option value="all">全部结构</option><option value="clear">明确结构</option><option value="potential">潜在结构</option></select></label>
-        <label><input type="checkbox" id="doublePatternsConfirmed">只看颈线突破</label>
-        <span class="section-meta">S&amp;P 500 + Nasdaq 100 + Russell 2000（IWM近似）</span>
+        <div class="cross-tabs"><button type="button" class="cross-tab active" data-pattern="bottom" aria-pressed="true">Double Bottom (W)</button><button type="button" class="cross-tab" data-pattern="top" aria-pressed="false">Double Top (M)</button></div>
+        <label>Index <select id="doublePatternIndex" aria-label="Index filter"><option value="all">All</option><option value="sp500">S&P 500</option><option value="nasdaq100">Nasdaq 100</option><option value="russell2000">Russell 2000 (IWM proxy)</option></select></label>
+        <label>Structure <select id="doublePatternStructure" aria-label="Structure tier"><option value="all">All structures</option><option value="clear">Clear structure</option><option value="potential">Potential structure</option></select></label>
+        <label><input type="checkbox" id="doublePatternsConfirmed">Breakouts only</label>
+        <span class="section-meta">S&amp;P 500 + Nasdaq 100 + Russell 2000 (IWM proxy)</span>
       </div>
-      <p id="doublePatternDefinition" class="pattern-method">双底（W底）：下跌后两次测试相近低点，中间反弹高点为颈线。</p>
+      <p id="doublePatternDefinition" class="pattern-method">Double bottom (W): two tests of similar lows after a decline, with the intervening rebound high as the neckline.</p>
       <div id="doublePatternList" class="pattern-list"></div>
-      <details class="pattern-method"><summary>定义与筛选规则</summary>
-        <p>双底（W底）：下跌后出现两个相近低谷，中间有明显反弹；双顶（M顶）：上涨后出现两个相近高峰，中间有明显回落。颈线为中间反弹高点／回落低点。双底呈 W 形，双顶呈 M 形。</p>
-        <p>扫描最近 252 根日线，以左右各 3、5、8 根确认独立峰谷；两次测试间隔 10–100 个交易日，中间波幅至少为价格的 3% 且达到 2 倍平均真实波幅。两端差异最多为价格的 5% 且不超过形态高度的 40%，排除单个圆弧及微小波动。</p>
-        <p>结构与突破独立标注。收盘越过颈线 0.5% 记为突破，突破日量比达到前 20 日均量的 1.2 倍记为放量。未突破最多保留第二峰谷后 20 个交易日，突破后最多保留 10 日；创新极值或反穿颈线则剔除。这是持续跟踪列表，不只展示当天新增。上述阈值是本站筛选参数，自动识别需看图复核。</p>
-        <p>定义参考：<a href="https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/double-top-reversal" target="_blank" rel="noopener">双顶</a> · <a href="https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/double-bottom-reversal" target="_blank" rel="noopener">双底</a></p>
+      <details class="pattern-method"><summary>Definitions and screening rules</summary>
+        <p>A double bottom (W) has two similar lows after a decline, separated by a distinct rebound. A double top (M) has two similar highs after a rise, separated by a distinct pullback. The intervening rebound high or pullback low forms the neckline.</p>
+        <p>The scanner examines the latest 252 daily bars using 3, 5 and 8 bars on each side to confirm distinct pivots. Tests must be 10–100 trading days apart. The intervening move must be at least 3% of price and twice the average true range. The two extremes may differ by no more than 5% of price or 40% of pattern height. Rounded formations and minor fluctuations are excluded.</p>
+        <p>Structure and breakout are classified separately. A close 0.5% beyond the neckline counts as a breakout; volume of at least 1.2 times the previous 20-day average counts as expanded volume. Unbroken patterns remain for up to 20 trading days after the second pivot; broken patterns remain for up to 10 days. New extremes or a reversal through the neckline invalidate the pattern. This is a tracking list, not just newly detected signals. These are site-specific screening parameters; review automated results on the chart.</p>
+        <p>References: <a href="https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/double-top-reversal" target="_blank" rel="noopener">Double Top</a> · <a href="https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/double-bottom-reversal" target="_blank" rel="noopener">Double Bottom</a></p>
         <div id="doublePatternMembership"></div><div id="doublePatternCoverage"></div>
       </details>
     </section>
@@ -144,23 +144,23 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Geist,Arial,san
     <div class="section">
       <div class="section-head"><h2>Markets</h2></div>
       <div class="links-grid">
-        <a class="link-card" href="russell2000_top100.html?market=stock"><span class="t">Tops</span><span class="d">涨幅排行 · Russell 2000 / S&P 500 / Nasdaq</span></a>
-        <a class="link-card" href="russell2000_top100.html?market=commodities"><span class="t">Commodities</span><span class="d">商品期货行情</span></a>
-        <a class="link-card" href="russell2000_top100.html?market=indexes"><span class="t">Indexes</span><span class="d">全球主要指数</span></a>
-        <a class="link-card" href="russell2000_top100.html?market=shares"><span class="t">Stock</span><span class="d">美股热力图</span></a>
-        <a class="link-card" href="russell2000_top100.html?market=currencies"><span class="t">Currencies</span><span class="d">外汇行情</span></a>
-        <a class="link-card" href="russell2000_top100.html?market=crypto"><span class="t">Crypto</span><span class="d">加密货币</span></a>
-        <a class="link-card" href="russell2000_top100.html?market=bonds"><span class="t">Bonds</span><span class="d">美债收益率</span></a>
+        <a class="link-card" href="russell2000_top100.html?market=stock"><span class="t">Tops</span><span class="d">Top gainers · Russell 2000 / S&P 500 / Nasdaq</span></a>
+        <a class="link-card" href="russell2000_top100.html?market=commodities"><span class="t">Commodities</span><span class="d">Commodity futures quotes</span></a>
+        <a class="link-card" href="russell2000_top100.html?market=indexes"><span class="t">Indexes</span><span class="d">Global indexes</span></a>
+        <a class="link-card" href="russell2000_top100.html?market=shares"><span class="t">Stock</span><span class="d">US stock heatmap</span></a>
+        <a class="link-card" href="russell2000_top100.html?market=currencies"><span class="t">Currencies</span><span class="d">FX quotes</span></a>
+        <a class="link-card" href="russell2000_top100.html?market=crypto"><span class="t">Crypto</span><span class="d">Cryptocurrencies</span></a>
+        <a class="link-card" href="russell2000_top100.html?market=bonds"><span class="t">Bonds</span><span class="d">US Treasury yields</span></a>
       </div>
     </div>
     <div class="section">
       <div class="section-head"><h2>Analysis</h2></div>
       <div class="links-grid">
-        <a class="link-card" href="cot_noncommercial_history.html"><span class="t">Commercial</span><span class="d">CFTC 非商业持仓</span></a>
-        <a class="link-card" href="economy.html"><span class="t">Indicators</span><span class="d">宏观经济指标</span></a>
-        <a class="link-card" href="market_pulse.html"><span class="t">Insight</span><span class="d">Market Pulse 市场脉搏</span></a>
-        <a class="link-card" href="compare.html"><span class="t">Compare</span><span class="d">对比分析</span></a>
-        <a class="link-card" href="calendar.html"><span class="t">Calendar</span><span class="d">财经日历</span></a>
+        <a class="link-card" href="cot_noncommercial_history.html"><span class="t">Commercial</span><span class="d">CFTC Non-commercial positions</span></a>
+        <a class="link-card" href="economy.html"><span class="t">Indicators</span><span class="d">Economic indicators</span></a>
+        <a class="link-card" href="market_pulse.html"><span class="t">Insight</span><span class="d">Market Pulse</span></a>
+        <a class="link-card" href="compare.html"><span class="t">Compare</span><span class="d">Comparative analysis</span></a>
+        <a class="link-card" href="calendar.html"><span class="t">Calendar</span><span class="d">Economic calendar</span></a>
       </div>
     </div>
   </div>
@@ -171,9 +171,9 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Geist,Arial,san
   var $=function(id){return document.getElementById(id);};
   var crossMode='stocks',crossDir='all',crossData=null;
   function colorLabel(c){
-    if(c==='green')return '<span class="up">绿</span>';
-    if(c==='red')return '<span class="down">红</span>';
-    return '<span style="color:#fff">白</span>';
+    if(c==='green')return '<span class="up">Green</span>';
+    if(c==='red')return '<span class="down">Red</span>';
+    return '<span style="color:#fff">White</span>';
   }
   function renderCross(){
     if(!crossData)return;
@@ -203,7 +203,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Geist,Arial,san
         '</tr>';
     }).join('');
     grid.innerHTML='<table class="cross-list"><thead><tr>'+
-      '<th></th><th>Name</th><th>K线变化</th><th>Price</th><th>Change</th><th>Date</th>'+
+      '<th></th><th>Name</th><th>Candle change</th><th>Price</th><th>Change</th><th>Date</th>'+
       '</tr></thead><tbody>'+
       (rows||'<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px">No signals today</td></tr>')+
       '</tbody></table>';

@@ -16,7 +16,7 @@ SOURCES = {
     'nasdaq100': 'https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies',
     'russell2000': 'https://www.ishares.com/us/products/239710/ishares-russell-2000-etf/latest-holdings.csv',
 }
-LABELS = {'sp500': 'S&P 500', 'nasdaq100': 'Nasdaq 100', 'russell2000': 'Russell 2000 (IWM近似)'}
+LABELS = {'sp500': 'S&P 500', 'nasdaq100': 'Nasdaq 100', 'russell2000': 'Russell 2000 (IWM proxy)'}
 
 
 class Tables(HTMLParser):
@@ -53,7 +53,7 @@ def parse_iwm(text):
         symbol = row.get('Ticker', '').strip().upper().replace(' ', '-').replace('.', '-')
         if not re.fullmatch(r'[A-Z][A-Z0-9-]{0,11}',symbol) or 'UNLISTED' in row.get('Exchange','').upper():
             excluded += 1; continue
-        items.append({'symbol':symbol, 'name':row.get('Name',symbol), 'sector':row.get('Sector','未知')})
+        items.append({'symbol':symbol, 'name':row.get('Name',symbol), 'sector':row.get('Sector','Unknown')})
     return items, {'source_as_of':as_of, 'proxy':True, 'excluded_equity_holdings':excluded}
 
 
@@ -61,7 +61,7 @@ def parse_members(text, group):
     if group == 'russell2000':
         rows, _ = parse_iwm(text)
     elif group == 'sp500':
-        rows = [{'symbol': r['Symbol'], 'name': r['Security'], 'sector':r.get('GICS Sector','未知')} for r in csv.DictReader(io.StringIO(text))]
+        rows = [{'symbol': r['Symbol'], 'name': r['Security'], 'sector':r.get('GICS Sector','Unknown')} for r in csv.DictReader(io.StringIO(text))]
     else:
         parser = Tables(); parser.feed(text); rows = []
         for table in parser.tables:
@@ -70,13 +70,13 @@ def parse_members(text, group):
             if 'Ticker' in header and 'Company' in header:
                 a, b = header.index('Ticker'), header.index('Company')
                 sector = next((i for i, title in enumerate(header) if 'sector' in title.lower()), None)
-                rows = [{'symbol': r[a], 'name': r[b], 'sector':r[sector] if sector is not None and len(r)>sector else '未知'} for r in table[1:] if len(r) > max(a, b)]
+                rows = [{'symbol': r[a], 'name': r[b], 'sector':r[sector] if sector is not None and len(r)>sector else 'Unknown'} for r in table[1:] if len(r) > max(a, b)]
                 break
     unique = {}
     for row in rows:
         symbol = row['symbol'].strip().upper().replace('.', '-')
         if not re.fullmatch(r'[A-Z0-9-]{1,12}', symbol): raise ValueError('Invalid constituent symbol')
-        unique[symbol] = {'symbol': symbol, 'name': row['name'], 'sector':row.get('sector','未知')}
+        unique[symbol] = {'symbol': symbol, 'name': row['name'], 'sector':row.get('sector','Unknown')}
     low, high = {'sp500':(490,510), 'nasdaq100':(95,110), 'russell2000':(1800,2200)}[group]
     if not low <= len(unique) <= high: raise ValueError(f'Incomplete {group} membership: {len(unique)}')
     return list(unique.values())

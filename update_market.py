@@ -625,9 +625,9 @@ def ensure_daily_button(text):
     if 'data-t="d"' in text:
         return text
     return text.replace(
-        '<button class="cb active" data-t="w">近1周</button>',
-        '<button class="cb active" data-t="d">近1日</button>' +
-        '<button class="cb" data-t="w">近1周</button>',
+        '<button class="cb active" data-t="w">1W</button>',
+        '<button class="cb active" data-t="d">1D</button>' +
+        '<button class="cb" data-t="w">1W</button>',
     ).replace("let curTime = 'w'", "let curTime = 'd'")
 
 
@@ -688,8 +688,8 @@ def main():
     write_chart_data(static_data, chart_frames, today, universe_rows=universe_rows)
     print(f"Refreshed chart inputs for {len(chart_frames)} stocks", flush=True)
     text = ensure_daily_button(text)
-    text = re.sub(r"更新于\s*\d{4}-\d{2}-\d{2}", f"更新于 {today}", text)
-    text = re.sub(r"·\s*\d{4}-\d{2}-\d{2}更新", f"· {today}更新", text)
+    text = re.sub(r"Updated \s*\d{4}-\d{2}-\d{2}", f"Updated  {today}", text)
+    text = re.sub(r"·\s*\d{4}-\d{2}-\d{2}Updated", f"· {today}Updated", text)
 
     with open(MARKET_FILE, "w", encoding="utf-8") as file:
         file.write(text)
