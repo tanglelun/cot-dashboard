@@ -13,3 +13,11 @@ const four=hourly(hours,'4h');assert.equal(four.length,2);assert.equal(four[0].o
 assert.equal(hourly(hours.slice(0,3),'4h')[0].partial,true);assert.equal(hourly(hours.filter((_,i)=>i!==1),'4h')[0].partial,true);
 const next={...hours[0],timestamp:96400,time:new Date(96400000).toISOString(),end:100000,session:96400,sessionEnd:119800};assert.equal(hourly([...hours,next],'4h').length,3);assert.equal(hours[0].close,11);
 console.log('PASS session anchored 2/4h aggregation, early close, missing bars, no overnight merging');
+
+const {intervalRange}=require('../kline_periods.js');
+assert.equal(intervalRange('1h','252',200,200),'bars:120');
+assert.equal(intervalRange('4h','252',40,40),'bars:28');
+assert.equal(intervalRange('1h','63',200,50),'63');
+assert.equal(intervalRange('1d','252',200,200),'252');
+assert.equal(intervalRange('1h','252',1,1),'252');
+console.log('PASS interval switches leave hourly history available for panning');

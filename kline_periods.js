@@ -27,6 +27,9 @@
   }
   return [...groups.values()];
  }
+ function intervalRange(period,range,total,count){
+  return period.endsWith('h')&&total>1&&count>=total?'bars:'+Math.min(120,Math.max(1,Math.floor(total*0.7))):range;
+ }
  function mount(toolbar,onChange,group){
   let daily=[],period='1d',symbol='',requestId=0,hourData=null;
   const cache=new Map();
@@ -82,9 +85,10 @@
     if(period.endsWith('h')){const target=period;period='1d';select.value='1d';hourData=null;const id=requestId;queueMicrotask(()=>{if(id===requestId)change(target);});return aggregate(daily,'1d');}
     status('');return aggregate(daily,period);
    },label(){return labels[period];},format,
-   count(range,candles){if(range==='all')return candles.length;const n=Number(range);if(!Number.isFinite(n))return candles.length;if(period==='1d')return Math.min(n,candles.length);const cutoff=daily[Math.max(0,daily.length-n)]?.time;return candles.filter(b=>(b.periodEnd||b.time)>=cutoff).length;}
+   initialRange(range,candles){return intervalRange(period,range,candles.length,this.count(range,candles));},
+   count(range,candles){if(range.startsWith('bars:'))return Math.min(Number(range.slice(5)),candles.length);if(range==='all')return candles.length;const n=Number(range);if(!Number.isFinite(n))return candles.length;if(period==='1d')return Math.min(n,candles.length);const cutoff=daily[Math.max(0,daily.length-n)]?.time;return candles.filter(b=>(b.periodEnd||b.time)>=cutoff).length;}
   };
  }
- root.klinePeriods={aggregate,hourly,mount};
+ root.klinePeriods={aggregate,hourly,mount,intervalRange};
  if(typeof module!=='undefined')module.exports=root.klinePeriods;
 })(typeof window!=='undefined'?window:globalThis);
