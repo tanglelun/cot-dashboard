@@ -28,7 +28,7 @@
   return [...groups.values()];
  }
  function intervalRange(period,range,total,count){
-  return period.endsWith('h')&&total>1&&count>=total?'bars:'+Math.min(120,Math.max(1,Math.floor(total*0.7))):range;
+  return period.endsWith('h')&&total>1&&count>Math.min(120,Math.floor(total*0.7))?'bars:'+Math.min(120,Math.max(1,Math.floor(total*0.7))):range;
  }
  function mount(toolbar,onChange,group){
   let daily=[],period='1d',symbol='',requestId=0,hourData=null;
