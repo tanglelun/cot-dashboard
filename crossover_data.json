@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09 07:06 UTC",
+  "updated": "2026-12-09 18:22 UTC",
   "stocks": [
     {
       "symbol": "APP",
@@ -552,16 +552,6 @@
       "date": "2026-12-08"
     },
     {
-      "symbol": "LIN",
-      "name": "Linde plc - Ordinary Shares",
-      "price": 517.4,
-      "change_pct": -0.91,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "white",
-      "date": "2026-12-08"
-    },
-    {
       "symbol": "DIOD",
       "name": "Diodes Incorporated - Common Stock",
       "price": 79.61,
@@ -569,6 +559,16 @@
       "direction": "down",
       "prev_color": "white",
       "cur_color": "red",
+      "date": "2026-12-08"
+    },
+    {
+      "symbol": "LIN",
+      "name": "Linde plc - Ordinary Shares",
+      "price": 517.4,
+      "change_pct": -0.91,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "white",
       "date": "2026-12-08"
     },
     {
@@ -592,16 +592,6 @@
       "date": "2026-12-08"
     },
     {
-      "symbol": "MELI",
-      "name": "MercadoLibre, Inc. - Common Stock",
-      "price": 1479.13,
-      "change_pct": 0.82,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-08"
-    },
-    {
       "symbol": "STX",
       "name": "Seagate Technology Holdings PLC - Ordinary Shares (Ireland)",
       "price": 513.79,
@@ -609,6 +599,16 @@
       "direction": "down",
       "prev_color": "white",
       "cur_color": "red",
+      "date": "2026-12-08"
+    },
+    {
+      "symbol": "MELI",
+      "name": "MercadoLibre, Inc. - Common Stock",
+      "price": 1479.13,
+      "change_pct": 0.82,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "white",
       "date": "2026-12-08"
     },
     {
@@ -784,21 +784,10 @@
   ],
   "commodities": [
     {
-      "symbol": "ZW=F",
-      "name": "Wheat",
-      "price": 580.0,
-      "change_pct": 4.84,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-09",
-      "sector": "Agriculture"
-    },
-    {
       "symbol": "ZC=F",
       "name": "Corn",
-      "price": 453.0,
-      "change_pct": 3.66,
+      "price": 458.5,
+      "change_pct": 4.92,
       "direction": "up",
       "prev_color": "red",
       "cur_color": "green",
@@ -806,10 +795,54 @@
       "sector": "Agriculture"
     },
     {
+      "symbol": "ZM=F",
+      "name": "Soybean Meal",
+      "price": 349.5,
+      "change_pct": -2.29,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "red",
+      "date": "2026-12-09",
+      "sector": "Agriculture"
+    },
+    {
+      "symbol": "SI=F",
+      "name": "Silver",
+      "price": 45.89,
+      "change_pct": 2.15,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "green",
+      "date": "2026-12-09",
+      "sector": "Metals"
+    },
+    {
+      "symbol": "ZR=F",
+      "name": "Rough Rice",
+      "price": 18.31,
+      "change_pct": -2.01,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "white",
+      "date": "2026-12-09",
+      "sector": "Agriculture"
+    },
+    {
+      "symbol": "PL=F",
+      "name": "Platinum",
+      "price": 1352.0,
+      "change_pct": 1.7,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "green",
+      "date": "2026-12-09",
+      "sector": "Metals"
+    },
+    {
       "symbol": "KE=F",
       "name": "Hard Red Winter Wheat",
-      "price": 626.0,
-      "change_pct": 2.5,
+      "price": 616.75,
+      "change_pct": 0.98,
       "direction": "up",
       "prev_color": "red",
       "cur_color": "white",
@@ -817,26 +850,15 @@
       "sector": "Agriculture"
     },
     {
-      "symbol": "FAN",
-      "name": "Wind Energy Index",
-      "price": 21.3,
-      "change_pct": -0.33,
-      "direction": "down",
-      "prev_color": "white",
-      "cur_color": "red",
-      "date": "2026-12-08",
-      "sector": "Indexes"
-    },
-    {
-      "symbol": "SI=F",
-      "name": "Silver",
-      "price": 45.02,
-      "change_pct": 0.22,
+      "symbol": "KC=F",
+      "name": "Coffee",
+      "price": 275.55,
+      "change_pct": 0.69,
       "direction": "up",
       "prev_color": "red",
-      "cur_color": "white",
+      "cur_color": "green",
       "date": "2026-12-09",
-      "sector": "Metals"
+      "sector": "Agriculture"
     }
   ]
 }
