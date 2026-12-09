@@ -338,3 +338,14 @@ body:has(.group-head) .table-scroll{border:0!important;border-radius:4px!importa
 }
 
 #chart,#cotNetChart{cursor:crosshair}
+
+/* Homepage scanner controls follow the shared neutral/green theme. */
+#doublePatternSection .cross-tab,#marketTabs .cross-tab,#dirTabs .cross-tab{border:0!important;background:#161616!important;color:var(--muted)!important}
+#doublePatternSection .cross-tab:hover,#marketTabs .cross-tab:hover,#dirTabs .cross-tab:hover{background:#222!important;color:#fff!important}
+#doublePatternSection .cross-tab.active,#marketTabs .cross-tab.active,#dirTabs .cross-tab.active{background:var(--accent)!important;color:#000!important}
+#doublePatternSection .pattern-toolbar select{min-height:40px;padding:8px 16px;border:0;border-radius:8px;background:#161616;color:var(--text);color-scheme:dark}
+#doublePatternSection .pattern-toolbar select:hover{background:#222}
+#doublePatternSection .pattern-toolbar input[type="checkbox"]{width:16px;height:16px;margin:0;accent-color:var(--accent);color-scheme:dark;cursor:pointer}
+#doublePatternSection .pattern-toolbar select:focus-visible,#doublePatternSection .pattern-toolbar input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#doublePatternSection .pattern-row:hover{background:#181818!important}
+#doublePatternSection .pattern-badge.structure-clear{color:var(--text)}
