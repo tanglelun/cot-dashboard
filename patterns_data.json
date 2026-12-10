@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T10:51:44.348767+00:00",
+  "updated": "2026-12-10T20:12:38.037509+00:00",
   "as_of": "2026-12-09",
   "universe_count": 2467,
   "scanned": 2458,
@@ -65,7 +65,7 @@
       "count": 1949,
       "scanned": 1941,
       "proxy": true,
-      "source_as_of": "2026-12-08",
+      "source_as_of": "2026-12-09",
       "excluded_equity_holdings": 9
     }
   },
@@ -12691,7 +12691,7 @@
     },
     {
       "symbol": "SGHC",
-      "name": "SUPER GROUP LTD",
+      "name": "SUPER GROUP",
       "sector": "Consumer Discretionary",
       "indexes": [
         "Russell 2000 (IWM proxy)"
