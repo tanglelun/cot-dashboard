@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12 12:11 UTC",
+  "updated": "2026-12-12 20:05 UTC",
   "stocks": [
     {
       "symbol": "DELL",
@@ -462,9 +462,9 @@
       "date": "2026-12-11"
     },
     {
-      "symbol": "TGT",
-      "name": "Target Corporation Common Stock",
-      "price": 164.3,
+      "symbol": "PWR",
+      "name": "Quanta Services, Inc. Common Stock",
+      "price": 596.07,
       "change_pct": -0.42,
       "direction": "down",
       "prev_color": "white",
@@ -472,9 +472,9 @@
       "date": "2026-12-11"
     },
     {
-      "symbol": "PWR",
-      "name": "Quanta Services, Inc. Common Stock",
-      "price": 596.07,
+      "symbol": "TGT",
+      "name": "Target Corporation Common Stock",
+      "price": 164.3,
       "change_pct": -0.42,
       "direction": "down",
       "prev_color": "white",
