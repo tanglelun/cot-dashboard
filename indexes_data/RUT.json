@@ -7,7 +7,7 @@
   "flag": "🇺🇸",
   "sector": "Americas",
   "unit": "Index Points",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "prices": [
     {
       "time": "1987-09-10",
@@ -79133,8 +79133,8 @@
       "time": "2026-12-15",
       "open": 2626.2563,
       "high": 2632.689,
-      "low": 2607.8901,
-      "close": 2613.6638,
+      "low": 2584.3179,
+      "close": 2585.5518,
       "volume": 0
     }
   ]
