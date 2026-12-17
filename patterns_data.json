@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-17T02:54:50.495049+00:00",
+  "updated": "2026-12-17T11:25:38.229471+00:00",
   "as_of": "2026-12-16",
-  "universe_count": 2505,
-  "scanned": 2481,
+  "universe_count": 2497,
+  "scanned": 2474,
   "skipped": [
     {
       "symbol": "ACCV",
@@ -55,10 +55,6 @@
     {
       "symbol": "IAM",
       "reason": "Missing/stale daily history"
-    },
-    {
-      "symbol": "KWY",
-      "reason": "Invalid OHLC range"
     },
     {
       "symbol": "LYCA",
@@ -122,10 +118,10 @@
       "date": "2026-12-17",
       "source": "https://www.ishares.com/us/products/239710/ishares-russell-2000-etf/latest-holdings.csv",
       "label": "Russell 2000 (IWM proxy)",
-      "count": 1987,
-      "scanned": 1964,
+      "count": 1979,
+      "scanned": 1957,
       "proxy": true,
-      "source_as_of": "2026-12-15",
+      "source_as_of": "2026-12-16",
       "excluded_equity_holdings": 9
     }
   },
@@ -62671,7 +62667,7 @@
     {
       "symbol": "NGVC",
       "name": "NATURAL GROCERS BY VITAMIN COTTAGE",
-      "sector": "Other",
+      "sector": "Consumer Staples",
       "indexes": [
         "Russell 2000 (IWM proxy)"
       ],
