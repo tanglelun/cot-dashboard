@@ -1,11 +1,11 @@
-Dataset updated 2026-12-18 02:39 UTC
+Dataset updated 2026-12-18 09:29 UTC
 132 indicators across 218 economies
-13544 series, 1162606 observations
+13545 series, 1162600 observations
 Annual: 11045
 Daily: 1
 Month-end and latest daily observation: 59
 Monthly: 1953
-Quarterly: 483
+Quarterly: 484
 Weekly: 3
 Review thresholds in days: annual 730, quarterly 240, monthly 120, other 45.
 Older dates can reflect publication lags or discontinued series.
@@ -17,7 +17,7 @@ unemployment | 89 economies | older observations: AO (2026-Q1), BF (2025-Q4), BO
 government_debt | 54 economies | older observations: none
 balance_trade | 105 economies | older observations: BW (2026-07), BY (2022-03), DO (2021-03), EG (2026-07), FJ (2026-07), JM (2026-07), KH (2026-04), MA (2026-07), MG (2022-06), MM (2020-12), MW (2016-09), NA (2026-07), OM (2026-07), PK (2021-03), QA (2026-03), RS (2025-12), TG (2018-03), TZ (2019-01), UA (2025-08), UG (2026-05), VU (2019-12), ZM (2024-07)
 current_account | 47 economies | older observations: RU (2021-Q3), TR (2026-Q1)
-gdp_annual_growth | 93 economies | older observations: BD (2026-Q1), BO (2025-Q2), CV (2026-Q1), DO (2026-Q1), EC (2025-Q3), KE (2025-Q3), LS (2026-Q1), MD (2026-Q1), MU (2025-Q2), MY (2026-Q1), NA (2025-Q4), SG (2025-Q4), SN (2025-Q3), TT (2025-Q4), UA (2026-Q1), WS (2025-Q3), ZM (2025-Q2)
+gdp_annual_growth | 94 economies | older observations: BD (2026-Q1), BO (2025-Q2), CV (2026-Q1), DO (2026-Q1), EC (2025-Q3), KE (2025-Q3), LC (2026-Q1), LS (2026-Q1), MD (2026-Q1), MU (2025-Q2), MY (2026-Q1), NA (2025-Q4), SG (2025-Q4), SN (2025-Q3), TT (2025-Q4), UA (2026-Q1), WS (2025-Q3), ZM (2025-Q2)
 gdp | 215 economies | older observations: AS (2022), CU (2020), ER (2011), GL (2023), GU (2022), IM (2023), JG (2023), MF (2021), MP (2022), SM (2023), SS (2015), SY (2022), VI (2022), YE (2018)
 gdp_constant_prices | 214 economies | older observations: AS (2022), ER (2011), GL (2023), GU (2022), IM (2023), JG (2023), LI (2015), MP (2022), NC (2015), SM (2023), SS (2015), SY (2022), VI (2022), YE (2018)
 gross_national_product | 210 economies | older observations: AS (1985), CU (2019), ER (2011), GL (2007), IM (2023), JG (2007), LI (2023), SM (2023), SS (2015), SY (2022), YE (2018)
