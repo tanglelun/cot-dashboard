@@ -1,551 +1,45 @@
+import argparse
 import json
-import csv
-import io
-import sys
-import time
-from datetime import date, datetime, timezone
-from functools import lru_cache
 from pathlib import Path
+
+from economic_history import build
+from us_indicators import refresh
 
 BASE_DIR = Path(__file__).resolve().parent
 
-import requests
-
-
-COUNTRIES = [
-    {"code": "AR", "api": "AR", "oecd": "ARG", "name": "Argentina"},
-    {"code": "AU", "api": "AU", "oecd": "AUS", "name": "Australia"},
-    {"code": "BR", "api": "BR", "oecd": "BRA", "name": "Brazil"},
-    {"code": "CA", "api": "CA", "oecd": "CAN", "name": "Canada"},
-    {"code": "CN", "api": "CN", "oecd": "CHN", "name": "China"},
-    {"code": "FR", "api": "FR", "oecd": "FRA", "name": "France"},
-    {"code": "DE", "api": "DE", "oecd": "DEU", "name": "Germany"},
-    {"code": "IN", "api": "IN", "oecd": "IND", "name": "India"},
-    {"code": "ID", "api": "ID", "oecd": "IDN", "name": "Indonesia"},
-    {"code": "IT", "api": "IT", "oecd": "ITA", "name": "Italy"},
-    {"code": "JP", "api": "JP", "oecd": "JPN", "name": "Japan"},
-    {"code": "MX", "api": "MX", "oecd": "MEX", "name": "Mexico"},
-    {"code": "RU", "api": "RU", "oecd": "RUS", "name": "Russia"},
-    {"code": "SA", "api": "SA", "oecd": "SAU", "name": "Saudi Arabia"},
-    {"code": "ZA", "api": "ZA", "oecd": "ZAF", "name": "South Africa"},
-    {"code": "KR", "api": "KR", "oecd": "KOR", "name": "South Korea"},
-    {"code": "TR", "api": "TR", "oecd": "TUR", "name": "Turkiye"},
-    {"code": "GB", "api": "GB", "oecd": "GBR", "name": "United Kingdom"},
-    {"code": "US", "api": "US", "oecd": "USA", "name": "United States"},
-    {"code": "EU", "api": "EUU", "oecd": "EA", "name": "European Union"},
-]
-
-COUNTRY_BY_API_ID = {country["code"]: country["code"] for country in COUNTRIES}
-COUNTRY_BY_API_ID.update({country["api"]: country["code"] for country in COUNTRIES})
-COUNTRY_BY_API_ID.update({country["oecd"]: country["code"] for country in COUNTRIES})
-COUNTRY_BY_API_ID["EUU"] = "EU"
-COUNTRY_BY_OECD = {country["oecd"]: country["code"] for country in COUNTRIES}
-
 INDICATORS = [
-    {
-        "key": "gdp_growth",
-        "label": "GDP Growth Rate",
-        "short": "GDP",
-        "category": "gdp",
-        "unit": "%",
-        "decimals": 2,
-        "oecd": ["{area}.Q.B1GQ_Q.GR._T.Y.GY", "{area}.Q.B1GQ_Q.GR._T.Y.G1"],
-        "world_bank": "NY.GDP.MKTP.KD.ZG",
-        "source": "OECD KEI quarterly GDP growth; World Bank annual fallback",
-        "note": "Quarterly where available; annual World Bank points are used only when OECD history is unavailable.",
-    },
-    {
-        "key": "interest_rate",
-        "label": "Interest Rate",
-        "short": "Rate",
-        "category": "money",
-        "unit": "%",
-        "decimals": 2,
-        "oecd": ["{area}.M.IRSTCI.PA._Z._Z._Z", "{area}.M.IR3TIB.PA._Z._Z._Z", "{area}.M.IRLT.PA._Z._Z._Z"],
-        "world_bank": "FR.INR.LEND",
-        "source": "OECD KEI monthly interest rates; World Bank annual fallback",
-        "note": "Monthly short-term or policy-rate series where available; coverage differs by country.",
-    },
-    {
-        "key": "inflation",
-        "label": "Inflation Rate",
-        "short": "CPI",
-        "category": "prices",
-        "unit": "%",
-        "decimals": 2,
-        "oecd": ["{area}.M.CP.GR._Z._Z.GY"],
-        "world_bank": "FP.CPI.TOTL.ZG",
-        "source": "OECD KEI monthly CPI inflation; World Bank annual fallback",
-        "note": "Monthly year-over-year consumer price inflation where available.",
-    },
-    {
-        "key": "unemployment",
-        "label": "Unemployment Rate",
-        "short": "Jobs",
-        "category": "labor",
-        "unit": "%",
-        "decimals": 2,
-        "oecd": ["{area}.M.UNEMP.PT_LF._T.Y._Z"],
-        "world_bank": "SL.UEM.TOTL.ZS",
-        "source": "OECD KEI monthly unemployment rate; World Bank annual fallback",
-        "note": "Monthly seasonally adjusted unemployment rate where available.",
-    },
-    {
-        "key": "government_debt",
-        "label": "Government Debt to GDP",
-        "short": "Debt",
-        "category": "government",
-        "unit": "%",
-        "decimals": 2,
-        "world_bank": "GC.DOD.TOTL.GD.ZS",
-        "source": "Central government debt, total (% of GDP)",
-        "note": "World Bank annual series; many countries do not publish this as a monthly comparable G20 series.",
-    },
-    {
-        "key": "balance_trade",
-        "label": "Balance of Trade",
-        "short": "Trade",
-        "category": "trade",
-        "unit": "$B",
-        "decimals": 1,
-        "derived": "oecd_exports_minus_imports",
-        "world_bank_derived": "exports_minus_imports",
-        "source": "OECD KEI monthly exports minus imports; World Bank annual fallback",
-        "note": "Monthly goods and services balance in billions of US dollars where available.",
-    },
-    {
-        "key": "current_account",
-        "label": "Current Account to GDP",
-        "short": "Account",
-        "category": "trade",
-        "unit": "%",
-        "decimals": 2,
-        "oecd": ["{area}.Q.CA_GDP.PT_B1GQ._T.Y._Z"],
-        "world_bank": "BN.CAB.XOKA.GD.ZS",
-        "source": "OECD KEI quarterly current account to GDP; World Bank annual fallback",
-        "note": "Quarterly current account balance as a share of GDP where available.",
-    },
+    {'key': 'gdp_growth', 'label': 'GDP Growth Rate', 'category': 'gdp', 'unit': '%', 'decimals': 2},
+    {'key': 'interest_rate', 'label': 'Interest Rate', 'category': 'money', 'unit': '%', 'decimals': 2},
+    {'key': 'inflation', 'label': 'Inflation Rate', 'category': 'prices', 'unit': '%', 'decimals': 2},
+    {'key': 'unemployment', 'label': 'Unemployment Rate', 'category': 'labor', 'unit': '%', 'decimals': 2},
+    {'key': 'government_debt', 'label': 'Government Debt to GDP', 'category': 'government', 'unit': '%', 'decimals': 2},
+    {'key': 'balance_trade', 'label': 'Balance of Trade', 'category': 'trade', 'unit': '$B', 'decimals': 1},
+    {'key': 'current_account', 'label': 'Current Account to GDP', 'category': 'trade', 'unit': '%', 'decimals': 2},
+    {'key': 'gdp_annual_growth', 'label': 'Real GDP Growth (YoY)', 'unit': '%', 'decimals': 2, 'category': 'gdp'},
+    {'key': 'gdp', 'label': 'GDP', 'unit': 'USD', 'decimals': 0, 'world_bank': 'NY.GDP.MKTP.CD', 'category': 'gdp'},
+    {'key': 'gdp_constant_prices', 'label': 'GDP Constant Prices', 'unit': '2015 USD', 'decimals': 0, 'world_bank': 'NY.GDP.MKTP.KD', 'category': 'gdp'},
+    {'key': 'gross_national_product', 'label': 'Gross National Product', 'unit': 'USD', 'decimals': 0, 'world_bank': 'NY.GNP.MKTP.CD', 'category': 'gdp'},
+    {'key': 'gross_fixed_capital_formation', 'label': 'Gross Fixed Capital Formation', 'unit': 'USD', 'decimals': 0, 'world_bank': 'NE.GDI.FTOT.CD', 'category': 'gdp'},
+    {'key': 'gdp_per_capita', 'label': 'GDP per Capita', 'unit': 'USD', 'decimals': 0, 'world_bank': 'NY.GDP.PCAP.CD', 'category': 'gdp'},
+    {'key': 'gdp_per_capita_ppp', 'label': 'GDP per Capita PPP', 'unit': 'Int. $', 'decimals': 0, 'world_bank': 'NY.GDP.PCAP.PP.CD', 'category': 'gdp'},
+    {'key': 'full_year_gdp_growth', 'label': 'Full Year GDP Growth', 'unit': '%', 'decimals': 2, 'world_bank': 'NY.GDP.MKTP.KD.ZG', 'category': 'gdp'},
+    {'key': 'gdp_growth_contribution_consumer_spending', 'label': 'GDP Growth Contribution Consumer Spending', 'unit': 'pp', 'decimals': 2, 'category': 'gdp'},
+    {'key': 'gdp_growth_contribution_exports', 'label': 'GDP Growth Contribution Exports', 'unit': 'pp', 'decimals': 2, 'category': 'gdp'},
+    {'key': 'gdp_growth_contribution_government', 'label': 'GDP Growth Contribution Government', 'unit': 'pp', 'decimals': 2, 'category': 'gdp'},
+    {'key': 'gdp_growth_contribution_imports', 'label': 'GDP Growth Contribution Imports', 'unit': 'pp', 'decimals': 2, 'category': 'gdp'},
+    {'key': 'gdp_growth_contribution_investment', 'label': 'GDP Growth Contribution Investment', 'unit': 'pp', 'decimals': 2, 'category': 'gdp'},
+    {'key': 'gdp_sales_qoq', 'label': 'GDP Sales QoQ', 'unit': '%', 'decimals': 2, 'category': 'gdp'},
+    {'key': 'real_consumer_spending', 'label': 'Real Consumer Spending', 'unit': '%', 'decimals': 2, 'category': 'gdp'},
+    {'key': 'weekly_economic_index', 'label': 'Weekly Economic Index', 'unit': 'Index', 'decimals': 2, 'category': 'gdp'},
+    {'key': 'gdp_from_agriculture', 'label': 'GDP from Agriculture', 'unit': 'USD', 'decimals': 0, 'world_bank': 'NV.AGR.TOTL.CD', 'category': 'gdp'},
+    {'key': 'gdp_from_construction', 'label': 'GDP from Construction', 'unit': 'USD', 'decimals': 0, 'category': 'gdp'},
+    {'key': 'gdp_from_manufacturing', 'label': 'GDP from Manufacturing', 'unit': 'USD', 'decimals': 0, 'world_bank': 'NV.IND.MANF.CD', 'category': 'gdp'},
+    {'key': 'gdp_from_mining', 'label': 'GDP from Mining', 'unit': 'USD', 'decimals': 0, 'category': 'gdp'},
+    {'key': 'gdp_from_public_administration', 'label': 'GDP from Public Administration', 'unit': 'USD', 'decimals': 0, 'category': 'gdp'},
+    {'key': 'gdp_from_services', 'label': 'GDP from Services', 'unit': 'USD', 'decimals': 0, 'world_bank': 'NV.SRV.TOTL.CD', 'category': 'gdp'},
+    {'key': 'gdp_from_transport', 'label': 'GDP from Transport', 'unit': 'USD', 'decimals': 0, 'category': 'gdp'},
+    {'key': 'gdp_from_utilities', 'label': 'GDP from Utilities', 'unit': 'USD', 'decimals': 0, 'category': 'gdp'},
 ]
-
-GDP_EXPANDED_INDICATORS = [
-    {"key":"gdp_annual_growth","label":"GDP Annual Growth Rate","short":"GDP YoY","unit":"%","decimals":2,"world_bank":"NY.GDP.MKTP.KD.ZG","category":"gdp","source":"World Bank WDI API","note":"Annual World Bank series."},
-    {"key":"gdp","label":"GDP","short":"GDP","unit":"USD","decimals":0,"world_bank":"NY.GDP.MKTP.CD","category":"gdp","source":"World Bank WDI API","note":"Gross domestic product at current US dollars."},
-    {"key":"gdp_constant_prices","label":"GDP Constant Prices","short":"GDP Constant","unit":"USD","decimals":0,"world_bank":"NY.GDP.MKTP.KD","category":"gdp","source":"World Bank WDI API","note":"GDP in constant 2015 US dollars."},
-    {"key":"gross_national_product","label":"Gross National Product","short":"GNP","unit":"USD","decimals":0,"world_bank":"NY.GNP.MKTP.CD","category":"gdp","source":"World Bank WDI API","note":"Gross national product at current US dollars."},
-    {"key":"gross_fixed_capital_formation","label":"Gross Fixed Capital Formation","short":"GFCF","unit":"USD","decimals":0,"world_bank":"NE.GDI.FTOT.CD","category":"gdp","source":"World Bank WDI API","note":"Gross fixed capital formation at current US dollars."},
-    {"key":"gdp_per_capita","label":"GDP per Capita","short":"GDP/Capita","unit":"USD","decimals":0,"world_bank":"NY.GDP.PCAP.CD","category":"gdp","source":"World Bank WDI API","note":"GDP per capita at current US dollars."},
-    {"key":"gdp_per_capita_ppp","label":"GDP per Capita PPP","short":"GDP/Capita PPP","unit":"USD","decimals":0,"world_bank":"NY.GDP.PCAP.PP.CD","category":"gdp","source":"World Bank WDI API","note":"GDP per capita based on purchasing power parity."},
-    {"key":"full_year_gdp_growth","label":"Full Year GDP Growth","short":"Full Year","unit":"%","decimals":2,"world_bank":"NY.GDP.MKTP.KD.ZG","category":"gdp","source":"World Bank WDI API","note":"Annual GDP growth rate."},
-    {"key":"gdp_growth_contribution_consumer_spending","label":"GDP Growth Contribution Consumer Spending","short":"Consumer","unit":"%","decimals":2,"category":"gdp","source":"Public catalog item","note":"No comparable public historical series is available yet."},
-    {"key":"gdp_growth_contribution_exports","label":"GDP Growth Contribution Exports","short":"Exports","unit":"%","decimals":2,"category":"gdp","source":"Public catalog item","note":"No comparable public historical series is available yet."},
-    {"key":"gdp_growth_contribution_government","label":"GDP Growth Contribution Government","short":"Government","unit":"%","decimals":2,"category":"gdp","source":"Public catalog item","note":"No comparable public historical series is available yet."},
-    {"key":"gdp_growth_contribution_imports","label":"GDP Growth Contribution Imports","short":"Imports","unit":"%","decimals":2,"category":"gdp","source":"Public catalog item","note":"No comparable public historical series is available yet."},
-    {"key":"gdp_growth_contribution_investment","label":"GDP Growth Contribution Investment","short":"Investment","unit":"%","decimals":2,"category":"gdp","source":"Public catalog item","note":"No comparable public historical series is available yet."},
-    {"key":"gdp_sales_qoq","label":"GDP Sales QoQ","short":"GDP Sales","unit":"%","decimals":2,"category":"gdp","source":"Public catalog item","note":"No comparable public historical series is available yet."},
-    {"key":"real_consumer_spending","label":"Real Consumer Spending","short":"Consumer Spending","unit":"%","decimals":2,"category":"gdp","source":"Public catalog item","note":"No comparable public historical series is available yet."},
-    {"key":"weekly_economic_index","label":"Weekly Economic Index","short":"WEI","unit":"Index","decimals":2,"category":"gdp","source":"Public catalog item","note":"No comparable public historical series is available yet."},
-    {"key":"gdp_from_agriculture","label":"GDP from Agriculture","short":"Agriculture","unit":"USD","decimals":0,"world_bank":"NV.AGR.TOTL.CD","category":"gdp","source":"World Bank WDI API","note":"Agriculture, forestry and fishing value added at current US dollars."},
-    {"key":"gdp_from_construction","label":"GDP from Construction","short":"Construction","unit":"USD","decimals":0,"category":"gdp","source":"Public catalog item","note":"No comparable public historical series is available yet."},
-    {"key":"gdp_from_manufacturing","label":"GDP from Manufacturing","short":"Manufacturing","unit":"USD","decimals":0,"world_bank":"NV.IND.MANF.CD","category":"gdp","source":"World Bank WDI API","note":"Manufacturing value added at current US dollars."},
-    {"key":"gdp_from_mining","label":"GDP from Mining","short":"Mining","unit":"USD","decimals":0,"category":"gdp","source":"Public catalog item","note":"No comparable public historical series is available yet."},
-    {"key":"gdp_from_public_administration","label":"GDP from Public Administration","short":"Public Administration","unit":"USD","decimals":0,"category":"gdp","source":"Public catalog item","note":"No comparable public historical series is available yet."},
-    {"key":"gdp_from_services","label":"GDP from Services","short":"Services","unit":"USD","decimals":0,"world_bank":"NV.SRV.TOTL.CD","category":"gdp","source":"World Bank WDI API","note":"Services value added at current US dollars."},
-    {"key":"gdp_from_transport","label":"GDP from Transport","short":"Transport","unit":"USD","decimals":0,"category":"gdp","source":"Public catalog item","note":"No comparable public historical series is available yet."},
-    {"key":"gdp_from_utilities","label":"GDP from Utilities","short":"Utilities","unit":"USD","decimals":0,"category":"gdp","source":"Public catalog item","note":"No comparable public historical series is available yet."},
-]
-
-INDICATOR_CONFIG_BY_KEY = {item["key"]: item for item in INDICATORS + GDP_EXPANDED_INDICATORS}
-
-CREDIT_RATINGS = {
-    "AR": "CCC",
-    "AU": "AAA",
-    "BR": "BB",
-    "CA": "AAA",
-    "CN": "A+",
-    "FR": "AA-",
-    "DE": "AAA",
-    "IN": "BBB-",
-    "ID": "BBB",
-    "IT": "BBB",
-    "JP": "A+",
-    "MX": "BBB",
-    "RU": "NR",
-    "SA": "A+",
-    "ZA": "BB-",
-    "KR": "AA",
-    "TR": "BB-",
-    "GB": "AA",
-    "US": "AA+",
-    "EU": "AAA",
-}
-
-RATING_SCORE = {
-    "AAA": 22,
-    "AA+": 21,
-    "AA": 20,
-    "AA-": 19,
-    "A+": 18,
-    "A": 17,
-    "A-": 16,
-    "BBB+": 15,
-    "BBB": 14,
-    "BBB-": 13,
-    "BB+": 12,
-    "BB": 11,
-    "BB-": 10,
-    "B+": 9,
-    "B": 8,
-    "B-": 7,
-    "CCC+": 6,
-    "CCC": 5,
-    "CCC-": 4,
-    "CC": 3,
-    "C": 2,
-    "D": 1,
-    "NR": None,
-}
-
-WORLD_BANK_API = "https://api.worldbank.org/v2/country/{countries}/indicator/{indicator}"
-OECD_KEI_API = "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.STES,DSD_KEI@DF_KEI/{key}"
-
-
-def fetch_world_bank_indicator(indicator, start_year, end_year):
-    country_list = ";".join(country["api"] for country in COUNTRIES)
-    for attempt in range(3):
-        try:
-            response = requests.get(
-                WORLD_BANK_API.format(countries=country_list, indicator=indicator),
-                params={
-                    "format": "json",
-                    "date": f"{start_year}:{end_year}",
-                    "per_page": 20000,
-                },
-                timeout=60,
-            )
-            if response.status_code == 429 and attempt < 2:
-                time.sleep(2 + attempt)
-                continue
-            response.raise_for_status()
-            break
-        except requests.RequestException as error:
-            if attempt < 2:
-                time.sleep(1 + attempt)
-                continue
-            print(f"Skipped World Bank series {indicator}: {error}")
-            return {country["code"]: {} for country in COUNTRIES}
-
-    payload = response.json()
-    if len(payload) < 2 or payload[1] is None:
-        return {country["code"]: {} for country in COUNTRIES}
-
-    result = {country["code"]: {} for country in COUNTRIES}
-    for row in payload[1]:
-        api_id = row.get("country", {}).get("id") or row.get("countryiso3code")
-        country_code = COUNTRY_BY_API_ID.get(api_id)
-        if country_code is None:
-            continue
-        value = row.get("value")
-        try:
-            year = int(row.get("date"))
-        except (TypeError, ValueError):
-            continue
-        result[country_code][year] = None if value is None else float(value)
-    return result
-
-
-def period_sort_key(period):
-    parts = str(period).split("-")
-    try:
-        year = int(parts[0])
-        month = 0
-        if len(parts) > 1:
-            if parts[1].startswith("Q"):
-                month = (int(parts[1][1:]) - 1) * 3 + 1
-            else:
-                month = int(parts[1])
-        return (year, month, str(period))
-    except (TypeError, ValueError):
-        return (9999, 99, str(period))
-
-
-@lru_cache(maxsize=None)
-def fetch_oecd_kei_rows(key):
-    for attempt in range(2):
-        try:
-            response = requests.get(
-                OECD_KEI_API.format(key=key),
-                headers={"Accept": "text/csv"},
-                timeout=30,
-            )
-            if response.status_code == 429 and attempt == 0:
-                time.sleep(2)
-                continue
-            if response.status_code == 404 or response.text.strip() == "NoRecordsFound":
-                return []
-            response.raise_for_status()
-            break
-        except requests.RequestException as error:
-            if attempt == 0:
-                time.sleep(1)
-                continue
-            print(f"Skipped OECD series {key}: {error}")
-            return []
-    return list(csv.DictReader(io.StringIO(response.text)))
-
-
-def fetch_oecd_kei_key(key):
-    rows = {}
-    for row in fetch_oecd_kei_rows(key):
-        value = row.get("OBS_VALUE")
-        period = row.get("TIME_PERIOD")
-        if not value or not period:
-            continue
-        try:
-            rows[str(period)] = float(value)
-        except ValueError:
-            continue
-    return rows
-
-
-def fetch_oecd_kei_grouped(key):
-    result = {country["code"]: {} for country in COUNTRIES}
-    for row in fetch_oecd_kei_rows(key):
-        code = COUNTRY_BY_OECD.get(row.get("REF_AREA"))
-        if not code:
-            continue
-        value = row.get("OBS_VALUE")
-        period = row.get("TIME_PERIOD")
-        if not value or not period:
-            continue
-        try:
-            result[code][str(period)] = float(value)
-        except ValueError:
-            continue
-    return result
-
-
-def fetch_world_bank_series(indicator, start_year=1960, end_year=None):
-    end_year = end_year or date.today().year
-    rows_by_country = fetch_world_bank_indicator(indicator, start_year, end_year)
-    result = {country["code"]: {} for country in COUNTRIES}
-    for country in COUNTRIES:
-        for year, value in rows_by_country.get(country["code"], {}).items():
-            result[country["code"]][str(year)] = value
-    return result
-
-
-def build_world_bank_trade_balance(start_year=1960, end_year=None):
-    end_year = end_year or date.today().year
-    exports = fetch_world_bank_indicator("NE.EXP.GNFS.CD", start_year, end_year)
-    imports = fetch_world_bank_indicator("NE.IMP.GNFS.CD", start_year, end_year)
-    result = {country["code"]: {} for country in COUNTRIES}
-    for country in COUNTRIES:
-        code = country["code"]
-        years = set(exports.get(code, {})) | set(imports.get(code, {}))
-        for year in years:
-            export_value = exports.get(code, {}).get(year)
-            import_value = imports.get(code, {}).get(year)
-            result[code][str(year)] = (
-                None
-                if export_value is None or import_value is None
-                else (export_value - import_value) / 1_000_000_000
-            )
-    return result
-
-
-def build_oecd_trade_balance():
-    exports_by_country = fetch_oecd_kei_grouped(".M.EX.USD._T.Y._Z")
-    imports_by_country = fetch_oecd_kei_grouped(".M.IM.USD._T.Y._Z")
-    result = {}
-    for country in COUNTRIES:
-        code = country["code"]
-        exports = exports_by_country.get(code, {})
-        imports = imports_by_country.get(code, {})
-        result[code] = {}
-        for period in set(exports) | set(imports):
-            export_value = exports.get(period)
-            import_value = imports.get(period)
-            if export_value is not None and import_value is not None:
-                result[code][period] = export_value - import_value
-    return result
-
-
-def merge_with_fallback(primary, fallback):
-    result = {}
-    for country in COUNTRIES:
-        code = country["code"]
-        result[code] = primary.get(code) or fallback.get(code, {})
-    return result
-
-
-def sorted_periods(values_by_country):
-    periods = sorted(
-        {
-            period
-            for rows in values_by_country.values()
-            for period, value in rows.items()
-            if value is not None
-        },
-        key=period_sort_key,
-    )
-    return periods
-
-
-def build_series(values_by_country, periods, decimals):
-    series = {}
-    for country in COUNTRIES:
-        country_values = values_by_country.get(country["code"], {})
-        series[country["code"]] = [
-            None if country_values.get(period) is None else round(country_values[period], decimals)
-            for period in periods
-        ]
-    return series
-
-
-def latest_non_null(values, periods):
-    for index in range(len(values) - 1, -1, -1):
-        if values[index] is not None:
-            return {"date": periods[index], "year": periods[index], "value": values[index]}
-    return {"date": None, "year": None, "value": None}
-
-
-def infer_frequency(periods):
-    if any("-" in str(period) for period in periods):
-        return "Monthly/quarterly"
-    return "Annual"
-
-
-def build_indicator_payload(config, values_by_country):
-    periods = sorted_periods(values_by_country)
-    series = build_series(values_by_country, periods, config["decimals"])
-    latest = {
-        country["code"]: latest_non_null(series[country["code"]], periods)
-        for country in COUNTRIES
-    }
-    return {
-        "key": config["key"],
-        "label": config["label"],
-        "short": config["short"],
-        "category": config.get("category"),
-        "unit": config["unit"],
-        "decimals": config["decimals"],
-        "source": config["source"],
-        "note": config["note"],
-        "years": periods,
-        "dates": periods,
-        "frequency": infer_frequency(periods),
-        "series": series,
-        "latest": latest,
-    }
-
-
-def empty_indicator_values():
-    return {country["code"]: {} for country in COUNTRIES}
-
-
-def build_oecd_indicator_values(config):
-    if not config.get("oecd"):
-        return {country["code"]: {} for country in COUNTRIES}
-    result = {country["code"]: {} for country in COUNTRIES}
-    for pattern in config["oecd"]:
-        grouped = fetch_oecd_kei_grouped(pattern.format(area=""))
-        for country in COUNTRIES:
-            code = country["code"]
-            if not result[code] and grouped.get(code):
-                result[code] = grouped[code]
-    return result
-
-
-def build_credit_payload():
-    values = {}
-    latest = {}
-    for country in COUNTRIES:
-        rating = CREDIT_RATINGS.get(country["code"], "NR")
-        score = RATING_SCORE.get(rating)
-        values[country["code"]] = rating
-        latest[country["code"]] = {"year": "Current", "value": rating, "score": score}
-    return {
-        "key": "credit_rating",
-        "label": "Credit Rating",
-        "short": "Rating",
-        "unit": "",
-        "decimals": 0,
-        "kind": "rating",
-        "source": "S&P long-term foreign-currency sovereign rating snapshot",
-        "note": "Latest snapshot only; World Bank does not provide a 10-year sovereign credit-rating time series.",
-        "values": values,
-        "scores": RATING_SCORE,
-        "latest": latest,
-    }
-
-
-def build_payload():
-    if len(sys.argv) > 1 and sys.argv[1] == "--offline":
-        payload = json.loads((BASE_DIR / "economic_data.json").read_text(encoding="utf-8"))
-        for item in payload.get("indicators", []):
-            config = INDICATOR_CONFIG_BY_KEY.get(item.get("key"))
-            if config:
-                item["category"] = config.get("category")
-        existing = {item.get("key") for item in payload.get("indicators", [])}
-        for config in GDP_EXPANDED_INDICATORS:
-            if config["key"] not in existing:
-                payload.setdefault("indicators", []).append(
-                    build_indicator_payload(config, empty_indicator_values())
-                )
-        return payload
-    previous_indicators = load_previous_indicators()
-    indicators = []
-    for config in INDICATORS:
-        if config.get("derived") == "oecd_exports_minus_imports":
-            primary = build_oecd_trade_balance()
-            fallback = build_world_bank_trade_balance()
-            values = merge_with_fallback(primary, fallback)
-        elif config.get("world_bank_derived") == "exports_minus_imports":
-            values = build_world_bank_trade_balance()
-        else:
-            primary = build_oecd_indicator_values(config)
-            fallback = fetch_world_bank_series(config["world_bank"])
-            values = merge_with_fallback(primary, fallback)
-        payload = build_indicator_payload(config, values)
-        if not payload["dates"]:
-            previous = previous_indicators.get(config["key"])
-            if previous:
-                print(f"Reused cached indicator {config['key']} because no fresh rows were available")
-                payload = previous
-        indicators.append(payload)
-
-    for config in GDP_EXPANDED_INDICATORS:
-        values = fetch_world_bank_series(config["world_bank"]) if config.get("world_bank") else empty_indicator_values()
-        payload = build_indicator_payload(config, values)
-        if not payload["dates"]:
-            previous = previous_indicators.get(config["key"])
-            if previous:
-                payload = previous
-        indicators.append(payload)
-
-    indicators.append(build_credit_payload())
-    return {
-        "updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "source": "OECD SDMX and World Bank WDI APIs",
-        "sourceUrl": "https://sdmx.oecd.org/",
-        "countries": [{"code": item["code"], "name": item["name"]} for item in COUNTRIES],
-        "indicators": indicators,
-    }
-
-
-def load_previous_indicators():
-    path = BASE_DIR / "economic_data.json"
-    if not path.exists():
-        return {}
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return {}
-    return {
-        indicator.get("key"): indicator
-        for indicator in payload.get("indicators", [])
-        if indicator.get("key") and indicator.get("kind") != "rating"
-    }
 
 
 HTML_TEMPLATE = r'''---
@@ -555,7 +49,7 @@ HTML_TEMPLATE = r'''---
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Indicators - G20 Data</title>
+<title>Economic Indicators by Country | Net Data</title>
 <link rel="preload" href="assets/fonts/Geist-500.ttf" as="font" type="font/ttf" crossorigin>
 {% include navigation-styles.html %}
 <style>
@@ -700,12 +194,33 @@ body{font-family:Geist,Arial,sans-serif;background:var(--bg);color:var(--ink);pa
 </style>
 <link rel="stylesheet" href="ui.css?v=4">
 <script src="ui.js?v=search-24" defer></script>
+<style>
+#economicStatus{padding:20px 0;color:#666}
+#indicatorSearch{border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);width:min(100%,400px);padding:12px 16px;margin:0 0 20px}
+#history{margin-top:36px}
+#history h2{font-size:18px;margin-bottom:16px}
+#history .indicator-table{min-width:0}
+#history .indicator-table-wrap{max-height:420px;margin:0}
+#history th{position:sticky;top:0}
+#homeView .indicator-list-section{margin-top:24px}
+#homeView .country-picker{max-width:100%}
+#homeView .title-select{min-width:0}
+#homeView .indicator-card{min-width:0}
+#homeView .indicator-card small{color:#595959;margin:5px 0 10px;line-height:1.5}
+#detailView :is(.detail-title,.big-value,.meta-row,.chip){overflow-wrap:anywhere;white-space:normal;height:auto;max-width:100%}
+#detailView .meta-row{flex-wrap:wrap}
+#detailView .chip{padding:8px 12px}
+#detailView .subtab{text-decoration:none}
+#detailSource,.source-link,.asof a{color:#0757c4;text-underline-offset:3px}
+@media(max-width:640px){#detailView .detail-head{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}#homeView .indicator-tabs{justify-content:flex-start}}
+</style>
 </head>
 <body>
 {% include navigation.html commercial="index.html" active="Indicators" %}
 
 <main class="page">
-  <section class="home" id="homeView">
+  <p id="economicStatus" role="status">Loading indicators…</p>
+  <section class="home" id="homeView" style="display:none">
     <header class="home-head">
       <div class="eyebrow">Indicators</div>
       <div class="country-picker">
@@ -716,6 +231,7 @@ body{font-family:Geist,Arial,sans-serif;background:var(--bg);color:var(--ink);pa
     </header>
     <section class="cards" id="indicatorCards"></section>
     <section class="indicator-list-section" aria-label="Indicator list">
+      <input type="search" id="indicatorSearch" aria-label="Search all indicators" placeholder="Search all indicators">
       <div class="indicator-tabs" id="indicatorTabs"></div>
       <div class="indicator-table-wrap">
         <table class="indicator-table">
@@ -727,8 +243,7 @@ body{font-family:Geist,Arial,sans-serif;background:var(--bg);color:var(--ink);pa
               <th>Observation</th>
               <th>Unit</th>
               <th>Frequency</th>
-              <th>Next release</th>
-              <th>Forecast</th>
+              <th>Source</th>
             </tr>
           </thead>
           <tbody id="indicatorTableBody"></tbody>
@@ -745,23 +260,18 @@ body{font-family:Geist,Arial,sans-serif;background:var(--bg);color:var(--ink);pa
         <h1 class="detail-title" id="detailTitle"></h1>
         <div class="meta-row">
           <span class="chip" id="detailCode"></span>
-          <span class="chip" id="detailSource"></span>
+          <a class="chip" id="detailSource" target="_blank" rel="noopener"></a>
         </div>
         <div class="big-value"><span id="detailValue"></span><span class="big-unit" id="detailUnit"></span></div>
         <div class="asof" id="detailAsof"></div>
       </div>
     </header>
     <nav class="subtabs" aria-label="Indicator sections">
-      <button class="subtab active" type="button">Overview</button>
-      <button class="subtab" type="button">History</button>
-      <button class="subtab" type="button">News</button>
-      <button class="subtab" type="button">Community</button>
+      <a class="subtab active" href="#barChart">Overview</a>
+      <a class="subtab" href="#history">History</a>
+      <a class="subtab" id="compareLink">Compare</a>
+      <a class="subtab" id="calendarLink">Calendar</a>
     </nav>
-    <div class="chart-actions">
-      <button class="tool-btn" type="button" title="Snapshot">□</button>
-      <button class="tool-btn" type="button" title="Embed">&lt;/&gt;</button>
-      <button class="tool-btn" type="button" id="fullChart">Full chart</button>
-    </div>
     <section class="chart-panel"><canvas class="chart" id="barChart"></canvas><div class="tooltip" id="tooltip"></div></section>
     <section class="range-panel"><canvas class="range" id="rangeChart"></canvas></section>
     <div class="quick-ranges">
@@ -770,11 +280,22 @@ body{font-family:Geist,Arial,sans-serif;background:var(--bg);color:var(--ink);pa
       <button class="range-btn active" data-range="10">10 years</button>
       <button class="range-btn" data-range="all">All time</button>
     </div>
+    <section id="history">
+      <h2>Historical data</h2>
+      <div class="indicator-table-wrap">
+        <table class="indicator-table">
+          <thead><tr><th>Period</th><th>Value</th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </section>
   </section>
 </main>
 
+<script src="economic_data_embed.js"></script>
+<script src="economic_loader.js"></script>
 <script>
-const ECONOMIC_DATA = __DATA__;
+const ECONOMIC_DATA = window.ECONOMIC_DATA;
 const params = new URLSearchParams(window.location.search);
 const INDICATOR_CATEGORIES = [
   { key:'gdp', label:'GDP' }, { key:'labor', label:'Labor' }, { key:'prices', label:'Prices' },
@@ -809,27 +330,20 @@ const tooltip = document.getElementById('tooltip');
 const chartState = { start: 0, end: 0, hover: null, drag: null, dragOffset: 0 };
 
 function countryByCode(code){ return ECONOMIC_DATA.countries.find(country => country.code === code) || ECONOMIC_DATA.countries.find(country => country.code === 'US') || ECONOMIC_DATA.countries[0]; }
-function indicatorsFor(country){
-  if(country.code !== 'US') return ECONOMIC_DATA.indicators;
-  return ECONOMIC_DATA.indicators.map(item => {
-    const official = ECONOMIC_DATA.usOfficial?.[item.key];
-    return official ? {...item, ...official, years:official.dates} : item;
-  });
-}
+let items = [];
 function indicatorByKey(country, key){
-  const items = indicatorsFor(country);
-  return items.find(item => item.key === key) || items[0];
+  return items.find(item => item.key === key);
 }
 function countryFlag(code){
   if(code === 'EU') return 'EU';
   const base = 127397;
   return String.fromCodePoint(...code.slice(0,2).toUpperCase().split('').map(char => char.charCodeAt(0) + base));
 }
-function indicatorSlug(indicator){ return indicator.label.toLowerCase().replace(/\\s+/g,' '); }
+function indicatorSlug(indicator){ return indicator.label; }
 function displayUnit(indicator){
-  if(indicator.key === 'government_debt') return 'PCTGDP';
+  if(indicator.key === 'government_debt') return '% of GDP';
   if(indicator.key === 'balance_trade') return 'B USD';
-  return indicator.unit === '%' ? 'PCT' : indicator.unit;
+  return indicator.unit;
 }
 function valueText(value, indicator, withUnit = true){
   if(value === null || value === undefined || value === '') return 'No data';
@@ -865,6 +379,12 @@ function previousPoint(country, indicator){
   return { year:null, value:null };
 }
 function observationLabel(point){
+  if(point?.year){
+    const year = +point.year.slice(0,4);
+    const month = point.year.includes('-Q') ? +point.year.slice(-1)*3 : +point.year.slice(5,7) || 12;
+    const age = (new Date() - Date.UTC(year, month, 0)) / 86400000;
+    if(age > (point.year.length === 4 ? 730 : point.year.includes('-Q') ? 240 : 120)) return point.year + ' · Historical';
+  }
   if(!point || point.year === null || point.year === undefined) return '-';
   return String(point.year);
 }
@@ -881,15 +401,19 @@ function categoryForIndicator(indicator){
   return indicator.category || INDICATOR_CATEGORY_BY_KEY[indicator.key] || 'business';
 }
 function indicatorsForCategory(country, categoryKey){
-  return indicatorsFor(country).filter(indicator => categoryForIndicator(indicator) === categoryKey && indicator.kind !== 'rating');
+  const term = document.getElementById('indicatorSearch').value.toLowerCase().trim();
+  return items.filter(item => term ? [item.label, item.source, item.key.replaceAll('_',' ')].join(' ').toLowerCase().includes(term) : item.category === categoryKey);
 }
 function renderIndicatorTabs(country){
-  indicatorTabs.innerHTML = INDICATOR_CATEGORIES.map(category => {
-    const active = category.key === activeIndicatorCategory ? ' active' : '';
+  const available = INDICATOR_CATEGORIES.filter(category => items.some(item => item.category === category.key));
+  if(!available.some(category => category.key === activeIndicatorCategory)) activeIndicatorCategory = available[0]?.key;
+  indicatorTabs.innerHTML = available.map(category => {
+    const active = category.key === activeIndicatorCategory && !document.getElementById('indicatorSearch').value.trim() ? ' active' : '';
     return `<button class="indicator-tab${active}" type="button" data-category="${category.key}">${category.label}</button>`;
   }).join('');
   indicatorTabs.querySelectorAll('.indicator-tab').forEach(button => {
     button.addEventListener('click', () => {
+      document.getElementById('indicatorSearch').value = '';
       activeIndicatorCategory = button.dataset.category;
       renderIndicatorTabs(country);
       renderIndicatorTable(country);
@@ -899,14 +423,14 @@ function renderIndicatorTabs(country){
 function renderIndicatorTable(country){
   const rows = indicatorsForCategory(country, activeIndicatorCategory);
   if(!rows.length){
-    indicatorTableBody.innerHTML = `<tr><td class="indicator-empty" colspan="8">No indicators available yet</td></tr>`;
+    indicatorTableBody.innerHTML = `<tr><td class="indicator-empty" colspan="7">No matching indicators</td></tr>`;
     return;
   }
   indicatorTableBody.innerHTML = rows.map(indicator => {
     const latest = latestPoint(country, indicator);
     const previous = previousPoint(country, indicator);
     const url = `economy.html?country=${encodeURIComponent(country.code)}&indicator=${encodeURIComponent(indicator.key)}`;
-    return `<tr><td><a class="indicator-name-link" href="${url}">${indicator.label}</a></td><td>${tableValue(latest, indicator)}</td><td>${tableValue(previous, indicator)}</td><td>${observationLabel(latest)}</td><td>${displayUnit(indicator) || '-'}</td><td>${frequencyLabel(indicator)}</td><td>-</td><td>-</td></tr>`;
+    return `<tr><td><a class="indicator-name-link" href="${url}">${indicator.label}</a></td><td>${tableValue(latest, indicator)}</td><td>${tableValue(previous, indicator)}</td><td>${observationLabel(latest)}</td><td>${displayUnit(indicator) || '-'}</td><td>${frequencyLabel(indicator)}</td><td><a class="source-link" href="${indicator.sourceUrl}" target="_blank" rel="noopener">${indicator.source}</a></td></tr>`;
   }).join('');
 }
 function setupNavSearch(){
@@ -937,7 +461,7 @@ function setupNavSearch(){
   input.addEventListener('keydown', event => { if(event.key === 'Enter'){ event.preventDefault(); runSearch(); } });
 }
 function populateCountrySelect(activeCode){
-  countrySelect.innerHTML = ECONOMIC_DATA.countries.map(country => `<option value="${country.code}">${country.code} indicators</option>`).join('');
+  countrySelect.innerHTML = ECONOMIC_DATA.countries.map(country => `<option value="${country.code}">${country.name} (${country.code})</option>`).join('');
   countrySelect.value = activeCode;
 }
 function drawMini(canvas, points){
@@ -984,22 +508,17 @@ function renderHome(country){
   detailView.style.display = 'none';
   homeFlag.textContent = countryFlag(country.code);
   populateCountrySelect(country.code);
-  indicatorCards.innerHTML = indicatorsFor(country).map(indicator => {
+  const main = ['gdp_growth','interest_rate','inflation','unemployment','government_debt','balance_trade','current_account','gdp_annual_growth','gdp'];
+  const fallback = ['full_year_gdp_growth','annual_inflation','annual_unemployment','central_debt','annual_trade','annual_current_account','population','gdp_per_capita'];
+  const top = main.concat(fallback).map(key => indicatorByKey(country, key)).filter(Boolean).slice(0,9);
+  indicatorCards.innerHTML = top.map(indicator => {
     const latest = latestPoint(country, indicator);
     const url = `economy.html?country=${encodeURIComponent(country.code)}&indicator=${encodeURIComponent(indicator.key)}`;
-    if(indicator.kind === 'rating'){
-      return `<a class="indicator-card" href="${url}" data-indicator="${indicator.key}">
-        <div class="card-title">${indicator.label}</div>
-        <div class="card-label">Last</div>
-        <div class="card-value"><span class="rating-pill">${latest.value}</span><span class="rating-note">Current rating</span></div>
-        <div class="rating-box"><span class="rating-note">${indicator.note}</span></div>
-      </a>`;
-    }
     return `<a class="indicator-card" href="${url}" data-indicator="${indicator.key}">
       <div class="card-title">${indicator.label}</div>
       <div class="card-label">Last</div>
       <div class="card-value">${valueText(latest.value, indicator)}</div>
-      <small style="color:#666;margin:5px 0 10px">${observationLabel(latest)} · ${indicator.source}${indicator.codes ? ' via FRED' : ''}</small>
+      <small>${observationLabel(latest)} · ${indicator.frequency} · ${indicator.source}</small>
       <div class="mini-wrap"><canvas class="mini-chart"></canvas><div class="mini-caption">All history</div></div>
     </a>`;
   }).join('');
@@ -1158,26 +677,16 @@ function setRangeByYears(years, points){
   chartState.end = latest.index;
 }
 function drawDetail(country, indicator){
-  if(indicator.kind === 'rating'){
-    detailTitle.textContent = `${country.code} credit rating`;
-    detailValue.textContent = indicator.values[country.code] || 'NR';
-    detailUnit.textContent = '';
-    detailAsof.textContent = 'Current snapshot';
-    detailCode.textContent = `${country.code}RATE`;
-  detailSource.textContent = 'S&P';
-    drawBarChart(country, indicator);
-    drawRange(country, indicator);
-    return;
-  }
   const points = seriesFor(country, indicator);
   if(chartState.end <= 0){ chartState.start = Math.max(0, points.length - 10); chartState.end = points.length - 1; }
   const latest = latestPoint(country, indicator);
   detailTitle.textContent = `${country.code} ${indicatorSlug(indicator)}`;
   detailValue.textContent = valueText(latest.value, indicator, false);
   detailUnit.textContent = indicator.unit === '%' ? '%' : displayUnit(indicator);
-  detailAsof.textContent = latest.year ? `As of ${latest.year} · ${indicator.frequency || 'All available history'}` : 'No data';
-  detailCode.textContent = `${country.code}${indicator.short.toUpperCase()}`;
+  detailAsof.textContent = latest.year ? `As of ${observationLabel(latest)} · ${indicator.frequency || 'All available history'}` : 'No data';
+  detailCode.textContent = indicator.codes?.join(' / ') || country.name;
   detailSource.textContent = indicator.source;
+  detailSource.href = indicator.sourceUrl;
   if(indicator.codes){
     detailAsof.append(' · FRED ');
     indicator.codes.forEach((code, index) => {
@@ -1198,6 +707,10 @@ function renderDetail(country, indicator){
   detailView.style.display = 'block';
   detailFlag.textContent = countryFlag(country.code);
   document.getElementById('backLink').href = `economy.html?country=${encodeURIComponent(country.code)}`;
+  document.getElementById('calendarLink').href = `calendar.html?country=${country.code}&indicator=${indicator.key}`;
+  document.getElementById('compareLink').href = `compare.html?aCountry=${country.code}&aIndicator=${indicator.key}`;
+  document.getElementById('historyBody').innerHTML = seriesFor(country, indicator).reverse().map(point =>
+    `<tr><td>${point.year}</td><td>${valueText(point.value,indicator)}</td></tr>`).join('');
   chartState.start = 0;
   chartState.end = Math.max(0, seriesFor(country, indicator).length - 1);
   setRangeByYears('10', seriesFor(country, indicator));
@@ -1260,30 +773,38 @@ function installChartEvents(country, indicator){
     try{ rangeCanvas.releasePointerCapture(event.pointerId); }catch(error){}
   };
 }
-function boot(){
-  setupNavSearch();
+async function boot(){
   const country = countryByCode(params.get('country') || localStorage.getItem('economyCountry') || 'US');
+  const status = document.getElementById('economicStatus');
   const indicatorParam = params.get('indicator');
-  if(indicatorParam){
-    const indicator = indicatorByKey(country, indicatorParam);
-    renderDetail(country, indicator);
-    installChartEvents(country, indicator);
-  }else{
-    renderHome(country);
-    countrySelect.onchange = () => {
-      const next = countryByCode(countrySelect.value);
-      localStorage.setItem('economyCountry', next.code);
-      history.replaceState(null, '', `economy.html?country=${encodeURIComponent(next.code)}`);
-      renderHome(next);
-    };
+  try{
+    items = await loadEconomy(country.code);
+    status.hidden = true;
+    if(indicatorParam){
+      const indicator = indicatorByKey(country, indicatorParam);
+      if(!indicator){
+        status.hidden = false;
+        status.innerHTML = `This series is unavailable. <a href="economy.html?country=${country.code}">View available indicators</a>`;
+        return;
+      }
+      renderDetail(country, indicator);
+      installChartEvents(country, indicator);
+      window.addEventListener('resize', () => drawDetail(country, indicator));
+    }else{
+      renderHome(country);
+      document.getElementById('indicatorSearch').oninput = () => {renderIndicatorTabs(country);renderIndicatorTable(country)};
+      countrySelect.onchange = () => {
+        localStorage.setItem('economyCountry', countrySelect.value);
+        location.href = 'economy.html?country=' + encodeURIComponent(countrySelect.value);
+      };
+      window.addEventListener('resize', () => renderHome(country));
+    }
+  }catch(error){
+    status.hidden = false;
+    status.textContent = 'Unable to load indicators. Please try again.';
+    console.error(error);
   }
 }
-window.addEventListener('resize', () => {
-  const country = countryByCode(params.get('country') || countrySelect.value || 'US');
-  const indicatorParam = params.get('indicator');
-  if(indicatorParam) drawDetail(country, indicatorByKey(country, indicatorParam));
-  else renderHome(country);
-});
 boot();
 </script>
 </body>
@@ -1291,25 +812,57 @@ boot();
 '''
 
 
-def write_outputs(payload):
-    data_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+def write_outputs(payload, changes):
+    # One line per indicator keeps unchanged histories reusable in git.
+    data = dict(payload)
+    indicators = data.pop("indicators")
+    def dump(value):
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    data_json = dump(data)[:-1] + ',\n"indicators":[\n' + ',\n'.join(map(dump, indicators)) + '\n]}\n'
     (BASE_DIR / "economic_data.json").write_text(data_json, encoding="utf-8")
-    (BASE_DIR / "economic_data_embed.js").write_text(f"window.ECONOMIC_DATA = {data_json};\n", encoding="utf-8")
-    html = HTML_TEMPLATE.replace("__DATA__", data_json).replace("__UPDATED__", payload["updated"])
-    (BASE_DIR / "economy.html").write_text(html, encoding="utf-8")
-    (BASE_DIR / "economic.html").write_text(html, encoding="utf-8")
+    manifest = dict(countries=data["countries"], updated=data["updated"])
+    (BASE_DIR / "economic_data_embed.js").write_text("window.ECONOMIC_DATA = " + dump(manifest) + ";\n", encoding="utf-8")
+    folder = BASE_DIR / "economic_series"
+    folder.mkdir(exist_ok=True)
+    for country in data["countries"]:
+        code = country["code"]
+        items = []
+        for item in indicators:
+            if code not in item["series"]:
+                continue
+            pairs = [(p, v) for p, v in zip(item["dates"], item["series"][code]) if v is not None]
+            dates, values = zip(*pairs)
+            items.append(dict(key=item["key"], category=item["category"], short=item["short"],
+                              dates=dates, series={code: values}, metadata={code: item["metadata"][code]}))
+        (folder / f"{code}.json").write_text('{"indicators":[\n' + ',\n'.join(map(dump, items)) + '\n]}\n', encoding="utf-8")
+    if changes:
+        with (BASE_DIR / "economic_revisions.jsonl").open("a", encoding="utf-8") as file:
+            for entry in changes:
+                file.write(dump(entry) + "\n")
+    for page in ("economy.html", "economic.html"):
+        (BASE_DIR / page).write_text(HTML_TEMPLATE, encoding="utf-8")
 
 
 def main():
-    from us_indicators import refresh
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--offline", action="store_true")
+    mode.add_argument("--us-only", action="store_true")
+    mode.add_argument("--releases", action="store_true")
+    args = parser.parse_args()
     previous = json.loads((BASE_DIR / "economic_data.json").read_text())
-    payload = previous if "--us-only" in sys.argv else build_payload()
-    if "--offline" not in sys.argv:
-        payload["usOfficial"], failures = refresh(previous.get("usOfficial", {}))
-        if failures:
-            print("Kept prior US observations:", failures)
-    write_outputs(payload)
-    print(f"Generated economy.html with {len(payload['countries'])} countries")
+    us = previous.get("usOfficial", {})
+    if not args.offline:
+        try:
+            us, _ = refresh(us)
+        except RuntimeError as exc:
+            if not us or args.us_only:
+                raise
+            print(f"::warning::Keeping previous US data: {exc}")
+    kind = "offline" if args.offline else "us" if args.us_only else "releases" if args.releases else "full"
+    payload, changes = build(previous, INDICATORS, us, kind)
+    write_outputs(payload, changes)
+    print(f"Generated {len(payload['indicators'])} indicators across {len(payload['countries'])} economies. Recorded {len(changes)} changes.")
 
 
 if __name__ == "__main__":

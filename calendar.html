@@ -5,7 +5,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calendar - High Impact Events</title>
+<title>Economic Calendar | Official releases and data</title>
+<meta name="description" content="Explore official economic releases by date, country and indicator, with reported values, revisions, historical data and links to statistical agencies.">
 <link rel="preload" href="assets/fonts/Geist-500.ttf" as="font" type="font/ttf" crossorigin>
 {% include navigation-styles.html %}
 <style>
@@ -47,37 +48,6 @@ body{font-family:Geist,Arial,sans-serif;background:var(--bg);color:var(--ink)}
 .nav-search input:focus{border-color:#3a4654;box-shadow:0 0 0 1px rgba(209,212,220,.14)}
 .nav-search-mark{position:absolute;left:16px;top:50%;width:13px;height:13px;border:2px solid #d1d4dc;border-radius:50%;transform:translateY(-50%);pointer-events:none}
 .nav-search-mark::after{content:"";position:absolute;width:7px;height:2px;background:#d1d4dc;border-radius:999px;right:-6px;bottom:-4px;transform:rotate(45deg)}
-.page{width:100%;max-width:2048px;margin:0 auto;padding:32px 40px 38px}
-.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}
-.title-block{display:grid;gap:8px}
-.eyebrow{font-size:18px;font-weight:850;color:var(--muted)}
-h1{font-size:56px;font-weight:900;line-height:1;letter-spacing:0}
-.meta{display:flex;gap:8px;flex-wrap:wrap;color:#333;font-size:14px}
-.chip{min-height:34px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:7px;background:#fff;padding:0 10px;font-weight:700}
-.controls{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;margin-bottom:18px}
-.select-box{height:46px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#111;padding:0 14px;font-size:16px;font-weight:650;outline:none}
-.select-box:focus{border-color:#cfcfcf;box-shadow:0 0 0 2px rgba(0,0,0,.04)}
-.tabs{display:flex;align-items:center;gap:10px;margin-bottom:16px;overflow:auto}
-.tab{height:40px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:0 14px;font-size:15px;font-weight:800;cursor:pointer;white-space:nowrap}
-.tab.active{background:#111;color:#fff;border-color:#111}
-.table-wrap{border:1px solid var(--line);border-radius:14px;overflow:auto;background:#fff}
-table{width:100%;border-collapse:separate;border-spacing:0;min-width:980px}
-thead th{position:sticky;top:0;z-index:2;background:#f8f8f8;border-bottom:1px solid var(--line);color:#555;font-size:12px;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:13px 14px;white-space:nowrap}
-tbody td{border-bottom:1px solid var(--line);padding:13px 14px;font-size:14px;vertical-align:middle}
-tbody tr:hover{background:#fafafa}
-tbody tr.today{background:#fbfff0}
-.day-row td{background:#f4f4f4;color:#333;font-size:17px;font-weight:850;padding:10px 14px}
-.day-row .day-label{min-width:260px}
-.day-row .day-metric{text-align:right}
-.time-badge{display:inline-flex;align-items:center;justify-content:center;min-width:78px;height:27px;background:#b11f2c;color:#fff;border-radius:2px;padding:0 8px;font-weight:900;white-space:nowrap}
-.country{display:inline-flex;align-items:center;gap:8px;font-weight:850;white-space:nowrap}
-.flag{font-size:20px}
-.event{font-weight:850;font-size:15px}
-.ref{color:#c7c7c7;font-size:13px;font-weight:850;margin-left:5px;text-transform:uppercase}
-.category{display:inline-flex;height:28px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:0 10px;background:#fff;font-size:12px;font-weight:800;white-space:nowrap}
-.num{font-family:Geist,Arial,sans-serif;font-weight:750;white-space:nowrap;text-align:right}
-.empty{padding:44px;text-align:center;color:var(--muted);font-size:16px}
-.note{margin-top:14px;color:var(--muted);font-size:13px;line-height:1.5}
 @media(max-width:900px){
   .site-nav{min-height:58px;padding:10px 14px;gap:10px;flex-wrap:wrap}
   .site-brand{font-size:21px}
@@ -90,11 +60,6 @@ tbody tr.today{background:#fbfff0}
   .nav-link{height:40px;display:flex;align-items:center;padding:0 4px;font-size:14px}
   .nav-search{order:4;min-width:0;margin-left:0;padding-top:8px}
   .nav-search input{height:40px;font-size:16px}
-  .page{padding:24px 14px 28px}
-  .head{display:grid;gap:16px}
-  h1{font-size:38px}
-  .controls{grid-template-columns:1fr}
-  .table-wrap{border-left:none;border-right:none;border-radius:0;margin-left:-14px;margin-right:-14px}
 }
 
 @media(max-width:720px){
@@ -121,15 +86,51 @@ tbody tr.today{background:#fbfff0}
   --tv-widget-font-family: Geist, Arial, sans-serif;
 }
 tv-economic-calendar { display: block; width: 100%; height: 100%; }
-.calendar-actions { display:flex; flex-wrap:wrap; gap:12px; margin:16px 0; }
-.calendar-actions a { color:#dedede; background:#141414; border:1px solid #282828; border-radius:4px; padding:10px 14px; text-decoration:none; }
-.calendar-actions a:hover { color:#fff; border-color:#888; }
-.calendar-columns { display:grid; grid-template-columns:3fr 1fr 1fr 1fr; padding:12px 8px 12px 16px; background:#141414; color:#dedede; font-size:13px; border:1px solid #282828; }
-.calendar-columns span:not(:first-child) { text-align:right; }
-.calendar-key { display:none; color:#aaa; font-size:13px; line-height:1.6; padding:12px 0; }
-@media(max-width:600px) {
-  .calendar-columns { display:none; }
-  .calendar-key { display:block; }
+.workspace-calendar .head,.calendar-filters,.calendar-dates{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.workspace-calendar .head{justify-content:space-between;margin-bottom:20px}
+.workspace-calendar h1{font-size:24px;line-height:1.3}
+.workspace-calendar .tabs,.calendar-dates{width:fit-content;max-width:100%;display:flex;overflow-x:auto;flex-wrap:nowrap;margin:0}
+.workspace-calendar button{cursor:pointer;white-space:nowrap}
+.calendar-filters{margin:14px 0;gap:8px}
+.calendar-filters label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#aaa;min-width:0}
+.calendar-filters input,.calendar-filters select,.calendar-reset{background:#141414;color:#ddd;min-height:44px;max-width:230px;border:none;border-radius:4px;line-height:1.4;font-size:14px;color-scheme:dark;padding:0 14px;min-width:0}
+.calendar-filters input[type=date]{max-width:165px}
+.calendar-reset{align-self:flex-end}
+.calendar-reset:hover{background:#262626}
+.calendar-note,.workspace-calendar .note{color:#999;font-size:13px;line-height:1.6;margin:12px 0}
+.calendar-note strong{color:#ddd}
+.workspace-calendar main a{color:#93c1ff;text-decoration:none}
+.workspace-calendar main a:hover{text-decoration:underline}
+.workspace-calendar [hidden]{display:none!important}
+.workspace-calendar table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px;text-align:left;line-height:1.45}
+.workspace-calendar .calendar-list :is(th,td){padding:12px!important;vertical-align:top;border-bottom:1px solid #222!important}
+.workspace-calendar .calendar-list .day-row th{background:#090909!important;color:#eee!important}
+.calendar-list .num{font-variant-numeric:tabular-nums;text-align:right;min-width:94px}
+.calendar-list .value{color:#f4f4f4;font-weight:600}
+.calendar-list .when{white-space:nowrap}
+.calendar-list small{display:block;color:#999;font-size:12px;line-height:1.5;margin-top:3px}
+.calendar-list details{max-width:52ch}
+.calendar-list summary{cursor:pointer}
+.calendar-list .event-name{font-weight:600}
+.calendar-list .calendar-source{font-size:13px}
+.calendar-list .impact-3{color:#ff907c}
+.calendar-list .impact-2{color:#ecc368}
+.calendar-list .impact-1{color:#999}
+@media(max-width:900px){
+ .workspace-calendar .calendar-list table,.workspace-calendar .calendar-list tbody{display:block}
+ .workspace-calendar .calendar-list thead{display:none}
+ .workspace-calendar .calendar-list tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 16px;padding:14px 8px;border-bottom:1px solid #242424!important}
+ .workspace-calendar .calendar-list :is(td,th){padding:0!important;border:0!important;min-width:0;overflow-wrap:anywhere}
+ .workspace-calendar .calendar-list .day-row{display:block;background:#090909!important}
+ .calendar-list .num{text-align:left}
+ .calendar-list .num::before,.calendar-list .period::before{content:attr(data-label);display:block;font-size:12px;color:#999}
+ .calendar-list .event,.calendar-list .period,.calendar-list .calendar-source{grid-column:1/-1}
+ .calendar-list .when small,.calendar-list .calendar-source small{display:inline;margin-left:8px}
+ .calendar-filters label{width:calc(50% - 4px)}
+ .workspace-calendar .calendar-dates{width:100%;scrollbar-width:thin}
+ .workspace-calendar .calendar-dates .subtab{flex-shrink:0}
+ .calendar-list .calendar-source{line-height:1.8}
+ .calendar-filters select,.calendar-filters input,.calendar-filters input[type=date]{width:100%;max-width:none}
 }
 </style>
 </head>
@@ -138,19 +139,55 @@ tv-economic-calendar { display: block; width: 100%; height: 100%; }
 
 <main class="page">
   <header class="head">
-    <div class="title-block">
-      <h1>Calendar</h1>
+    <h1>Economic Calendar</h1>
+    <div class="tabs" role="group" aria-label="Calendar source">
+      <button type="button" class="tab active" id="officialTab" aria-pressed="true">Official releases</button>
+      <button type="button" class="tab" id="marketTab" aria-pressed="false">Market forecasts</button>
     </div>
   </header>
-  <div class="calendar-columns" aria-label="Calendar columns from left to right: actual, forecast, previous">
-    <span>Time / Country / Event</span><span>Actual</span><span>Forecast</span><span>Previous</span>
-  </div>
-  <p class="calendar-key">A = Actual · F = Forecast · P = Previous<br>Missing values remain blank or —. No estimates are used.</p>
-  <section class="tradingview-calendar" aria-label="TradingView economic calendar">
-    <tv-economic-calendar theme="dark"></tv-economic-calendar>
+  <section id="officialPanel" aria-label="Official economic releases">
+    <div class="subtabs calendar-dates" role="group" aria-label="Date range">
+      <button class="subtab">Recent</button>
+      <button class="subtab">Today</button>
+      <button class="subtab">Tomorrow</button>
+      <button class="subtab active" aria-pressed="true">This Week</button>
+      <button class="subtab">Next Week</button>
+      <button class="subtab">This Month</button>
+      <button class="subtab">Next Month</button>
+      <button class="subtab">Custom</button>
+    </div>
+    <div class="calendar-filters">
+      <label hidden>From<input type="date" id="from"></label>
+      <label hidden>Through<input type="date" id="through"></label>
+      <label>Country / region<select id="country"><option value="">All economies</option></select></label>
+      <label>Category<select id="category"><option value="">All categories</option></select></label>
+      <label>Importance<select id="impact"><option value="">All levels</option><option value="3">High</option><option value="2">Medium</option><option value="1">Low</option></select></label>
+      <label>Time zone<select id="zone"></select></label>
+      <label>Event<input id="search" type="search" placeholder="Search releases"></label>
+      <button class="calendar-reset" id="reset" type="button">Reset filters</button>
+    </div>
+    <p class="calendar-note" id="summary" role="status">Loading official releases…</p>
+    <p class="calendar-note" id="status"></p>
+    <div class="calendar-list">
+      <table aria-label="Official economic release calendar">
+        <thead><tr>
+          <th>Time</th><th>Economy</th><th>Event</th><th>Reference period</th>
+          <th class="num">Actual</th><th class="num">Previous</th><th>Source</th>
+        </tr></thead>
+        <tbody id="releases"></tbody>
+      </table>
+    </div>
+    <p class="calendar-note">Dates without a published time stay on the agency’s calendar day. Importance is a site classification. Actual and previous figures show the latest available observations for the stated periods and may include revisions. A dash means no verified match. Release dates can change.</p>
+    <details class="calendar-note"><summary>Source coverage and checks</summary><ul id="sources"></ul></details>
   </section>
-  <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-economic-calendar.js"></script>
-  <p class="note poweredBy">Economic Calendar provided by <a href="https://www.tradingview.com/" target="_blank" rel="nofollow noopener noreferrer">TradingView</a>.</p>
+  <section id="marketPanel" hidden>
+    <p class="calendar-note">TradingView provides this separate market calendar. Forecasts are estimates. A = Actual · F = Forecast · P = Previous.</p>
+    <div class="tradingview-calendar">
+      <tv-economic-calendar theme="dark"></tv-economic-calendar>
+    </div>
+    <p class="note poweredBy">Economic Calendar provided by <a href="https://www.tradingview.com/" target="_blank" rel="nofollow noopener noreferrer">TradingView</a>.</p>
+  </section>
+  <script src="calendar.js?v=1" defer></script>
 </main>
 </body>
 </html>

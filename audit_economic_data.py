@@ -1,82 +1,73 @@
+"""Verify the canonical data and the country files served to all economic views."""
+from collections import Counter
+from datetime import date, timedelta
 import json
-import re
+import math
 from pathlib import Path
 
+from economic_history import period_end
 
-BASE_DIR = Path(__file__).resolve().parent
-DATA_PATH = BASE_DIR / "economic_data.json"
-
-
-def period_kind(period):
-    text = str(period)
-    if re.fullmatch(r"\d{4}", text):
-        return "annual"
-    if re.fullmatch(r"\d{4}-Q[1-4]", text):
-        return "quarterly"
-    if re.fullmatch(r"\d{4}-\d{2}", text):
-        return "monthly"
-    return "other"
+ROOT = Path(__file__).resolve().parent
 
 
-def numeric_values(values):
-    return [value for value in values if isinstance(value, (int, float))]
+def audit(payload, root=ROOT):
+    countries = {c['code'] for c in payload['countries']}
+    if len(countries) != len(payload['countries']):
+        raise ValueError('Duplicate country code')
+    items = {i['key']: i for i in payload['indicators']}
+    if len(items) != len(payload['indicators']):
+        raise ValueError('Duplicate indicator key')
+    frequencies = Counter()
+    lines = []
+    total = 0
+    today = date.today()
+    for code in sorted(countries):
+        file = root / 'economic_series' / f'{code}.json'
+        compact = {i['key']: i for i in json.loads(file.read_text())['indicators']}
+        if not compact or set(compact) != {k for k, i in items.items() if code in i['series']}:
+            raise ValueError(f'Country coverage mismatch {code}')
+        for key, series in compact.items():
+            original = items[key]
+            meta = series['metadata'][code]
+            if meta != original['metadata'][code] or not meta['source'] or not meta['sourceUrl'].startswith('https://'):
+                raise ValueError(f'Invalid source {key} {code}')
+            freq = meta['frequency']
+            dates = series['dates']
+            values = series['series'][code]
+            expected = [(p, v) for p, v in zip(original['dates'], original['series'][code]) if v is not None]
+            latest = original['latest'][code]
+            if (len(original['dates']) != len(original['series'][code]) or len(dates) != len(values)
+                    or not dates or sorted(set(dates)) != dates or expected != list(zip(dates, values))
+                    or latest['date'] != dates[-1] or latest['value'] != values[-1]
+                    or period_end(dates[-1]) > today or not all(map(math.isfinite, values))):
+                raise ValueError(f'Invalid history {key} {code}')
+            lengths = {'Annual': 4, 'Quarterly': 7, 'Monthly': 7}
+            if any(len(p) != lengths.get(freq, 10) or ('-Q' in p) != (freq == 'Quarterly') for p in dates):
+                raise ValueError(f'Inconsistent periods {key} {code}')
+            total += len(values)
+            frequencies[freq] += 1
+    for key, item in items.items():
+        if not set(item['series']) == set(item['latest']) == set(item['metadata']) <= countries:
+            raise ValueError(f'Missing series metadata: {key}')
+        older = []
+        for code, latest in item['latest'].items():
+            freq = item['metadata'][code]['frequency']
+            limit = {'Annual': 730, 'Quarterly': 240, 'Monthly': 120}.get(freq, 45)
+            if period_end(latest['date']) < today - timedelta(days=limit):
+                older.append(f"{code} ({latest['date']})")
+        lines.append(f"{key} | {len(item['series'])} economies | older observations: {', '.join(sorted(older)) or 'none'}")
+    overview = [
+        f"Dataset updated {payload['updated']}",
+        f"{len(items)} indicators across {len(countries)} economies",
+        f"{sum(frequencies.values())} series, {total} observations",
+        *[f'{key}: {count}' for key, count in sorted(frequencies.items())],
+        'Review thresholds in days: annual 730, quarterly 240, monthly 120, other 45.',
+        'Older dates can reflect publication lags or discontinued series.',
+    ]
+    return '\n'.join(overview + [''] + lines) + '\n'
 
 
-def run():
-    payload = json.loads(DATA_PATH.read_text(encoding="utf-8"))
-    countries = [country["code"] for country in payload.get("countries", [])]
-    report = []
-    report.append(f"Updated: {payload.get('updated')}")
-    report.append(f"Countries: {len(countries)} ({', '.join(countries)})")
-    report.append("")
-
-    for indicator in payload.get("indicators", []):
-        if indicator.get("kind") == "rating":
-            continue
-        labels = indicator.get("dates") or indicator.get("years") or []
-        kinds = {}
-        for label in labels:
-            kinds[period_kind(label)] = kinds.get(period_kind(label), 0) + 1
-        mixed = sum(1 for key in ("annual", "quarterly", "monthly") if kinds.get(key, 0)) > 1
-        report.append(f"{indicator.get('key')} | {indicator.get('label')}")
-        report.append(f"  periods={len(labels)} kinds={kinds} mixed_frequency={mixed}")
-
-        if mixed:
-            report.append("  WARNING: mixed annual/monthly/quarterly periods caused by country-level fallback data.")
-
-        for code in countries:
-            values = indicator.get("series", {}).get(code, [])
-            if len(values) != len(labels):
-                report.append(f"  ERROR {code}: length mismatch values={len(values)} labels={len(labels)}")
-            nums = numeric_values(values)
-            null_count = sum(value is None for value in values)
-            coverage = len(nums) / len(labels) if labels else 0
-            zero_periods = [labels[index] for index, value in enumerate(values) if value == 0]
-            if nums:
-                min_value = min(nums)
-                max_value = max(nums)
-                latest = next((values[index] for index in range(len(values) - 1, -1, -1) if isinstance(values[index], (int, float))), None)
-                latest_period = next((labels[index] for index in range(len(values) - 1, -1, -1) if isinstance(values[index], (int, float))), None)
-            else:
-                min_value = max_value = latest = latest_period = None
-            flags = []
-            if coverage < 0.15:
-                flags.append("low_coverage")
-            if zero_periods and indicator.get("key") in {"inflation", "unemployment", "interest_rate"}:
-                flags.append(f"zero_values={len(zero_periods)}")
-            if indicator.get("key") == "inflation" and nums and max_value > 100:
-                flags.append("very_high_inflation_history")
-            if flags:
-                report.append(
-                    f"  {code}: coverage={coverage:.0%} nulls={null_count} min={min_value} max={max_value} "
-                    f"latest={latest}@{latest_period} flags={', '.join(flags)}"
-                )
-
-        report.append("")
-
-    (BASE_DIR / "economic_data_audit.txt").write_text("\n".join(report), encoding="utf-8")
-    print("\n".join(report))
-
-
-if __name__ == "__main__":
-    run()
+if __name__ == '__main__':
+    result = audit(json.loads((ROOT / 'economic_data.json').read_text()))
+    (ROOT / 'economic_data_audit.txt').write_text(result)
+    print('\n'.join(result.splitlines()[:3]))

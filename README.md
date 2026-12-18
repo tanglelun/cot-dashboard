@@ -58,25 +58,43 @@ universe have that session's close. Individual chart files keep their actual
 last-candle date, including suspended stocks. Failed runs remain visible in
 GitHub Actions instead of reporting a stale refresh as successful.
 
-The workflow in `.github/workflows/update-economic.yml` refreshes the G20
-Economy dashboard weekly from OECD SDMX and World Bank WDI APIs and updates:
+### Economic indicators and release dates
 
-- `economy.html`
-- `economic.html`
-- `economic_data.json`
+The economy workflow runs a daily refresh of World Bank WDI and short-term
+series. On weekdays it checks short-term sources every three hours and adds
+US checks around release times. Scheduled checks can run late. Providers
+publish on different schedules and may revise historical observations.
 
-The workflow in `.github/workflows/update-calendar.yml` refreshes the high-impact
-economic Calendar daily from official public release calendars and updates:
+- `macro_sources.py` requests World Bank, IMF, OECD, BIS, Eurostat and US
+  agency series via FRED. WDI annual observations have separate keys from
+  monthly inflation, unemployment, quarterly GDP growth and monthly trade.
+- `rates_official.py`, `gdp_official.py` and `labor_gdp.py` keep independent
+  snapshots of central bank, debt, house price, labor and national accounts
+  data. Labels distinguish adjustments, reporting frequencies and calculated
+  rates. The research WEI and modelled ILO series identify their origin.
+- `generate_economic_html.py` builds the canonical `economic_data.json` and
+  the country files in `economic_series/` used by Indicators, Compare and
+  Calendar. `economic_data_embed.js` is the small economy manifest. Serve the
+  dashboard over HTTP. Use `--offline` to rebuild from the local snapshots.
+- The published baseline and git history retain the initial observed values.
+  Later changes append to `economic_revisions.jsonl` when a new observation,
+  revision or source change is detected in an existing series. Timestamps are
+  collection times. Earlier vintages cannot be reconstructed from a backfill.
+- Run `python audit_economic_data.py` for country-file consistency, coverage
+  and a list of series whose last observation merits review. The importer
+  withholds implausible percentages on selected indicators and logs warnings.
+  A failed provider cannot clear previously published histories.
 
-- `calendar_data.json`
+The Calendar workflow checks official release dates independently, including
+IMF SDDS/SDDS Plus metadata and agency calendars. It refreshes the values in
+`calendar_data.json` following a successful economy workflow. Reference periods
+are matched explicitly. A value can reflect the latest available revision.
+Date-only announcements have no assigned time. A missing value is left blank.
+Impact levels are editorial classifications. The optional market widget is
+separate from the official schedule and its history.
 
-The Calendar intentionally uses official public sources rather than third-party
-calendar tables. Current sources include BEA's machine-readable release schedule
-and the Federal Reserve FOMC calendar.
-
-You can also run it manually in GitHub:
-
-`Actions` -> `Update COT data` -> `Run workflow`
+To refresh manually use **Actions → Update Economy data → Run workflow** and
+**Actions → Update Calendar data → Run workflow**.
 
 CNN Fear & Greed also refreshes independently every two hours through
 `.github/workflows/update-cnn.yml`. This lightweight job uses the current CNN

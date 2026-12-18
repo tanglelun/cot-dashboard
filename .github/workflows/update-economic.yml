@@ -3,11 +3,11 @@ name: Update Economy data
 on:
   workflow_dispatch:
   schedule:
-    # World Bank macro data is annual and updates irregularly; refresh weekly.
-    - cron: "15 8 * * 1"
-
-    # Check after US releases, including the afternoon Fed decision window.
-    - cron: "17 13,14,15,16,18,19,20,22 * * 1-5"
+    # UTC. Full coverage daily. Recheck shorter releases around the clock on weekdays.
+    - cron: "21 2 * * *"
+    - cron: "11 0,3,6,9,12,15,18,21 * * 1-5"
+    # US employment, price, GDP and central bank release windows (including DST).
+    - cron: "37 12,13,14,15,17,18,19,20 * * 1-5"
 
 concurrency:
   group: economy-updates
@@ -19,42 +19,55 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 35
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: main
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
             !/*/
-          sparse-checkout-cone-mode: false
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+            /economic_series/
+            /tests/test_economic_history.py
+            /tests/test_gdp_official.py
+            /tests/test_labor_gdp.py
+            /tests/test_rates_official.py
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
-
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Update Economy page
+      - run: python -m pip install requests
+      - name: Check ingestion and revision handling
         run: |
-          if [[ "${{ github.event.schedule }}" != "15 8 * * 1" ]]; then
-            python generate_economic_html.py --us-only
-          else
-            python generate_economic_html.py
-          fi
-
-      - name: Commit updated Economy page
-        uses: stefanzweifel/git-auto-commit-action@v7
+          for suite in economic_history gdp_official labor_gdp rates_official; do
+            python -m unittest discover -s tests -p "test_${suite}.py"
+          done
+      - name: Collect independent official feeds
+        if: github.event.schedule != '37 12,13,14,15,17,18,19,20 * * 1-5'
+        run: |
+          for feed in rates_official gdp_official labor_gdp; do
+            python "$feed.py" || { test -s "$feed.json" && echo "::warning::Retaining previous $feed snapshot"; }
+          done
+      - name: Refresh observations and preserve revisions
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          case "$SCHEDULE" in
+            "37 "*) python generate_economic_html.py --us-only ;;
+            "11 "*) python generate_economic_html.py --releases ;;
+            *) python generate_economic_html.py ;;
+          esac
+          python audit_economic_data.py
+      - name: Commit verified data
         id: commit
-        with:
-          skip_push: true
-          commit_message: "Update Economy data"
-          file_pattern: "economy.html economic.html economic_data.json economic_data_embed.js"
-
-      - name: Sync and publish
-        if: steps.commit.outputs.changes_detected == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add economic_data.json economic_data_embed.js economic_series/ economic_data_audit.txt rates_official.json gdp_official.json labor_gdp.json
+          if test -f economic_revisions.jsonl; then git add economic_revisions.jsonl; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh official economic observations"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.commit.outputs.changed == 'true'
         run: bash publish_data.sh

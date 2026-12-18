@@ -99,7 +99,7 @@ canvas{width:100%;height:100%;display:block}
     <div>
       <div class="eyebrow">Indicators</div>
       <h1>Compare</h1>
-      <div class="sub" id="dataMeta">Compare two G20 economic indicators.</div>
+      <div class="sub" id="dataMeta">Compare economic indicators across countries.</div>
       <div class="compare-tabs" aria-label="Compare type">
         <button class="compare-tab active" type="button" data-type="indicators">Indicators</button>
         <button class="compare-tab" type="button" data-type="indexes">Indexes</button>
@@ -148,6 +148,7 @@ canvas{width:100%;height:100%;display:block}
   </section>
 </main>
 <script src="economic_data_embed.js"></script>
+<script src="economic_loader.js"></script>
 <script>
 const state = { data:null, indexData:null, pulseData:null, indexHistory:{}, type:'indicators', period:'all', indexed:false, hover:null, drawToken:0 };
 const els = {
@@ -181,7 +182,14 @@ function formatNumber(value, decimals=2, unit=''){
   const fixed = Math.abs(value) >= 100 ? 1 : decimals;
   return value.toLocaleString('en-US', { maximumFractionDigits: fixed, minimumFractionDigits: fixed }) + (unit ? ` ${unit}` : '');
 }
-function getIndicator(key){ return state.data.indicators.find(item => item.key === key) || state.data.indicators[0]; }
+const histories = new Map();
+async function ensureCountry(code){
+  if(!histories.has(code)) histories.set(code, await loadEconomy(code));
+  return histories.get(code);
+}
+function getIndicator(code, key){
+  return histories.get(code).find(item => item.key === key);
+}
 function getCountry(code){ return state.data.countries.find(item => item.code === code) || state.data.countries[0]; }
 function isIndexIndicator(key){ return String(key || '').startsWith(INDEX_INDICATOR_PREFIX); }
 function indexIndicatorSymbol(key){ return String(key || '').slice(INDEX_INDICATOR_PREFIX.length); }
@@ -189,11 +197,8 @@ function isPulseMacro(key){ return String(key || '').startsWith(PULSE_MACRO_PREF
 function pulseMacroKey(key){ return String(key || '').slice(PULSE_MACRO_PREFIX.length); }
 function isEconomicMacro(key){ return String(key || '').startsWith(ECONOMIC_MACRO_PREFIX); }
 function economicMacroParts(key){ return String(key || '').slice(ECONOMIC_MACRO_PREFIX.length).split(':'); }
-function eligibleIndicators(){
-  return state.data.indicators.filter(item => item.series && item.kind !== 'rating');
-}
 function buildSeries(countryCode, indicatorKey){
-  const indicator = getIndicator(indicatorKey);
+  const indicator = getIndicator(countryCode, indicatorKey);
   const labels = indicator.dates || indicator.years || [];
   const values = (indicator.series && indicator.series[countryCode]) || [];
   return labels.map((label, index) => {
@@ -239,7 +244,7 @@ function buildPulseSeries(key){
 }
 function buildEconomicMacroSeries(value){
   const [countryCode, indicatorKey] = economicMacroParts(value);
-  const indicator = getIndicator(indicatorKey);
+  const indicator = getIndicator(countryCode, indicatorKey);
   const country = getCountry(countryCode || 'US');
   return {
     series: buildSeries(country.code, indicatorKey),
@@ -261,7 +266,7 @@ async function resolveIndicatorSelection(countryCode, indicatorKey){
       meta: { code:row.country || '', label:row.fullName || row.name, short:row.name, unit:row.unit || 'Index Points', decimals:2 }
     };
   }
-  const indicator = getIndicator(indicatorKey);
+  const indicator = getIndicator(countryCode, indicatorKey);
   const country = getCountry(countryCode);
   return {
     series: buildSeries(countryCode, indicatorKey),
@@ -309,23 +314,41 @@ function niceLabel(x){
   if(month === 0) return String(year);
   return `${year}-${String(month + 1).padStart(2,'0')}`;
 }
-function setupOptions(){
+async function setupOptions(){
   const params = new URLSearchParams(location.search);
   state.type = params.get('type') === 'indexes' ? 'indexes' : 'indicators';
   const countries = state.data.countries;
-  const indicators = eligibleIndicators();
   const countryOptions = countries.map(country => `<option value="${country.code}">${country.code} - ${country.name}</option>`).join('');
-  const indicatorOptions = indicators.map(indicator => `<option value="${indicator.key}">${indicator.label}</option>`).join('');
   const us500 = indexRows().find(item => item.name === 'US500' || item.symbol === '^GSPC');
   const marketIndicatorOptions = us500
     ? `<optgroup label="Market Indexes"><option value="${INDEX_INDICATOR_PREFIX}${us500.symbol}">US500 - ${us500.fullName || 'S&P 500 Index'}</option></optgroup>`
     : '';
   [els.countryA, els.countryB].forEach(select => select.innerHTML = countryOptions);
-  [els.indicatorA, els.indicatorB].forEach(select => select.innerHTML = indicatorOptions + marketIndicatorOptions);
-  els.countryA.value = params.get('aCountry') || 'US';
-  els.countryB.value = params.get('bCountry') || 'US';
-  els.indicatorA.value = params.get('aIndicator') || 'gdp_growth';
-  els.indicatorB.value = params.get('bIndicator') || (indicators.find(item => item.key === 'inflation') || indicators[1]).key;
+  async function populate(country, select, key){
+    const code = country.value;
+    select.disabled = true;
+    const items = await ensureCountry(code);
+    if(country.value !== code) return;
+    select.innerHTML = items.map(item => `<option value="${item.key}">${item.label}</option>`).join('') + marketIndicatorOptions;
+    select.value = key;
+    if(!select.value) select.selectedIndex = 0;
+    select.disabled = false;
+  }
+  await Promise.all(['A', 'B'].map(async side => {
+    const country = els['country' + side], select = els['indicator' + side];
+    country.value = getCountry(params.get(side.toLowerCase() + 'Country') || 'US').code;
+    country.addEventListener('change', async () => {
+      try{
+        await populate(country, select, select.value);
+        draw();
+      }catch(error){
+        els.empty.style.display = 'flex';
+        els.empty.textContent = 'Unable to load country data.';
+      }
+    });
+    await populate(country, select, params.get(side.toLowerCase() + 'Indicator') || (side === 'A' ? 'gdp_growth' : 'inflation'));
+  }));
+  await ensureCountry('US');
   const indexOptions = indexRows().map(item => `<option value="${item.symbol}">${item.name} - ${item.fullName || item.name}</option>`).join('');
   const macroOptions = [
     `<option value="${PULSE_MACRO_PREFIX}cnn_fear_greed">CNN Fear & Greed</option>`,
@@ -377,6 +400,7 @@ function drawLine(series, xFor, yFor, color){
   ctx.restore();
 }
 async function draw(){
+  if(!state.ready || els.indicatorA.disabled || els.indicatorB.disabled) return;
   const drawToken = ++state.drawToken;
   updateUrl();
   const dpr = Math.max(1, window.devicePixelRatio || 1);
@@ -482,26 +506,22 @@ async function draw(){
 }
 async function init(){
   try{
-    if(window.ECONOMIC_DATA){
-      state.data = window.ECONOMIC_DATA;
-    } else {
-      const response = await fetch('economic_data.json', { cache:'no-store' });
-      state.data = await response.json();
-    }
+    state.data = window.ECONOMIC_DATA;
     const indexResponse = await fetch('indexes_data.json', { cache:'no-store' });
     state.indexData = await indexResponse.json();
     const pulseResponse = await fetch('market_pulse_view.json', { cache:'no-store' });
     state.pulseData = await pulseResponse.json();
-    setupOptions();
+    await setupOptions();
+    state.ready = true;
     draw();
   }catch(error){
     els.empty.style.display = 'flex';
-    els.empty.textContent = 'Unable to load economic_data.json.';
+    els.empty.textContent = 'Unable to load comparison data.';
     console.error(error);
   }
 }
 ['change','input'].forEach(eventName => {
-  [els.countryA, els.countryB, els.indicatorA, els.indicatorB, els.indexA, els.indexB].forEach(el => el.addEventListener(eventName, draw));
+  [els.indicatorA, els.indicatorB, els.indexA, els.indexB].forEach(el => el.addEventListener(eventName, draw));
 });
 document.querySelectorAll('.compare-tab').forEach(button => button.addEventListener('click', () => {
   state.type = button.dataset.type;
