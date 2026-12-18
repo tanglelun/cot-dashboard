@@ -150,7 +150,10 @@ def pack(config, current, countries):
         group = grouped[key]
         if not group:
             continue
-        dates = sorted({p for _, values in group.values() for p in values}, key=period_end)
+        # A month, quarter and year can end on the same date. Break ties
+        # deterministically so unchanged snapshots do not redeploy the site.
+        periods = {p for _, values in group.values() for p in values}
+        dates = sorted(periods, key=lambda p: (period_end(p), p))
         series, metadata, latest = {}, {}, {}
         for code in sorted(group):
             meta, rows = group[code]

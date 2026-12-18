@@ -53,6 +53,13 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(unpack(payload), current)
         self.assertEqual(payload['indicators'][0]['latest']['DE']['value'], 0)
 
+    def test_order_when_reporting_periods_share_an_end_date(self):
+        current = {('gdp', 'FR'): (self.meta, {'2025': 1}),
+                   ('gdp', 'US'): (self.meta, {'2025-Q4': 2})}
+        item, = pack({'gdp': ('GDP', 'gdp', 'USD', 0)}, current, [])['indicators']
+        self.assertEqual(item['dates'], ['2025', '2025-Q4'])
+        self.assertEqual(item['series']['US'], [None, 2])
+
     def test_trade_uses_same_provider_and_period(self):
         rows = list(short_term({'IMF:exports': {'FR': {'2026-03': 14, '2026-04': 18}},
                                 'IMF:imports': {'FR': {'2026-03': 15}},
