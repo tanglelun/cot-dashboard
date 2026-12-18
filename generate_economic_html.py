@@ -809,7 +809,17 @@ const tooltip = document.getElementById('tooltip');
 const chartState = { start: 0, end: 0, hover: null, drag: null, dragOffset: 0 };
 
 function countryByCode(code){ return ECONOMIC_DATA.countries.find(country => country.code === code) || ECONOMIC_DATA.countries.find(country => country.code === 'US') || ECONOMIC_DATA.countries[0]; }
-function indicatorByKey(key){ return ECONOMIC_DATA.indicators.find(indicator => indicator.key === key) || ECONOMIC_DATA.indicators[0]; }
+function indicatorsFor(country){
+  if(country.code !== 'US') return ECONOMIC_DATA.indicators;
+  return ECONOMIC_DATA.indicators.map(item => {
+    const official = ECONOMIC_DATA.usOfficial?.[item.key];
+    return official ? {...item, ...official, years:official.dates} : item;
+  });
+}
+function indicatorByKey(country, key){
+  const items = indicatorsFor(country);
+  return items.find(item => item.key === key) || items[0];
+}
 function countryFlag(code){
   if(code === 'EU') return 'EU';
   const base = 127397;
@@ -871,7 +881,7 @@ function categoryForIndicator(indicator){
   return indicator.category || INDICATOR_CATEGORY_BY_KEY[indicator.key] || 'business';
 }
 function indicatorsForCategory(country, categoryKey){
-  return ECONOMIC_DATA.indicators.filter(indicator => categoryForIndicator(indicator) === categoryKey && indicator.kind !== 'rating');
+  return indicatorsFor(country).filter(indicator => categoryForIndicator(indicator) === categoryKey && indicator.kind !== 'rating');
 }
 function renderIndicatorTabs(country){
   indicatorTabs.innerHTML = INDICATOR_CATEGORIES.map(category => {
@@ -974,7 +984,7 @@ function renderHome(country){
   detailView.style.display = 'none';
   homeFlag.textContent = countryFlag(country.code);
   populateCountrySelect(country.code);
-  indicatorCards.innerHTML = ECONOMIC_DATA.indicators.map(indicator => {
+  indicatorCards.innerHTML = indicatorsFor(country).map(indicator => {
     const latest = latestPoint(country, indicator);
     const url = `economy.html?country=${encodeURIComponent(country.code)}&indicator=${encodeURIComponent(indicator.key)}`;
     if(indicator.kind === 'rating'){
@@ -989,11 +999,12 @@ function renderHome(country){
       <div class="card-title">${indicator.label}</div>
       <div class="card-label">Last</div>
       <div class="card-value">${valueText(latest.value, indicator)}</div>
+      <small style="color:#666;margin:5px 0 10px">${observationLabel(latest)} · ${indicator.source}${indicator.codes ? ' via FRED' : ''}</small>
       <div class="mini-wrap"><canvas class="mini-chart"></canvas><div class="mini-caption">All history</div></div>
     </a>`;
   }).join('');
   indicatorCards.querySelectorAll('.indicator-card').forEach(card => {
-    const indicator = indicatorByKey(card.dataset.indicator);
+    const indicator = indicatorByKey(country, card.dataset.indicator);
     const canvas = card.querySelector('canvas');
     if(canvas) drawMini(canvas, seriesFor(country, indicator).map((point, index) => ({...point, index})));
   });
@@ -1166,7 +1177,19 @@ function drawDetail(country, indicator){
   detailUnit.textContent = indicator.unit === '%' ? '%' : displayUnit(indicator);
   detailAsof.textContent = latest.year ? `As of ${latest.year} · ${indicator.frequency || 'All available history'}` : 'No data';
   detailCode.textContent = `${country.code}${indicator.short.toUpperCase()}`;
-  detailSource.textContent = 'OECD / World Bank';
+  detailSource.textContent = indicator.source;
+  if(indicator.codes){
+    detailAsof.append(' · FRED ');
+    indicator.codes.forEach((code, index) => {
+      const link = document.createElement('a');
+      link.href = 'https://fred.stlouisfed.org/series/' + code;
+      link.textContent = code;
+      if(index) detailAsof.append(' / ');
+      detailAsof.append(link);
+    });
+    if(indicator.key === 'current_account') detailAsof.append(' · Quarterly balance divided by quarterly GDP');
+    if(['inflation','gdp_annual_growth'].includes(indicator.key)) detailAsof.append(' · Change from the same period one year earlier');
+  }
   drawBarChart(country, indicator);
   drawRange(country, indicator);
 }
@@ -1242,7 +1265,7 @@ function boot(){
   const country = countryByCode(params.get('country') || localStorage.getItem('economyCountry') || 'US');
   const indicatorParam = params.get('indicator');
   if(indicatorParam){
-    const indicator = indicatorByKey(indicatorParam);
+    const indicator = indicatorByKey(country, indicatorParam);
     renderDetail(country, indicator);
     installChartEvents(country, indicator);
   }else{
@@ -1258,7 +1281,7 @@ function boot(){
 window.addEventListener('resize', () => {
   const country = countryByCode(params.get('country') || countrySelect.value || 'US');
   const indicatorParam = params.get('indicator');
-  if(indicatorParam) drawDetail(country, indicatorByKey(indicatorParam));
+  if(indicatorParam) drawDetail(country, indicatorByKey(country, indicatorParam));
   else renderHome(country);
 });
 boot();
@@ -1278,7 +1301,13 @@ def write_outputs(payload):
 
 
 def main():
-    payload = build_payload()
+    from us_indicators import refresh
+    previous = json.loads((BASE_DIR / "economic_data.json").read_text())
+    payload = previous if "--us-only" in sys.argv else build_payload()
+    if "--offline" not in sys.argv:
+        payload["usOfficial"], failures = refresh(previous.get("usOfficial", {}))
+        if failures:
+            print("Kept prior US observations:", failures)
     write_outputs(payload)
     print(f"Generated economy.html with {len(payload['countries'])} countries")
 
