@@ -552,3 +552,4 @@
 {"country":"NZ","indicator":"imports","observedAt":"2026-12-18T17:41:39Z","source":"OECD","label":"Merchandise Imports (SA)","unit":"B USD","period":"2026-11","old":null,"value":4.596,"kind":"observation"}
 {"country":"CA","indicator":"interest_rate","observedAt":"2026-12-18T17:41:39Z","source":"Bank of Canada · BIS history","label":"Policy Rate","unit":"%","period":"2026-12-17","old":null,"value":2.75,"kind":"observation"}
 {"country":"US","indicator":"interest_rate","observedAt":"2026-12-18T17:41:39Z","source":"Federal Reserve via FRED","label":"Fed Funds Target (Upper Bound)","unit":"%","period":"2026-12-18","old":null,"value":4.25,"kind":"observation"}
+{"country":"AR","indicator":"interest_rate","observedAt":"2026-12-18T21:54:44Z","source":"BCRA · Private banks, nominal annual rate","label":"TAMAR Deposit Rate","unit":"%","period":"2026-12-17","old":null,"value":25.375,"kind":"observation"}
