@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17 21:24 UTC",
+  "updated": "2026-12-18 10:56 UTC",
   "stocks": [
     {
       "symbol": "CDNL",
@@ -352,22 +352,22 @@
       "date": "2026-12-17"
     },
     {
-      "symbol": "TER",
-      "name": "Teradyne, Inc. - Common Stock",
-      "price": 255.2,
-      "change_pct": 7.37,
-      "direction": "up",
-      "prev_color": "white",
-      "cur_color": "green",
-      "date": "2026-12-17"
-    },
-    {
       "symbol": "KLAC",
       "name": "KLA Corporation  - Common Stock",
       "price": 151.3,
       "change_pct": 7.37,
       "direction": "up",
       "prev_color": "red",
+      "cur_color": "green",
+      "date": "2026-12-17"
+    },
+    {
+      "symbol": "TER",
+      "name": "Teradyne, Inc. - Common Stock",
+      "price": 255.2,
+      "change_pct": 7.37,
+      "direction": "up",
+      "prev_color": "white",
       "cur_color": "green",
       "date": "2026-12-17"
     },
@@ -435,7 +435,7 @@
       "symbol": "AIRS",
       "name": "AirSculpt Technologies, Inc. - Common Stock",
       "price": 0.89,
-      "change_pct": -6.74,
+      "change_pct": -6.72,
       "direction": "up",
       "prev_color": "white",
       "cur_color": "green",
@@ -542,16 +542,6 @@
       "date": "2026-12-17"
     },
     {
-      "symbol": "TPL",
-      "name": "Texas Pacific Land Corporation Common Stock",
-      "price": 274.58,
-      "change_pct": 5.41,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-17"
-    },
-    {
       "symbol": "IBKR",
       "name": "Interactive Brokers Group, Inc. - Class A Common Stock",
       "price": 80.27,
@@ -559,6 +549,16 @@
       "direction": "up",
       "prev_color": "red",
       "cur_color": "green",
+      "date": "2026-12-17"
+    },
+    {
+      "symbol": "TPL",
+      "name": "Texas Pacific Land Corporation Common Stock",
+      "price": 274.58,
+      "change_pct": 5.41,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "white",
       "date": "2026-12-17"
     },
     {
@@ -622,9 +622,9 @@
       "date": "2026-12-17"
     },
     {
-      "symbol": "GEV",
-      "name": "GE Vernova Inc. Common Stock",
-      "price": 805.2,
+      "symbol": "HUT",
+      "name": "Hut 8 Corp. - Common Stock",
+      "price": 60.04,
       "change_pct": 4.97,
       "direction": "up",
       "prev_color": "white",
@@ -632,9 +632,9 @@
       "date": "2026-12-17"
     },
     {
-      "symbol": "HUT",
-      "name": "Hut 8 Corp. - Common Stock",
-      "price": 60.04,
+      "symbol": "GEV",
+      "name": "GE Vernova Inc. Common Stock",
+      "price": 805.2,
       "change_pct": 4.97,
       "direction": "up",
       "prev_color": "white",
@@ -894,39 +894,6 @@
   ],
   "commodities": [
     {
-      "symbol": "NG=F",
-      "name": "Natural Gas",
-      "price": 3.64,
-      "change_pct": -6.52,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "red",
-      "date": "2026-12-17",
-      "sector": "Energy"
-    },
-    {
-      "symbol": "SI=F",
-      "name": "Silver",
-      "price": 43.69,
-      "change_pct": 5.58,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-17",
-      "sector": "Metals"
-    },
-    {
-      "symbol": "HG=F",
-      "name": "Copper",
-      "price": 5.49,
-      "change_pct": 5.09,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-17",
-      "sector": "Metals"
-    },
-    {
       "symbol": "URA",
       "name": "Nuclear Energy Index",
       "price": 30.09,
@@ -936,61 +903,6 @@
       "cur_color": "white",
       "date": "2026-12-17",
       "sector": "Indexes"
-    },
-    {
-      "symbol": "PL=F",
-      "name": "Platinum",
-      "price": 1316.7,
-      "change_pct": 4.6,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-17",
-      "sector": "Metals"
-    },
-    {
-      "symbol": "ZL=F",
-      "name": "Soybean Oil",
-      "price": 58.46,
-      "change_pct": 4.43,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-17",
-      "sector": "Agriculture"
-    },
-    {
-      "symbol": "CC=F",
-      "name": "Cocoa",
-      "price": 5420.0,
-      "change_pct": 4.33,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "green",
-      "date": "2026-12-17",
-      "sector": "Agriculture"
-    },
-    {
-      "symbol": "MES=F",
-      "name": "S&P 500 Micro",
-      "price": 7256.25,
-      "change_pct": 4.07,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-17",
-      "sector": "Indexes"
-    },
-    {
-      "symbol": "ZR=F",
-      "name": "Rough Rice",
-      "price": 19.25,
-      "change_pct": 3.22,
-      "direction": "up",
-      "prev_color": "white",
-      "cur_color": "green",
-      "date": "2026-12-17",
-      "sector": "Agriculture"
     },
     {
       "symbol": "KRBN",
@@ -1004,28 +916,6 @@
       "sector": "Indexes"
     },
     {
-      "symbol": "GC=F",
-      "name": "Gold",
-      "price": 3719.6,
-      "change_pct": 2.22,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-17",
-      "sector": "Metals"
-    },
-    {
-      "symbol": "RB=F",
-      "name": "RBOB Gasoline",
-      "price": 2.46,
-      "change_pct": 2.04,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-17",
-      "sector": "Energy"
-    },
-    {
       "symbol": "FAN",
       "name": "Wind Energy Index",
       "price": 21.49,
@@ -1037,47 +927,91 @@
       "sector": "Indexes"
     },
     {
-      "symbol": "LE=F",
-      "name": "Live Cattle",
-      "price": 219.3,
-      "change_pct": 1.87,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "green",
-      "date": "2026-12-17",
-      "sector": "Livestock"
+      "symbol": "GC=F",
+      "name": "Gold",
+      "price": 3665.7,
+      "change_pct": -1.84,
+      "direction": "down",
+      "prev_color": "white",
+      "cur_color": "red",
+      "date": "2026-12-18",
+      "sector": "Metals"
     },
     {
-      "symbol": "SB=F",
-      "name": "Sugar",
-      "price": 17.86,
-      "change_pct": 1.77,
+      "symbol": "PL=F",
+      "name": "Platinum",
+      "price": 1296.2,
+      "change_pct": -1.79,
+      "direction": "down",
+      "prev_color": "white",
+      "cur_color": "red",
+      "date": "2026-12-18",
+      "sector": "Metals"
+    },
+    {
+      "symbol": "SI=F",
+      "name": "Silver",
+      "price": 42.74,
+      "change_pct": -1.33,
+      "direction": "down",
+      "prev_color": "white",
+      "cur_color": "red",
+      "date": "2026-12-18",
+      "sector": "Metals"
+    },
+    {
+      "symbol": "MES=F",
+      "name": "S&P 500 Micro",
+      "price": 7246.0,
+      "change_pct": 0.69,
       "direction": "up",
       "prev_color": "red",
       "cur_color": "white",
+      "date": "2026-12-18",
+      "sector": "Indexes"
+    },
+    {
+      "symbol": "ZL=F",
+      "name": "Soybean Oil",
+      "price": 58.2,
+      "change_pct": 0.48,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "white",
+      "date": "2026-12-18",
+      "sector": "Agriculture"
+    },
+    {
+      "symbol": "ZR=F",
+      "name": "Rough Rice",
+      "price": 18.74,
+      "change_pct": 0.48,
+      "direction": "up",
+      "prev_color": "white",
+      "cur_color": "green",
       "date": "2026-12-17",
       "sector": "Agriculture"
     },
     {
       "symbol": "ZS=F",
       "name": "Soybeans",
-      "price": 1257.5,
-      "change_pct": 1.25,
+      "price": 1262.5,
+      "change_pct": 0.24,
       "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-17",
+      "prev_color": "white",
+      "cur_color": "green",
+      "date": "2026-12-18",
       "sector": "Agriculture"
     },
     {
       "symbol": "ZC=F",
       "name": "Corn",
-      "price": 441.0,
-      "change_pct": 0.74,
+      "price": 442.0,
+      "change_pct": 0.11,
       "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-17",
+      "prev_color": "white",
+      "cur_color": "green",
+      "date": "2026-12-18",
       "sector": "Agriculture"
     }
   ]
