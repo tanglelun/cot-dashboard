@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19 08:07 UTC",
+  "updated": "2026-12-19 10:26 UTC",
   "stocks": [
     {
       "symbol": "SATL",
@@ -142,16 +142,6 @@
       "date": "2026-12-18"
     },
     {
-      "symbol": "PLUG",
-      "name": "Plug Power, Inc. - Common Stock",
-      "price": 1.13,
-      "change_pct": 5.61,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-18"
-    },
-    {
       "symbol": "NVTS",
       "name": "Navitas Semiconductor Corporation - Common Stock",
       "price": 8.09,
@@ -159,6 +149,16 @@
       "direction": "up",
       "prev_color": "white",
       "cur_color": "green",
+      "date": "2026-12-18"
+    },
+    {
+      "symbol": "PLUG",
+      "name": "Plug Power, Inc. - Common Stock",
+      "price": 1.13,
+      "change_pct": 5.61,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "white",
       "date": "2026-12-18"
     },
     {
