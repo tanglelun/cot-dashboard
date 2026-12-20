@@ -1997,6 +1997,7 @@
 {"category":"Money","country":"US","date":"2027-01-29","impact":1,"period":"Jan/20/27","source":"IMF SDDSPlus 2","title":"Depository corporations survey","topic":"AAB00"},
 {"category":"Money","country":"US","date":"2027-01-29","impact":2,"period":"Jan/22/27","source":"IMF SDDSPlus 2","title":"Official reserve assets","topic":"ILV01"},
 {"category":"Population","country":"US","date":"2027-01-29","impact":1,"period":"2026-12","source":"IMF SDDSPlus 2","title":"Population","topic":"POP00"},
+{"category":"Trade","country":"AU","date":"2027-01-29T00:30:00Z","impact":2,"period":"2027-01","source":"ABS","title":"International Trade in Services: Concepts, Sources and Methods","url":"https://www.abs.gov.au/release-calendar/future-releases-calendar/202701"},
 {"category":"Prices","country":"AU","date":"2027-01-29T00:30:00Z","history":true,"impact":2,"indicator":"ppi","period":"2026-12","source":"ABS","title":"Producer Price Indexes, Australia","topic":"PPI00","url":"https://www.abs.gov.au/release-calendar/future-releases-calendar/202701"},
 {"category":"Growth","country":"CA","date":"2027-01-29T13:30:00Z","impact":3,"period":"2026-11","source":"Statistics Canada","title":"Gross domestic product by industry"},
 {"category":"Prices","country":"JO","date":"2027-01-31","history":true,"impact":2,"indicator":"ppi","period":"2026-12","source":"IMF SDDS 3","title":"Producer Price Index","topic":"PPI00"},
