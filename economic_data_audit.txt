@@ -1,6 +1,6 @@
-Dataset updated 2026-12-21 09:11 UTC
+Dataset updated 2026-12-21 15:00 UTC
 132 indicators across 218 economies
-13546 series, 1163025 observations
+13546 series, 1163134 observations
 Annual: 11045
 Daily: 1
 Month-end and latest daily observation: 59
@@ -101,7 +101,7 @@ industrial_production | 51 economies | older observations: AU (2021-01), CL (202
 industrial_production_mom | 40 economies | older observations: CL (2023-10), DE (2023-12), FI (2023-12), IS (2018-02), RU (2021-12)
 manufacturing | 43 economies | older observations: ID (2026-06), IS (2018-02), RU (2021-12), SK (2019-01)
 construction | 28 economies | older observations: BR (2025-03), IS (2017-12)
-building_permits | 20 economies | older observations: CL (2023-10), IL (2026-06), KR (2018-12), LU (2017-07), NL (2018-12), NZ (2026-04), TR (2018-12)
+building_permits | 20 economies | older observations: CL (2023-10), KR (2018-12), LU (2017-07), NL (2018-12), NZ (2026-04), TR (2018-12)
 car_registrations | 35 economies | older observations: AT (2023-03), BE (2023-12), CH (2018-12), CZ (2018-12), EE (2023-12), EU (2018-12), FI (2018-12), GR (2018-12), HU (2019-12), IE (2023-12), IN (2022-03), KR (2026-06), LT (2018-12), LU (2018-12), LV (2018-12), NL (2018-12), NO (2024-01), NZ (2021-04), PL (2018-12), PT (2018-12), SE (2018-12), SI (2018-01), SK (2018-12)
 retail_sales | 38 economies | older observations: IS (2017-12), RU (2018-12)
 retail_sales_yoy | 39 economies | older observations: IS (2017-12), RU (2018-12)
