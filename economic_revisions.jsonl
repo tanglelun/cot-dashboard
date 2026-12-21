@@ -6355,3 +6355,4 @@
 {"country":"TR","indicator":"retail_sales_yoy","observedAt":"2026-12-21T15:00:40Z","source":"OECD","label":"Retail Sales Volume (YoY, SA)","unit":"%","period":"2026-08","old":11.48,"value":10.95,"kind":"revision"}
 {"country":"TR","indicator":"retail_sales_yoy","observedAt":"2026-12-21T15:00:40Z","source":"OECD","label":"Retail Sales Volume (YoY, SA)","unit":"%","period":"2026-09","old":8.76,"value":8.62,"kind":"revision"}
 {"country":"TR","indicator":"retail_sales_yoy","observedAt":"2026-12-21T15:00:40Z","source":"OECD","label":"Retail Sales Volume (YoY, SA)","unit":"%","period":"2026-10","old":null,"value":7.4,"kind":"observation"}
+{"country":"US","indicator":"interest_rate","observedAt":"2026-12-21T21:16:26Z","source":"Federal Reserve via FRED","label":"Fed Funds Target (Upper Bound)","unit":"%","period":"2026-12-21","old":null,"value":4.25,"kind":"observation"}
