@@ -6356,3 +6356,4 @@
 {"country":"TR","indicator":"retail_sales_yoy","observedAt":"2026-12-21T15:00:40Z","source":"OECD","label":"Retail Sales Volume (YoY, SA)","unit":"%","period":"2026-09","old":8.76,"value":8.62,"kind":"revision"}
 {"country":"TR","indicator":"retail_sales_yoy","observedAt":"2026-12-21T15:00:40Z","source":"OECD","label":"Retail Sales Volume (YoY, SA)","unit":"%","period":"2026-10","old":null,"value":7.4,"kind":"observation"}
 {"country":"US","indicator":"interest_rate","observedAt":"2026-12-21T21:16:26Z","source":"Federal Reserve via FRED","label":"Fed Funds Target (Upper Bound)","unit":"%","period":"2026-12-21","old":null,"value":4.25,"kind":"observation"}
+{"country":"AR","indicator":"interest_rate","observedAt":"2026-12-21T22:34:08Z","source":"BCRA · Private banks, nominal annual rate","label":"TAMAR Deposit Rate","unit":"%","period":"2026-12-18","old":null,"value":24.5,"kind":"observation"}
