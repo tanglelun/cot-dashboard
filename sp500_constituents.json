@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22 22:20 UTC",
+  "updated": "2026-12-24 11:54 UTC",
   "source": "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
   "items": [
     {
@@ -53,10 +53,6 @@
     {
       "symbol": "ALB",
       "name": "Albemarle Corporation"
-    },
-    {
-      "symbol": "ARE",
-      "name": "Alexandria Real Estate Equities"
     },
     {
       "symbol": "ALGN",
@@ -389,6 +385,10 @@
     {
       "symbol": "CHTR",
       "name": "Charter Communications"
+    },
+    {
+      "symbol": "LNG",
+      "name": "Cheniere Energy"
     },
     {
       "symbol": "CVX",
@@ -1283,10 +1283,6 @@
       "name": "Morgan Stanley"
     },
     {
-      "symbol": "MOS",
-      "name": "Mosaic Company (The)"
-    },
-    {
       "symbol": "MSI",
       "name": "Motorola Solutions"
     },
@@ -1577,6 +1573,10 @@
     {
       "symbol": "ROK",
       "name": "Rockwell Automation"
+    },
+    {
+      "symbol": "ROIV",
+      "name": "Roivant Sciences"
     },
     {
       "symbol": "ROL",
