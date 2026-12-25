@@ -1,16 +1,6 @@
 {
-  "updated": "2026-12-24 19:06 UTC",
+  "updated": "2026-12-25 03:01 UTC",
   "stocks": [
-    {
-      "symbol": "SAFX",
-      "name": "XCF Global Inc",
-      "price": 0.12,
-      "change_pct": -7.48,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "white",
-      "date": "2026-12-24"
-    },
     {
       "symbol": "MSTR",
       "name": "Strategy Inc - Class A Common Stock",
@@ -142,9 +132,9 @@
       "date": "2026-12-24"
     },
     {
-      "symbol": "GLW",
-      "name": "Corning Incorporated Common Stock",
-      "price": 107.11,
+      "symbol": "STRL",
+      "name": "Sterling Infrastructure, Inc. - Common Stock",
+      "price": 292.81,
       "change_pct": -1.82,
       "direction": "down",
       "prev_color": "green",
@@ -152,9 +142,9 @@
       "date": "2026-12-24"
     },
     {
-      "symbol": "STRL",
-      "name": "Sterling Infrastructure, Inc. - Common Stock",
-      "price": 292.81,
+      "symbol": "GLW",
+      "name": "Corning Incorporated Common Stock",
+      "price": 107.11,
       "change_pct": -1.82,
       "direction": "down",
       "prev_color": "green",
@@ -502,22 +492,22 @@
       "date": "2026-12-24"
     },
     {
-      "symbol": "ELVN",
-      "name": "Enliven Therapeutics, Inc.  - Common Stock",
-      "price": 50.63,
-      "change_pct": 0.3,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-24"
-    },
-    {
       "symbol": "LUNR",
       "name": "Intuitive Machines, Inc. - Class A Common Stock",
       "price": 10.08,
       "change_pct": -0.3,
       "direction": "down",
       "prev_color": "green",
+      "cur_color": "white",
+      "date": "2026-12-24"
+    },
+    {
+      "symbol": "ELVN",
+      "name": "Enliven Therapeutics, Inc.  - Common Stock",
+      "price": 50.63,
+      "change_pct": 0.3,
+      "direction": "up",
+      "prev_color": "red",
       "cur_color": "white",
       "date": "2026-12-24"
     }
