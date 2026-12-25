@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25 03:01 UTC",
+  "updated": "2026-12-25 12:01 UTC",
   "stocks": [
     {
       "symbol": "MSTR",
@@ -102,16 +102,6 @@
       "date": "2026-12-24"
     },
     {
-      "symbol": "PAYX",
-      "name": "Paychex, Inc. - Common Stock",
-      "price": 112.92,
-      "change_pct": 1.91,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-24"
-    },
-    {
       "symbol": "WULF",
       "name": "TeraWulf Inc. - Common Stock",
       "price": 10.68,
@@ -119,6 +109,16 @@
       "direction": "up",
       "prev_color": "red",
       "cur_color": "green",
+      "date": "2026-12-24"
+    },
+    {
+      "symbol": "PAYX",
+      "name": "Paychex, Inc. - Common Stock",
+      "price": 112.92,
+      "change_pct": 1.91,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "white",
       "date": "2026-12-24"
     },
     {
@@ -516,30 +516,19 @@
     {
       "symbol": "OJ=F",
       "name": "Orange Juice",
-      "price": 126.35,
-      "change_pct": -5.0,
+      "price": 128.0,
+      "change_pct": -3.76,
       "direction": "down",
       "prev_color": "green",
-      "cur_color": "red",
-      "date": "2026-12-24",
-      "sector": "Agriculture"
-    },
-    {
-      "symbol": "PA=F",
-      "name": "Palladium",
-      "price": 929.6,
-      "change_pct": 2.42,
-      "direction": "up",
-      "prev_color": "red",
       "cur_color": "white",
       "date": "2026-12-24",
-      "sector": "Metals"
+      "sector": "Agriculture"
     },
     {
       "symbol": "RB=F",
       "name": "RBOB Gasoline",
       "price": 2.42,
-      "change_pct": -2.21,
+      "change_pct": -2.39,
       "direction": "down",
       "prev_color": "green",
       "cur_color": "white",
@@ -547,10 +536,10 @@
       "sector": "Energy"
     },
     {
-      "symbol": "HG=F",
-      "name": "Copper",
-      "price": 5.51,
-      "change_pct": 1.89,
+      "symbol": "PA=F",
+      "name": "Palladium",
+      "price": 920.6,
+      "change_pct": 1.43,
       "direction": "up",
       "prev_color": "red",
       "cur_color": "white",
@@ -567,6 +556,28 @@
       "cur_color": "white",
       "date": "2026-12-24",
       "sector": "Agriculture"
+    },
+    {
+      "symbol": "GF=F",
+      "name": "Feeder Cattle",
+      "price": 329.32,
+      "change_pct": 1.37,
+      "direction": "up",
+      "prev_color": "white",
+      "cur_color": "green",
+      "date": "2026-12-24",
+      "sector": "Livestock"
+    },
+    {
+      "symbol": "HG=F",
+      "name": "Copper",
+      "price": 5.46,
+      "change_pct": 0.81,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "white",
+      "date": "2026-12-24",
+      "sector": "Metals"
     },
     {
       "symbol": "ZW=F",
@@ -591,15 +602,15 @@
       "sector": "Agriculture"
     },
     {
-      "symbol": "GF=F",
-      "name": "Feeder Cattle",
-      "price": 325.0,
-      "change_pct": 0.04,
+      "symbol": "BZ=F",
+      "name": "Brent Crude Oil",
+      "price": 90.8,
+      "change_pct": 0.17,
       "direction": "up",
       "prev_color": "white",
       "cur_color": "green",
       "date": "2026-12-24",
-      "sector": "Livestock"
+      "sector": "Energy"
     }
   ]
 }
