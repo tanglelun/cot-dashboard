@@ -8002,3 +8002,4 @@
 {"country":"US","indicator":"jobless_claims","observedAt":"2026-12-24T18:41:13Z","source":"DOL via FRED","label":"Initial Jobless Claims (SA)","unit":"claims","period":"2026-12-19","old":null,"value":181000.0,"kind":"observation"}
 {"country":"US","indicator":"weekly_economic_index","observedAt":"2026-12-24T18:41:13Z","source":"Lewis, Mertens & Stock via FRED","label":"Weekly Economic Index","unit":"Index","period":"2026-12-12","old":2.6,"value":2.57,"kind":"revision"}
 {"country":"US","indicator":"weekly_economic_index","observedAt":"2026-12-24T18:41:13Z","source":"Lewis, Mertens & Stock via FRED","label":"Weekly Economic Index","unit":"Index","period":"2026-12-19","old":null,"value":3.33,"kind":"observation"}
+{"country":"AR","indicator":"interest_rate","observedAt":"2026-12-25T01:16:30Z","source":"BCRA · Private banks, nominal annual rate","label":"TAMAR Deposit Rate","unit":"%","period":"2026-12-23","old":null,"value":24.625,"kind":"observation"}
