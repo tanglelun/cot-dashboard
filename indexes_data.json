@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "source": "Yahoo Finance index quotes via yfinance",
   "indexes": [
     {
@@ -641,13 +641,13 @@
       "country": "IL",
       "flag": "🇮🇱",
       "unit": "Index Points",
-      "price": 4141.21,
-      "day": -24.55,
-      "pct": -0.59,
-      "week": -0.59,
-      "month": 8.66,
-      "ytd": 13.3,
-      "year": 14.71,
+      "price": 4138.52,
+      "day": -27.24,
+      "pct": -0.65,
+      "week": -0.66,
+      "month": 8.59,
+      "ytd": 13.23,
+      "year": 14.64,
       "date": "Dec/25"
     },
     {
@@ -1373,13 +1373,13 @@
           "country": "IL",
           "flag": "🇮🇱",
           "unit": "Index Points",
-          "price": 4141.21,
-          "day": -24.55,
-          "pct": -0.59,
-          "week": -0.59,
-          "month": 8.66,
-          "ytd": 13.3,
-          "year": 14.71,
+          "price": 4138.52,
+          "day": -27.24,
+          "pct": -0.65,
+          "week": -0.66,
+          "month": 8.59,
+          "ytd": 13.23,
+          "year": 14.64,
           "date": "Dec/25"
         },
         {

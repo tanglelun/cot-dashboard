@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25 12:01 UTC",
+  "updated": "2026-12-26 02:44 UTC",
   "stocks": [
     {
       "symbol": "MSTR",
@@ -102,16 +102,6 @@
       "date": "2026-12-24"
     },
     {
-      "symbol": "WULF",
-      "name": "TeraWulf Inc. - Common Stock",
-      "price": 10.68,
-      "change_pct": 1.91,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "green",
-      "date": "2026-12-24"
-    },
-    {
       "symbol": "PAYX",
       "name": "Paychex, Inc. - Common Stock",
       "price": 112.92,
@@ -119,6 +109,16 @@
       "direction": "up",
       "prev_color": "red",
       "cur_color": "white",
+      "date": "2026-12-24"
+    },
+    {
+      "symbol": "WULF",
+      "name": "TeraWulf Inc. - Common Stock",
+      "price": 10.68,
+      "change_pct": 1.91,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "green",
       "date": "2026-12-24"
     },
     {
@@ -192,16 +192,6 @@
       "date": "2026-12-24"
     },
     {
-      "symbol": "CODI",
-      "name": "D/B/A Compass Diversified Holdings Shares of Beneficial Interest",
-      "price": 13.84,
-      "change_pct": -1.56,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "white",
-      "date": "2026-12-24"
-    },
-    {
       "symbol": "ICHR",
       "name": "Ichor Holdings - Ordinary Shares",
       "price": 28.33,
@@ -209,6 +199,16 @@
       "direction": "down",
       "prev_color": "green",
       "cur_color": "red",
+      "date": "2026-12-24"
+    },
+    {
+      "symbol": "CODI",
+      "name": "D/B/A Compass Diversified Holdings Shares of Beneficial Interest",
+      "price": 13.84,
+      "change_pct": -1.56,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "white",
       "date": "2026-12-24"
     },
     {

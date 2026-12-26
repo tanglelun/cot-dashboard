@@ -7,7 +7,7 @@
   "flag": "🇯🇵",
   "sector": "Major",
   "unit": "Index Points",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "prices": [
     {
       "time": "1965-01-05",
@@ -121887,7 +121887,7 @@
       "high": 60722.8516,
       "low": 60153.6211,
       "close": 60245.0391,
-      "volume": 0
+      "volume": 66700000
     }
   ]
 }

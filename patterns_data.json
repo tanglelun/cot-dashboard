@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T12:01:14.409797+00:00",
+  "updated": "2026-12-26T02:44:43.300597+00:00",
   "as_of": "2026-12-24",
   "universe_count": 2487,
   "scanned": 2463,
@@ -103,7 +103,7 @@
   ],
   "constituents": {
     "sp500": {
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "source": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv",
       "label": "S&P 500",
       "count": 503,
@@ -111,7 +111,7 @@
       "proxy": false
     },
     "nasdaq100": {
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "source": "https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies",
       "label": "Nasdaq 100",
       "count": 101,
@@ -119,13 +119,13 @@
       "proxy": false
     },
     "russell2000": {
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "source": "https://www.ishares.com/us/products/239710/ishares-russell-2000-etf/latest-holdings.csv",
       "label": "Russell 2000 (IWM proxy)",
       "count": 1969,
       "scanned": 1947,
       "proxy": true,
-      "source_as_of": "2026-12-23",
+      "source_as_of": "2026-12-24",
       "excluded_equity_holdings": 9
     }
   },
