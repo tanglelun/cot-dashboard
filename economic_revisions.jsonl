@@ -8006,3 +8006,4 @@
 {"country":"US","indicator":"interest_rate","observedAt":"2026-12-25T18:41:11Z","source":"Federal Reserve via FRED","label":"Fed Funds Target (Upper Bound)","unit":"%","period":"2026-12-25","old":null,"value":4.25,"kind":"observation"}
 {"country":"US","indicator":"interest_rate","observedAt":"2026-12-27T09:00:17Z","source":"Federal Reserve via FRED","label":"Fed Funds Target (Upper Bound)","unit":"%","period":"2026-12-26","old":null,"value":4.25,"kind":"observation"}
 {"country":"US","indicator":"interest_rate","observedAt":"2026-12-28T06:08:29Z","source":"Federal Reserve via FRED","label":"Fed Funds Target (Upper Bound)","unit":"%","period":"2026-12-27","old":null,"value":4.25,"kind":"observation"}
+{"country":"US","indicator":"interest_rate","observedAt":"2026-12-28T16:26:52Z","source":"Federal Reserve via FRED","label":"Fed Funds Target (Upper Bound)","unit":"%","period":"2026-12-28","old":null,"value":4.25,"kind":"observation"}
