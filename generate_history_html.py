@@ -987,8 +987,8 @@ html = f'''---
         .pos, .legend .pos {{ color: var(--tv-green) !important; }}
         .neg, .legend .neg {{ color: var(--tv-red) !important; }}
         .neu {{ color: var(--tv-faint); }}
-        td:has(.net-change) {{ padding-block: 8px !important; }}
-        .net-change {{ display: block; color: #9599a3; font-size: 11px; line-height: 14px; white-space: nowrap; }}
+        td:has(.net-change) {{ text-align: right; white-space: nowrap; }}
+        .net-change {{ display: inline-block; min-width: 8ch; margin-left: 8px; text-align: left; color: #9599a3; font-size: 11px; line-height: 14px; }}
         tr:hover td {{ background: var(--tv-hover); }}
         tr:hover td:first-child {{ background: var(--tv-hover); }}
         .legend {{ margin-top: 12px; padding: 10px 12px; background: var(--tv-panel-2); border: 1px solid var(--tv-border); border-radius: 6px; color: var(--tv-muted); font-size: 12px; }}
@@ -1016,8 +1016,14 @@ html = f'''---
             th, td {{ border: 0; }}
             th:first-child, td:first-child {{ width: 132px; min-width: 132px; max-width: 132px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
             th:not(:first-child), td:not(:first-child) {{ width: 74px; min-width: 74px; max-width: 74px; white-space: nowrap; overflow: hidden; text-overflow: clip; }}
-            table td:has(.net-change) {{ width: 92px; min-width: 92px; max-width: 92px; padding-inline: 6px !important; }}
+            table td:has(.net-change) {{ width: auto; max-width: none; padding-inline: 8px !important; }}
             tr.category th:first-child {{ width: auto; min-width: auto; max-width: none; white-space: normal; }}
+        }}
+        @media (max-width: 440px) {{
+            /* Keep the latest long, short and net figures together on small screens. */
+            #all th:first-child, #all td:first-child {{ width: 104px; min-width: 104px; max-width: 104px; padding-inline: 6px !important; }}
+            #all th:not(:first-child), #all td:not(:first-child) {{ width: auto; min-width: 60px; max-width: none; padding-inline: 4px !important; font-size: 13px !important; }}
+            #all .net-change {{ min-width: 7ch; }}
         }}
     </style>
 <link rel="stylesheet" href="ui.css?v=mobile-range-2">
