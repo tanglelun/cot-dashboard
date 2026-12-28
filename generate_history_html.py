@@ -829,6 +829,20 @@ dates = sorted(df['Date'].unique(), reverse=True)[:OVERVIEW_WEEKS]
 def get_commodity(comm):
     return df[df['Commodity'] == comm]
 
+def net_change_html(current, previous, previous_date):
+    try:
+        current, previous = int(current), int(previous)
+    except (TypeError, ValueError, OverflowError):
+        return ''
+    if previous == 0:
+        return ''
+
+    # A shrinking net short is an increase in the signed position.
+    change = (current - previous) / abs(previous) * 100
+    label = f'{change:+.2f}%' if change else '0.00%'
+    return (f'<small class="net-change" title="Net change vs {previous_date} '
+            f'as a percentage of the prior position’s absolute value">{label}</small>')
+
 html_rows_net = ''
 html_rows_all = ''
 
@@ -849,7 +863,7 @@ for category, comms in categories.items():
     
     for comm in comms:
         code = code_map.get(comm, '')
-        data = get_commodity(comm)
+        data = get_commodity(comm).set_index('Date')
         chart_href = f'charts/{code}.html'
         comm_link = f'<a href="{chart_href}">{comm} ({code})</a>'
         
@@ -857,12 +871,14 @@ for category, comms in categories.items():
         html_rows_all += f'<tr><td class="comm">{comm_link}</td>'
         
         for d in dates:
-            row = data[data['Date'] == d]
-            
-            if not row.empty:
-                net = row.iloc[0]['NonComm Net']
-                long_val = row.iloc[0]['NonComm Long']
-                short_val = row.iloc[0]['NonComm Short']
+            change = ''
+            if d in data.index:
+                row = data.loc[d]
+                net = row['NonComm Net']
+                long_val = row['NonComm Long']
+                short_val = row['NonComm Short']
+                if d == dates[0] and len(dates) > 1:
+                    change = net_change_html(net, data['NonComm Net'].get(dates[1]), dates[1])
                 
                 try:
                     net_num = int(net)
@@ -883,11 +899,13 @@ for category, comms in categories.items():
                 val = '-'
                 long_val = short_val = '-'
             
-            html_rows_net += f'<td class="{cls}">{val}</td>'
+            net_cell = f'<td class="{cls}">{val}{change}</td>'
+            html_rows_net += net_cell
             try:
-                html_rows_all += f'<td class="pos">{int(long_val):,}</td><td class="neg">{int(short_val):,}</td><td class="{cls}">{val}</td>'
+                html_rows_all += f'<td class="pos">{int(long_val):,}</td><td class="neg">{int(short_val):,}</td>'
             except (ValueError, TypeError):
-                html_rows_all += f'<td class="pos">{long_val}</td><td class="neg">{short_val}</td><td class="{cls}">{val}</td>'
+                html_rows_all += f'<td class="pos">{long_val}</td><td class="neg">{short_val}</td>'
+            html_rows_all += net_cell
         
         html_rows_net += '</tr>\n'
         html_rows_all += '</tr>\n'
@@ -969,6 +987,8 @@ html = f'''---
         .pos, .legend .pos {{ color: var(--tv-green) !important; }}
         .neg, .legend .neg {{ color: var(--tv-red) !important; }}
         .neu {{ color: var(--tv-faint); }}
+        td:has(.net-change) {{ padding-block: 8px !important; }}
+        .net-change {{ display: block; color: #9599a3; font-size: 11px; line-height: 14px; white-space: nowrap; }}
         tr:hover td {{ background: var(--tv-hover); }}
         tr:hover td:first-child {{ background: var(--tv-hover); }}
         .legend {{ margin-top: 12px; padding: 10px 12px; background: var(--tv-panel-2); border: 1px solid var(--tv-border); border-radius: 6px; color: var(--tv-muted); font-size: 12px; }}
@@ -996,6 +1016,7 @@ html = f'''---
             th, td {{ border: 0; }}
             th:first-child, td:first-child {{ width: 132px; min-width: 132px; max-width: 132px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
             th:not(:first-child), td:not(:first-child) {{ width: 74px; min-width: 74px; max-width: 74px; white-space: nowrap; overflow: hidden; text-overflow: clip; }}
+            table td:has(.net-change) {{ width: 92px; min-width: 92px; max-width: 92px; padding-inline: 6px !important; }}
             tr.category th:first-child {{ width: auto; min-width: auto; max-width: none; white-space: normal; }}
         }}
     </style>

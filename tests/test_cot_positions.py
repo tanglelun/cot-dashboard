@@ -1,4 +1,10 @@
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 import pandas as pd
 from cot_historical import parse_legacy_year, parse_position
 
@@ -20,5 +26,40 @@ class CotPositionsTest(unittest.TestCase):
         self.assertEqual(record['NonReport Net'],10)
         self.assertIsNone(parse_position('invalid'))
         self.assertEqual(parse_position('0'),0)
+
+class CotOverviewTest(unittest.TestCase):
+    def test_latest_net_change_in_both_views(self):
+        # Different gaps between reports, with zero and missing prior positions.
+        rows = [
+            ('Coffee', 100, 125), ('Sugar', 100, 90), ('Cocoa', -100, -60),
+            ('Corn', -100, -110), ('Cotton', -100, 20), ('Wheat', 50, 50),
+            ('Copper', 0, 10), ('Gold', None, 20), ('Silver', 10, None),
+        ]
+        records = []
+        for name, previous, latest in rows:
+            for date, net in [('2026-12-08', 5), ('2026-12-14', previous), ('2026-12-16', latest)]:
+                if net is not None:
+                    records.append([date, name, max(net, 0), max(-net, 0), net])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            generator = Path(__file__).resolve().parents[1] / 'generate_history_html.py'
+            shutil.copy(generator, path)
+            pd.DataFrame(records, columns=['Date', 'Commodity', 'NonComm Long', 'NonComm Short', 'NonComm Net']).to_csv(
+                path / 'cot_noncommercial_history.csv', index=False)
+            subprocess.run([sys.executable, generator.name], cwd=path, check=True, stdout=subprocess.DEVNULL)
+            html = (path / 'cot_noncommercial_history.html').read_text(encoding='utf-8')
+
+        for table, net_index in zip(re.findall(r'<tbody>(.*?)</tbody>', html, re.S), (1, 3), strict=True):
+            changes = {}
+            for row in table.splitlines():
+                cells = re.findall(r'<td[^>]*>(.*?)</td>', row)
+                for index, cell in enumerate(cells):
+                    if 'class="net-change"' in cell:
+                        self.assertEqual(index, net_index)
+                        self.assertIn('2026-12-14', cell)
+                        code = re.search(r'charts/(\w+)\.html', cells[0]).group(1)
+                        changes[code] = re.search(r'>([^<]+)</small>', cell).group(1)
+            self.assertEqual(changes, {'KC': '+25.00%', 'SB': '-10.00%', 'CC': '+40.00%',
+                                       'ZC': '-10.00%', 'CT': '+120.00%', 'ZW': '0.00%'})
 
 if __name__=='__main__': unittest.main()
