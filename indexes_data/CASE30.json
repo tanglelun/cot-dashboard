@@ -7,15 +7,15 @@
   "flag": "🇪🇬",
   "sector": "Middle East & Africa",
   "unit": "Index Points",
-  "updated": "2026-12-26",
+  "updated": "2026-12-29",
   "prices": [
     {
-      "time": "2026-12-24",
-      "open": 50811.3008,
-      "high": 50873.3008,
-      "low": 50707.8008,
-      "close": 50760.8008,
-      "volume": 107168000
+      "time": "2026-12-28",
+      "open": 0.0,
+      "high": 0.0,
+      "low": 0.0,
+      "close": 50669.3984,
+      "volume": 0
     }
   ]
 }
