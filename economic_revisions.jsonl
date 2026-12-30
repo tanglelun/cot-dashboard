@@ -8009,3 +8009,4 @@
 {"country":"US","indicator":"interest_rate","observedAt":"2026-12-28T16:26:52Z","source":"Federal Reserve via FRED","label":"Fed Funds Target (Upper Bound)","unit":"%","period":"2026-12-28","old":null,"value":4.25,"kind":"observation"}
 {"country":"AR","indicator":"interest_rate","observedAt":"2026-12-29T01:48:09Z","source":"BCRA · Private banks, nominal annual rate","label":"TAMAR Deposit Rate","unit":"%","period":"2026-12-24","old":null,"value":24.5,"kind":"observation"}
 {"country":"US","indicator":"interest_rate","observedAt":"2026-12-29T19:54:19Z","source":"Federal Reserve via FRED","label":"Fed Funds Target (Upper Bound)","unit":"%","period":"2026-12-29","old":null,"value":4.25,"kind":"observation"}
+{"country":"AR","indicator":"interest_rate","observedAt":"2026-12-30T01:52:04Z","source":"BCRA · Private banks, nominal annual rate","label":"TAMAR Deposit Rate","unit":"%","period":"2026-12-28","old":null,"value":25.1875,"kind":"observation"}
