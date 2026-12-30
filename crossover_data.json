@@ -1,534 +1,603 @@
 {
-  "updated": "2026-12-29 13:14 UTC",
+  "updated": "2026-12-30 00:52 UTC",
   "stocks": [
     {
-      "symbol": "SAFX",
-      "name": "XCF Global Inc",
-      "price": 0.12,
-      "change_pct": -7.46,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "red",
-      "date": "2026-12-28"
+      "symbol": "AIRS",
+      "name": "AirSculpt Technologies, Inc. - Common Stock",
+      "price": 0.94,
+      "change_pct": 7.18,
+      "direction": "up",
+      "prev_color": "white",
+      "cur_color": "green",
+      "date": "2026-12-29"
     },
     {
       "symbol": "MRNA",
       "name": "Moderna, Inc. - Common Stock",
-      "price": 234.82,
-      "change_pct": -6.39,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "white",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "LUNR",
-      "name": "Intuitive Machines, Inc. - Class A Common Stock",
-      "price": 9.52,
-      "change_pct": -5.56,
-      "direction": "down",
-      "prev_color": "white",
-      "cur_color": "red",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "BKSY",
-      "name": "BlackSky Technology Inc. Class A Common Stock",
-      "price": 16.98,
-      "change_pct": -4.61,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "white",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "PL",
-      "name": "Planet Labs PBC Class A Common Stock",
-      "price": 12.13,
-      "change_pct": -3.5,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "red",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "MSTR",
-      "name": "Strategy Inc - Class A Common Stock",
-      "price": 63.6,
-      "change_pct": -3.49,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "red",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "INOD",
-      "name": "Innodata Inc. - Common Stock",
-      "price": 30.62,
-      "change_pct": -3.41,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "white",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "SYRE",
-      "name": "Spyre Therapeutics, Inc. - Common Stock",
-      "price": 102.57,
-      "change_pct": -2.98,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "white",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "RIOT",
-      "name": "Riot Platforms, Inc. - Common Stock",
-      "price": 18.15,
-      "change_pct": 2.95,
+      "price": 251.0,
+      "change_pct": 6.89,
       "direction": "up",
       "prev_color": "white",
       "cur_color": "green",
-      "date": "2026-12-28"
+      "date": "2026-12-29"
     },
     {
-      "symbol": "ELVN",
-      "name": "Enliven Therapeutics, Inc.  - Common Stock",
-      "price": 49.18,
-      "change_pct": -2.86,
-      "direction": "down",
-      "prev_color": "white",
-      "cur_color": "red",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "PLUG",
-      "name": "Plug Power, Inc. - Common Stock",
-      "price": 1.08,
-      "change_pct": -2.7,
-      "direction": "down",
-      "prev_color": "white",
-      "cur_color": "red",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "AIRS",
-      "name": "AirSculpt Technologies, Inc. - Common Stock",
-      "price": 0.88,
-      "change_pct": -2.56,
+      "symbol": "AEHR",
+      "name": "Aehr Test Systems - Common Stock",
+      "price": 46.98,
+      "change_pct": -6.47,
       "direction": "down",
       "prev_color": "green",
-      "cur_color": "white",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "INTC",
-      "name": "Intel Corporation - Common Stock",
-      "price": 58.44,
-      "change_pct": 2.4,
-      "direction": "up",
-      "prev_color": "white",
-      "cur_color": "green",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "SMTC",
-      "name": "Semtech Corporation - Common Stock",
-      "price": 109.57,
-      "change_pct": -2.27,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "white",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "DIOD",
-      "name": "Diodes Incorporated - Common Stock",
-      "price": 82.23,
-      "change_pct": 2.2,
-      "direction": "up",
-      "prev_color": "white",
-      "cur_color": "green",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "TROX",
-      "name": "Tronox Holdings plc Ordinary Shares (UK)",
-      "price": 1.9,
-      "change_pct": 2.15,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "green",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "CEVA",
-      "name": "CEVA, Inc. - Common Stock",
-      "price": 24.81,
-      "change_pct": -2.13,
-      "direction": "down",
-      "prev_color": "white",
       "cur_color": "red",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "COHR",
-      "name": "Coherent Corp. Common Stock",
-      "price": 252.0,
-      "change_pct": -2.1,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "white",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "MU",
-      "name": "Micron Technology, Inc. - Common Stock",
-      "price": 746.26,
-      "change_pct": -1.83,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "white",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "CORZ",
-      "name": "Core Scientific, Inc. - Common Stock",
-      "price": 11.72,
-      "change_pct": 1.82,
-      "direction": "up",
-      "prev_color": "white",
-      "cur_color": "green",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "AIP",
-      "name": "Arteris, Inc.  - Common Stock",
-      "price": 18.4,
-      "change_pct": -1.81,
-      "direction": "down",
-      "prev_color": "white",
-      "cur_color": "red",
-      "date": "2026-12-28"
+      "date": "2026-12-29"
     },
     {
       "symbol": "ICHR",
       "name": "Ichor Holdings - Ordinary Shares",
-      "price": 28.84,
-      "change_pct": 1.8,
+      "price": 27.29,
+      "change_pct": -5.37,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "SITM",
+      "name": "SiTime Corporation - Common Stock",
+      "price": 149.89,
+      "change_pct": -5.22,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "white",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "TROX",
+      "name": "Tronox Holdings plc Ordinary Shares (UK)",
+      "price": 1.81,
+      "change_pct": -4.74,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "MU",
+      "name": "Micron Technology, Inc. - Common Stock",
+      "price": 712.35,
+      "change_pct": -4.54,
+      "direction": "down",
+      "prev_color": "white",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "AMBQ",
+      "name": "Ambiq Micro, Inc. Common Stock",
+      "price": 46.45,
+      "change_pct": -4.29,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "WTI",
+      "name": "W&T Offshore, Inc. Common Stock",
+      "price": 2.84,
+      "change_pct": 3.65,
       "direction": "up",
       "prev_color": "red",
       "cur_color": "green",
-      "date": "2026-12-28"
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "KOPN",
+      "name": "Kopin Corporation - Common Stock",
+      "price": 2.65,
+      "change_pct": -3.64,
+      "direction": "down",
+      "prev_color": "white",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "TNGX",
+      "name": "Tango Therapeutics, Inc. - Common Stock",
+      "price": 24.98,
+      "change_pct": -3.51,
+      "direction": "down",
+      "prev_color": "white",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "ERAS",
+      "name": "Erasca, Inc. - Common Stock",
+      "price": 18.33,
+      "change_pct": -3.32,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "white",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "CORZ",
+      "name": "Core Scientific, Inc. - Common Stock",
+      "price": 11.38,
+      "change_pct": -2.9,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "white",
+      "date": "2026-12-29"
     },
     {
       "symbol": "MXL",
       "name": "MaxLinear, Inc - Common Stock",
-      "price": 46.41,
-      "change_pct": -1.78,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "WEST",
-      "name": "Westrock Coffee Company - Common Stock",
-      "price": 7.91,
-      "change_pct": -1.62,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "red",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "VIAV",
-      "name": "Viavi Solutions Inc. - Common Stock",
-      "price": 32.94,
-      "change_pct": -1.55,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "red",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "BG",
-      "name": "Bunge Limited Common Shares",
-      "price": 89.09,
-      "change_pct": 1.46,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "GILD",
-      "name": "Gilead Sciences, Inc. - Common Stock",
-      "price": 165.6,
-      "change_pct": 1.39,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "ABNB",
-      "name": "Airbnb, Inc. - Class A Common Stock",
-      "price": 182.44,
-      "change_pct": -1.18,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "white",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "APA",
-      "name": "APA Corporation - Common Stock",
-      "price": 42.4,
-      "change_pct": 1.17,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "green",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "SBUX",
-      "name": "Starbucks Corporation - Common Stock",
-      "price": 107.89,
-      "change_pct": 1.15,
-      "direction": "up",
-      "prev_color": "white",
-      "cur_color": "green",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "PDYN",
-      "name": "Palladyne AI Corp. - Common stock",
-      "price": 3.1,
-      "change_pct": 1.14,
-      "direction": "up",
-      "prev_color": "white",
-      "cur_color": "green",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "ORLY",
-      "name": "O'Reilly Automotive, Inc. - Common Stock",
-      "price": 90.63,
-      "change_pct": 1.07,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "white",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "OXY",
-      "name": "Occidental Petroleum Corporation Common Stock",
-      "price": 53.06,
-      "change_pct": 0.99,
-      "direction": "up",
-      "prev_color": "white",
-      "cur_color": "green",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "PAYX",
-      "name": "Paychex, Inc. - Common Stock",
-      "price": 113.92,
-      "change_pct": 0.89,
-      "direction": "up",
-      "prev_color": "white",
-      "cur_color": "green",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "SVCO",
-      "name": "Silvaco Group, Inc. - Common Stock",
-      "price": 6.95,
-      "change_pct": 0.87,
-      "direction": "up",
-      "prev_color": "white",
-      "cur_color": "green",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "STRL",
-      "name": "Sterling Infrastructure, Inc. - Common Stock",
-      "price": 290.32,
-      "change_pct": -0.85,
+      "price": 45.1,
+      "change_pct": -2.82,
       "direction": "down",
       "prev_color": "white",
       "cur_color": "red",
-      "date": "2026-12-28"
+      "date": "2026-12-29"
     },
     {
-      "symbol": "SWKS",
-      "name": "Skyworks Solutions, Inc. - Common Stock",
-      "price": 79.02,
-      "change_pct": 0.74,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "green",
-      "date": "2026-12-28"
+      "symbol": "POWL",
+      "name": "Powell Industries, Inc. - Common Stock",
+      "price": 161.62,
+      "change_pct": -2.72,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "white",
+      "date": "2026-12-29"
     },
     {
-      "symbol": "GWW",
-      "name": "W.W. Grainger, Inc. Common Stock",
-      "price": 1423.18,
-      "change_pct": -0.7,
+      "symbol": "INOD",
+      "name": "Innodata Inc. - Common Stock",
+      "price": 29.81,
+      "change_pct": -2.65,
       "direction": "down",
       "prev_color": "white",
       "cur_color": "red",
-      "date": "2026-12-28"
+      "date": "2026-12-29"
     },
     {
-      "symbol": "CTSH",
-      "name": "Cognizant Technology Solutions Corporation - Class A Common Stock",
-      "price": 61.06,
-      "change_pct": 0.69,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "green",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "MDLZ",
-      "name": "Mondelez International, Inc. - Class A Common Stock",
-      "price": 64.32,
-      "change_pct": 0.67,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "green",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "LIN",
-      "name": "Linde plc - Ordinary Shares",
-      "price": 510.27,
-      "change_pct": 0.4,
+      "symbol": "SMTC",
+      "name": "Semtech Corporation - Common Stock",
+      "price": 107.05,
+      "change_pct": -2.3,
       "direction": "down",
-      "prev_color": "green",
-      "cur_color": "white",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "INSM",
-      "name": "Insmed Incorporated - Common Stock",
-      "price": 170.36,
-      "change_pct": 0.3,
-      "direction": "up",
       "prev_color": "white",
-      "cur_color": "green",
-      "date": "2026-12-28"
+      "cur_color": "red",
+      "date": "2026-12-29"
     },
     {
-      "symbol": "EXC",
-      "name": "Exelon Corporation - Common Stock",
-      "price": 44.16,
-      "change_pct": 0.25,
+      "symbol": "VRT",
+      "name": "Vertiv Holdings, LLC Class A Common Stock",
+      "price": 183.45,
+      "change_pct": -2.2,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "white",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "OUST",
+      "name": "Ouster, Inc. - Common Stock",
+      "price": 28.15,
+      "change_pct": -1.98,
+      "direction": "down",
+      "prev_color": "white",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "HUT",
+      "name": "Hut 8 Corp. - Common Stock",
+      "price": 57.48,
+      "change_pct": -1.94,
+      "direction": "down",
+      "prev_color": "white",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "WULF",
+      "name": "TeraWulf Inc. - Common Stock",
+      "price": 10.61,
+      "change_pct": -1.94,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "white",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "TTMI",
+      "name": "TTM Technologies, Inc. - Common Stock",
+      "price": 67.16,
+      "change_pct": -1.93,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "PL",
+      "name": "Planet Labs PBC Class A Common Stock",
+      "price": 11.9,
+      "change_pct": -1.9,
       "direction": "up",
       "prev_color": "red",
-      "cur_color": "green",
-      "date": "2026-12-28"
+      "cur_color": "white",
+      "date": "2026-12-29"
     },
     {
-      "symbol": "ODFL",
-      "name": "Old Dominion Freight Line, Inc. - Common Stock",
-      "price": 172.61,
-      "change_pct": 0.24,
+      "symbol": "RIOT",
+      "name": "Riot Platforms, Inc. - Common Stock",
+      "price": 17.81,
+      "change_pct": -1.87,
       "direction": "down",
       "prev_color": "green",
       "cur_color": "white",
-      "date": "2026-12-28"
+      "date": "2026-12-29"
     },
     {
-      "symbol": "MGM",
-      "name": "MGM Resorts International Common Stock",
-      "price": 33.33,
-      "change_pct": 0.21,
+      "symbol": "DNTH",
+      "name": "Dianthus Therapeutics, Inc. - Common Stock",
+      "price": 97.51,
+      "change_pct": -1.82,
       "direction": "down",
       "prev_color": "green",
-      "cur_color": "white",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "FAST",
-      "name": "Fastenal Company - Common Stock",
-      "price": 52.52,
-      "change_pct": 0.17,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "white",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "KHC",
-      "name": "The Kraft Heinz Company Common Stock",
-      "price": 24.61,
-      "change_pct": 0.16,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "white",
-      "date": "2026-12-28"
-    },
-    {
-      "symbol": "COST",
-      "name": "Costco Wholesale Corporation - Common Stock",
-      "price": 1053.08,
-      "change_pct": 0.12,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "green",
-      "date": "2026-12-28"
+      "cur_color": "red",
+      "date": "2026-12-29"
     },
     {
       "symbol": "KEYS",
       "name": "Keysight Technologies Inc. Common Stock",
-      "price": 307.32,
-      "change_pct": -0.1,
+      "price": 302.36,
+      "change_pct": -1.61,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "white",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "BKNG",
+      "name": "Booking Holdings Inc. - Common Stock",
+      "price": 149.19,
+      "change_pct": -1.58,
       "direction": "down",
       "prev_color": "green",
       "cur_color": "red",
-      "date": "2026-12-28"
+      "date": "2026-12-29"
     },
     {
-      "symbol": "PCAR",
-      "name": "PACCAR Inc. - Common Stock",
-      "price": 107.46,
-      "change_pct": -0.07,
+      "symbol": "COHR",
+      "name": "Coherent Corp. Common Stock",
+      "price": 248.2,
+      "change_pct": -1.51,
+      "direction": "down",
+      "prev_color": "white",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "DIOD",
+      "name": "Diodes Incorporated - Common Stock",
+      "price": 81.0,
+      "change_pct": -1.5,
       "direction": "down",
       "prev_color": "green",
       "cur_color": "white",
-      "date": "2026-12-28"
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "VIAV",
+      "name": "Viavi Solutions Inc. - Common Stock",
+      "price": 32.45,
+      "change_pct": -1.49,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "white",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "FCX",
+      "name": "Freeport-McMoRan, Inc. Common Stock",
+      "price": 50.77,
+      "change_pct": -1.36,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "LASR",
+      "name": "nLIGHT, Inc. - Common Stock",
+      "price": 41.21,
+      "change_pct": -1.29,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "GLW",
+      "name": "Corning Incorporated Common Stock",
+      "price": 105.91,
+      "change_pct": -1.08,
+      "direction": "down",
+      "prev_color": "white",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "ALNY",
+      "name": "Alnylam Pharmaceuticals, Inc. - Common Stock",
+      "price": 172.14,
+      "change_pct": -1.07,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "white",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "DOW",
+      "name": "Dow Inc. Common Stock",
+      "price": 26.92,
+      "change_pct": 1.05,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "green",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "BHE",
+      "name": "Benchmark Electronics, Inc. Common Stock",
+      "price": 59.4,
+      "change_pct": -0.97,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "white",
+      "date": "2026-12-29"
     },
     {
       "symbol": "STT",
       "name": "State Street Corporation Common Stock",
-      "price": 158.75,
-      "change_pct": -0.04,
+      "price": 157.21,
+      "change_pct": -0.97,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "white",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "BKSY",
+      "name": "BlackSky Technology Inc. Class A Common Stock",
+      "price": 17.14,
+      "change_pct": 0.94,
+      "direction": "down",
+      "prev_color": "white",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "CF",
+      "name": "CF Industries Holdings, Inc. Common Stock",
+      "price": 112.6,
+      "change_pct": 0.93,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "green",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "BG",
+      "name": "Bunge Limited Common Shares",
+      "price": 88.31,
+      "change_pct": -0.88,
+      "direction": "down",
+      "prev_color": "white",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "WDAY",
+      "name": "Workday, Inc. - Class A Common Stock",
+      "price": 167.72,
+      "change_pct": 0.82,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "white",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "STRZ",
+      "name": "Starz Entertainment Corp. - Common Shares",
+      "price": 24.23,
+      "change_pct": 0.79,
       "direction": "up",
       "prev_color": "white",
       "cur_color": "green",
-      "date": "2026-12-28"
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "MGM",
+      "name": "MGM Resorts International Common Stock",
+      "price": 33.09,
+      "change_pct": -0.72,
+      "direction": "down",
+      "prev_color": "white",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "GWW",
+      "name": "W.W. Grainger, Inc. Common Stock",
+      "price": 1433.09,
+      "change_pct": 0.7,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "green",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "MAR",
+      "name": "Marriott International - Class A Common Stock",
+      "price": 408.67,
+      "change_pct": 0.63,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "green",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "SWKS",
+      "name": "Skyworks Solutions, Inc. - Common Stock",
+      "price": 78.53,
+      "change_pct": -0.62,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "ROST",
+      "name": "Ross Stores, Inc. - Common Stock",
+      "price": 197.85,
+      "change_pct": 0.55,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "white",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "CIEN",
+      "name": "Ciena Corporation Common Stock",
+      "price": 264.99,
+      "change_pct": -0.5,
+      "direction": "down",
+      "prev_color": "white",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "KDP",
+      "name": "Keurig Dr Pepper Inc. - Common Stock",
+      "price": 33.5,
+      "change_pct": 0.45,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "green",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "SYNA",
+      "name": "Synaptics Incorporated - Common Stock",
+      "price": 116.88,
+      "change_pct": -0.43,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "PCAR",
+      "name": "PACCAR Inc. - Common Stock",
+      "price": 107.91,
+      "change_pct": 0.42,
+      "direction": "up",
+      "prev_color": "white",
+      "cur_color": "green",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "SYRE",
+      "name": "Spyre Therapeutics, Inc. - Common Stock",
+      "price": 102.17,
+      "change_pct": -0.39,
+      "direction": "down",
+      "prev_color": "white",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "LIN",
+      "name": "Linde plc - Ordinary Shares",
+      "price": 511.96,
+      "change_pct": 0.33,
+      "direction": "up",
+      "prev_color": "white",
+      "cur_color": "green",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "WMT",
+      "name": "Walmart Inc. - Common Stock",
+      "price": 124.61,
+      "change_pct": 0.23,
+      "direction": "up",
+      "prev_color": "white",
+      "cur_color": "green",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "ORLY",
+      "name": "O'Reilly Automotive, Inc. - Common Stock",
+      "price": 90.84,
+      "change_pct": 0.23,
+      "direction": "up",
+      "prev_color": "white",
+      "cur_color": "green",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "GILD",
+      "name": "Gilead Sciences, Inc. - Common Stock",
+      "price": 165.89,
+      "change_pct": 0.18,
+      "direction": "up",
+      "prev_color": "white",
+      "cur_color": "green",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "ABNB",
+      "name": "Airbnb, Inc. - Class A Common Stock",
+      "price": 182.12,
+      "change_pct": -0.18,
+      "direction": "down",
+      "prev_color": "white",
+      "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "KHC",
+      "name": "The Kraft Heinz Company Common Stock",
+      "price": 24.64,
+      "change_pct": 0.12,
+      "direction": "up",
+      "prev_color": "white",
+      "cur_color": "green",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "INSM",
+      "name": "Insmed Incorporated - Common Stock",
+      "price": 170.28,
+      "change_pct": -0.05,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "white",
+      "date": "2026-12-29"
     }
   ],
   "commodities": [
     {
-      "symbol": "PA=F",
-      "name": "Palladium",
-      "price": 940.0,
-      "change_pct": 3.24,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "green",
-      "date": "2026-12-29",
-      "sector": "Metals"
-    },
-    {
       "symbol": "BZ=F",
       "name": "Brent Crude Oil",
-      "price": 87.89,
-      "change_pct": -2.51,
+      "price": 86.93,
+      "change_pct": -3.57,
       "direction": "down",
       "prev_color": "white",
       "cur_color": "red",
@@ -536,10 +605,21 @@
       "sector": "Energy"
     },
     {
+      "symbol": "GF=F",
+      "name": "Feeder Cattle",
+      "price": 321.57,
+      "change_pct": -2.31,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "white",
+      "date": "2026-12-29",
+      "sector": "Livestock"
+    },
+    {
       "symbol": "KC=F",
       "name": "Coffee",
-      "price": 283.15,
-      "change_pct": -1.62,
+      "price": 282.05,
+      "change_pct": -2.0,
       "direction": "down",
       "prev_color": "green",
       "cur_color": "red",
@@ -547,37 +627,48 @@
       "sector": "Agriculture"
     },
     {
-      "symbol": "OJ=F",
-      "name": "Orange Juice",
-      "price": 129.75,
-      "change_pct": 1.37,
-      "direction": "down",
-      "prev_color": "white",
-      "cur_color": "red",
-      "date": "2026-12-28",
-      "sector": "Agriculture"
-    },
-    {
-      "symbol": "HG=F",
-      "name": "Copper",
-      "price": 5.45,
-      "change_pct": 1.08,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-29",
-      "sector": "Metals"
-    },
-    {
       "symbol": "ZC=F",
       "name": "Corn",
-      "price": 442.0,
-      "change_pct": 1.03,
+      "price": 445.25,
+      "change_pct": 1.77,
       "direction": "up",
       "prev_color": "white",
       "cur_color": "green",
       "date": "2026-12-29",
       "sector": "Agriculture"
+    },
+    {
+      "symbol": "ZO=F",
+      "name": "Oats",
+      "price": 359.25,
+      "change_pct": 1.55,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "green",
+      "date": "2026-12-29",
+      "sector": "Agriculture"
+    },
+    {
+      "symbol": "OJ=F",
+      "name": "Orange Juice",
+      "price": 131.2,
+      "change_pct": 1.12,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "green",
+      "date": "2026-12-29",
+      "sector": "Agriculture"
+    },
+    {
+      "symbol": "PA=F",
+      "name": "Palladium",
+      "price": 916.5,
+      "change_pct": 0.66,
+      "direction": "up",
+      "prev_color": "red",
+      "cur_color": "white",
+      "date": "2026-12-29",
+      "sector": "Metals"
     }
   ]
 }
