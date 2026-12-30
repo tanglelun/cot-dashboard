@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30 03:11 UTC",
+  "updated": "2026-12-30 12:24 UTC",
   "stocks": [
     {
       "symbol": "AIRS",
@@ -352,9 +352,9 @@
       "date": "2026-12-29"
     },
     {
-      "symbol": "STT",
-      "name": "State Street Corporation Common Stock",
-      "price": 157.21,
+      "symbol": "BHE",
+      "name": "Benchmark Electronics, Inc. Common Stock",
+      "price": 59.4,
       "change_pct": -0.97,
       "direction": "down",
       "prev_color": "green",
@@ -362,9 +362,9 @@
       "date": "2026-12-29"
     },
     {
-      "symbol": "BHE",
-      "name": "Benchmark Electronics, Inc. Common Stock",
-      "price": 59.4,
+      "symbol": "STT",
+      "name": "State Street Corporation Common Stock",
+      "price": 157.21,
       "change_pct": -0.97,
       "direction": "down",
       "prev_color": "green",
@@ -552,16 +552,6 @@
       "date": "2026-12-29"
     },
     {
-      "symbol": "GILD",
-      "name": "Gilead Sciences, Inc. - Common Stock",
-      "price": 165.89,
-      "change_pct": 0.18,
-      "direction": "up",
-      "prev_color": "white",
-      "cur_color": "green",
-      "date": "2026-12-29"
-    },
-    {
       "symbol": "ABNB",
       "name": "Airbnb, Inc. - Class A Common Stock",
       "price": 182.12,
@@ -569,6 +559,16 @@
       "direction": "down",
       "prev_color": "white",
       "cur_color": "red",
+      "date": "2026-12-29"
+    },
+    {
+      "symbol": "GILD",
+      "name": "Gilead Sciences, Inc. - Common Stock",
+      "price": 165.89,
+      "change_pct": 0.18,
+      "direction": "up",
+      "prev_color": "white",
+      "cur_color": "green",
       "date": "2026-12-29"
     },
     {
@@ -596,8 +596,8 @@
     {
       "symbol": "BZ=F",
       "name": "Brent Crude Oil",
-      "price": 86.7,
-      "change_pct": -2.99,
+      "price": 85.18,
+      "change_pct": -4.69,
       "direction": "down",
       "prev_color": "white",
       "cur_color": "red",
@@ -605,70 +605,48 @@
       "sector": "Energy"
     },
     {
-      "symbol": "GF=F",
-      "name": "Feeder Cattle",
-      "price": 321.57,
-      "change_pct": -2.31,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "white",
-      "date": "2026-12-29",
-      "sector": "Livestock"
-    },
-    {
-      "symbol": "ZO=F",
-      "name": "Oats",
-      "price": 361.5,
-      "change_pct": 2.19,
+      "symbol": "OJ=F",
+      "name": "Orange Juice",
+      "price": 135.3,
+      "change_pct": 4.28,
       "direction": "up",
       "prev_color": "red",
       "cur_color": "green",
-      "date": "2026-12-29",
-      "sector": "Agriculture"
-    },
-    {
-      "symbol": "KC=F",
-      "name": "Coffee",
-      "price": 282.05,
-      "change_pct": -2.0,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "red",
       "date": "2026-12-29",
       "sector": "Agriculture"
     },
     {
       "symbol": "HG=F",
       "name": "Copper",
-      "price": 5.46,
-      "change_pct": 1.27,
-      "direction": "up",
-      "prev_color": "red",
-      "cur_color": "white",
-      "date": "2026-12-29",
-      "sector": "Metals"
-    },
-    {
-      "symbol": "OJ=F",
-      "name": "Orange Juice",
-      "price": 131.2,
-      "change_pct": 1.12,
+      "price": 5.5,
+      "change_pct": 2.31,
       "direction": "up",
       "prev_color": "red",
       "cur_color": "green",
-      "date": "2026-12-29",
-      "sector": "Agriculture"
+      "date": "2026-12-30",
+      "sector": "Metals"
     },
     {
-      "symbol": "PA=F",
-      "name": "Palladium",
-      "price": 915.5,
-      "change_pct": 0.27,
+      "symbol": "KC=F",
+      "name": "Coffee",
+      "price": 279.65,
+      "change_pct": -1.13,
       "direction": "up",
       "prev_color": "red",
       "cur_color": "white",
       "date": "2026-12-30",
-      "sector": "Metals"
+      "sector": "Agriculture"
+    },
+    {
+      "symbol": "ZS=F",
+      "name": "Soybeans",
+      "price": 1261.0,
+      "change_pct": -0.38,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "white",
+      "date": "2026-12-30",
+      "sector": "Agriculture"
     }
   ]
 }
