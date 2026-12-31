@@ -54,6 +54,13 @@ class CotOverviewTest(unittest.TestCase):
         self.assertIn('id="show-changes" type="checkbox" role="switch"', html)
 
         for table, net_index in zip(re.findall(r'<tbody>(.*?)</tbody>', html, re.S), (1, 3), strict=True):
+            # Check the change's own sign, including historical and long/short cells.
+            for attrs, label in re.findall(r'<small([^>]*)>([^<]+)</small>', table):
+                if label == '0.00%':
+                    self.assertNotIn('data-direction', attrs)
+                else:
+                    direction = 'up' if label.startswith('+') else 'down'
+                    self.assertIn(f'data-direction="{direction}"', attrs, label)
             changes = {}
             for row in table.splitlines():
                 cells = re.findall(r'<td[^>]*>(.*?)</td>', row)

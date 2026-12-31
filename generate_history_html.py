@@ -849,10 +849,13 @@ def position_change_html(current, previous, previous_date, *, latest_net=False):
     # A shrinking net short is an increase in the signed position.
     change = (current - previous) / abs(previous) * 100
     label = f'{change:+.2f}%' if change else '0.00%'
+    direction = ''
+    if change:
+        direction = ' data-direction="up"' if change > 0 else ' data-direction="down"'
     if not latest_net:
-        return f'<small title="vs {previous_date}">{label}</small>'
+        return f'<small title="vs {previous_date}"{direction}>{label}</small>'
     return (f'<small class="net-change" title="Net change vs {previous_date} '
-            f'as a percentage of the prior position’s absolute value">{label}</small>')
+            f'as a percentage of the prior position’s absolute value"{direction}>{label}</small>')
 
 html_rows_net = ''
 html_rows_all = ''
@@ -1009,6 +1012,8 @@ html = f'''---
         .neu {{ color: var(--tv-faint); }}
         td:has(.net-change), .page-head:has(#show-changes:checked) ~ .tab-content td:has(small) {{ text-align: right; white-space: nowrap; }}
         td small {{ display: none; min-width: 8ch; margin-left: 8px; text-align: left; color: #9599a3; font-size: 11px; line-height: 14px; }}
+        td small[data-direction="up"] {{ color: #73a987; }}
+        td small[data-direction="down"] {{ color: #ce827f; }}
         td .net-change, .page-head:has(#show-changes:checked) ~ .tab-content td small {{ display: inline-block; }}
         tr:hover td {{ background: var(--tv-hover); }}
         tr:hover td:first-child {{ background: var(--tv-hover); }}
