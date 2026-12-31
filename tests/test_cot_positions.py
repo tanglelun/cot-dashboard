@@ -28,6 +28,16 @@ class CotPositionsTest(unittest.TestCase):
         self.assertEqual(parse_position('0'),0)
 
 class CotOverviewTest(unittest.TestCase):
+    def render(self, records):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            generator = Path(__file__).resolve().parents[1] / 'generate_history_html.py'
+            shutil.copy(generator, path)
+            pd.DataFrame(records, columns=['Date', 'Commodity', 'NonComm Long', 'NonComm Short', 'NonComm Net']).to_csv(
+                path / 'cot_noncommercial_history.csv', index=False)
+            subprocess.run([sys.executable, generator.name], cwd=path, check=True, stdout=subprocess.DEVNULL)
+            return (path / 'cot_noncommercial_history.html').read_text(encoding='utf-8')
+
     def test_latest_net_change_in_both_views(self):
         # Different gaps between reports, with zero and missing prior positions.
         rows = [
@@ -40,14 +50,8 @@ class CotOverviewTest(unittest.TestCase):
             for date, net in [('2026-12-08', 5), ('2026-12-14', previous), ('2026-12-16', latest)]:
                 if net is not None:
                     records.append([date, name, max(net, 0), max(-net, 0), net])
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp)
-            generator = Path(__file__).resolve().parents[1] / 'generate_history_html.py'
-            shutil.copy(generator, path)
-            pd.DataFrame(records, columns=['Date', 'Commodity', 'NonComm Long', 'NonComm Short', 'NonComm Net']).to_csv(
-                path / 'cot_noncommercial_history.csv', index=False)
-            subprocess.run([sys.executable, generator.name], cwd=path, check=True, stdout=subprocess.DEVNULL)
-            html = (path / 'cot_noncommercial_history.html').read_text(encoding='utf-8')
+        html = self.render(records)
+        self.assertIn('id="show-changes" type="checkbox" role="switch"', html)
 
         for table, net_index in zip(re.findall(r'<tbody>(.*?)</tbody>', html, re.S), (1, 3), strict=True):
             changes = {}
@@ -61,5 +65,22 @@ class CotOverviewTest(unittest.TestCase):
                         changes[code] = re.search(r'>([^<]+)</small>', cell).group(1)
             self.assertEqual(changes, {'KC': '+25.00%', 'SB': '-10.00%', 'CC': '+40.00%',
                                        'ZC': '-10.00%', 'CT': '+120.00%', 'ZW': '0.00%'})
+
+    def test_changes_use_adjacent_reports_for_each_position_type(self):
+        dates = pd.date_range('2025-01-01', periods=53, freq='7D').strftime('%Y-%m-%d')
+        records = [[date, 'Coffee', 100, 200, -100] for date in dates]
+        records[1][2:] = [120, 180, -60]
+        records[-2][2:] = [50, 250, -200]
+        html = self.render(records)
+        net, all_positions = [
+            re.findall(r'<small[^>]*>([^<]+)</small>', row)
+            for row in html.splitlines() if 'charts/KC.html' in row
+        ]
+        self.assertEqual(len(net), 52)
+        self.assertEqual(len(all_positions), 52 * 3)
+        self.assertEqual(net, all_positions[2::3])
+        self.assertEqual(all_positions[:6], ['+100.00%', '-20.00%', '+50.00%', '-50.00%', '+25.00%', '-100.00%'])
+        self.assertEqual(all_positions[-3:], ['+20.00%', '-10.00%', '+40.00%'])
+        self.assertIn(f'title="vs {dates[0]}"', html)
 
 if __name__=='__main__': unittest.main()

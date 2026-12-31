@@ -823,13 +823,22 @@ print(f"Generated {len(os.listdir('charts'))} chart files")
 # All) creates an 8+ MB document and tens of thousands of table cells, which is
 # especially expensive for mobile Safari. Full history remains in each
 # commodity's chart page.
-OVERVIEW_WEEKS = 52
-dates = sorted(df['Date'].unique(), reverse=True)[:OVERVIEW_WEEKS]
+OVERVIEW_REPORTS = 52
+# Keep one earlier report to compare the oldest visible column, too.
+report_dates = sorted(df['Date'].unique(), reverse=True)[:OVERVIEW_REPORTS + 1]
+dates = report_dates[:OVERVIEW_REPORTS]
+previous_dates = dict(zip(dates, report_dates[1:]))
 
 def get_commodity(comm):
     return df[df['Commodity'] == comm]
 
-def net_change_html(current, previous, previous_date):
+def position_value(value):
+    try:
+        return f'{int(value):,}'
+    except (ValueError, TypeError, OverflowError):
+        return '-'
+
+def position_change_html(current, previous, previous_date, *, latest_net=False):
     try:
         current, previous = int(current), int(previous)
     except (TypeError, ValueError, OverflowError):
@@ -840,6 +849,8 @@ def net_change_html(current, previous, previous_date):
     # A shrinking net short is an increase in the signed position.
     change = (current - previous) / abs(previous) * 100
     label = f'{change:+.2f}%' if change else '0.00%'
+    if not latest_net:
+        return f'<small title="vs {previous_date}">{label}</small>'
     return (f'<small class="net-change" title="Net change vs {previous_date} '
             f'as a percentage of the prior position’s absolute value">{label}</small>')
 
@@ -871,14 +882,18 @@ for category, comms in categories.items():
         html_rows_all += f'<tr><td class="comm">{comm_link}</td>'
         
         for d in dates:
-            change = ''
+            net_change = long_change = short_change = ''
             if d in data.index:
                 row = data.loc[d]
                 net = row['NonComm Net']
                 long_val = row['NonComm Long']
                 short_val = row['NonComm Short']
-                if d == dates[0] and len(dates) > 1:
-                    change = net_change_html(net, data['NonComm Net'].get(dates[1]), dates[1])
+                previous_date = previous_dates.get(d)
+                if previous_date in data.index:
+                    prior = data.loc[previous_date]
+                    net_change = position_change_html(net, prior['NonComm Net'], previous_date, latest_net=d == dates[0])
+                    long_change = position_change_html(long_val, prior['NonComm Long'], previous_date)
+                    short_change = position_change_html(short_val, prior['NonComm Short'], previous_date)
                 
                 try:
                     net_num = int(net)
@@ -899,12 +914,10 @@ for category, comms in categories.items():
                 val = '-'
                 long_val = short_val = '-'
             
-            net_cell = f'<td class="{cls}">{val}{change}</td>'
+            net_cell = f'<td class="{cls}">{val}{net_change}</td>'
             html_rows_net += net_cell
-            try:
-                html_rows_all += f'<td class="pos">{int(long_val):,}</td><td class="neg">{int(short_val):,}</td>'
-            except (ValueError, TypeError):
-                html_rows_all += f'<td class="pos">{long_val}</td><td class="neg">{short_val}</td>'
+            html_rows_all += f'<td class="pos">{position_value(long_val)}{long_change}</td>'
+            html_rows_all += f'<td class="neg">{position_value(short_val)}{short_change}</td>'
             html_rows_all += net_cell
         
         html_rows_net += '</tr>\n'
@@ -960,6 +973,13 @@ html = f'''---
         .nav-search-mark::after {{ content: ""; position: absolute; width: 7px; height: 2px; background: #b8ff00; border-radius: 999px; right: -6px; bottom: -4px; transform: rotate(45deg); }}
         .container {{ width: 100%; max-width: 100%; margin: 0; background: #000; border: none; border-radius: 0; padding: 10px clamp(10px,1vw,24px); overflow: hidden; }}
         .page-head {{ position: relative; z-index: 2; background: #000; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }}
+        .overview-controls {{ margin-left: auto; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }}
+        .change-toggle {{ display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; cursor: pointer; }}
+        #show-changes {{ appearance: none; width: 36px; height: 20px; flex: none; margin: 0; padding: 3px; border: 0; border-radius: 12px; background: #414146; cursor: pointer; }}
+        #show-changes::before {{ content: ""; display: block; width: 14px; height: 14px; border-radius: 50%; background: #f5f5f5; }}
+        #show-changes:checked {{ background: var(--tv-accent); }}
+        #show-changes:checked::before {{ transform: translateX(16px); background: #111; }}
+        #show-changes:focus-visible {{ outline: 2px solid #f5f5f5; outline-offset: 3px; }}
         .page-head .tabs {{ margin: 0 0 0 auto !important; width: auto; flex: 0 0 auto; }}
         h1 {{ color: #fff; margin: 0 0 4px 0; font-size: 22px; font-weight: 800; letter-spacing: 0; }}
         .subtitle {{ color: var(--tv-muted); margin-bottom: 12px; font-size: 13px; }}
@@ -987,8 +1007,9 @@ html = f'''---
         .pos, .legend .pos {{ color: var(--tv-green) !important; }}
         .neg, .legend .neg {{ color: var(--tv-red) !important; }}
         .neu {{ color: var(--tv-faint); }}
-        td:has(.net-change) {{ text-align: right; white-space: nowrap; }}
-        .net-change {{ display: inline-block; min-width: 8ch; margin-left: 8px; text-align: left; color: #9599a3; font-size: 11px; line-height: 14px; }}
+        td:has(.net-change), .page-head:has(#show-changes:checked) ~ .tab-content td:has(small) {{ text-align: right; white-space: nowrap; }}
+        td small {{ display: none; min-width: 8ch; margin-left: 8px; text-align: left; color: #9599a3; font-size: 11px; line-height: 14px; }}
+        td .net-change, .page-head:has(#show-changes:checked) ~ .tab-content td small {{ display: inline-block; }}
         tr:hover td {{ background: var(--tv-hover); }}
         tr:hover td:first-child {{ background: var(--tv-hover); }}
         .legend {{ margin-top: 12px; padding: 10px 12px; background: var(--tv-panel-2); border: 1px solid var(--tv-border); border-radius: 6px; color: var(--tv-muted); font-size: 12px; }}
@@ -1008,6 +1029,7 @@ html = f'''---
             .nav-search {{ order: 4; min-width: 0; margin-left: 0; padding-top: 8px; }}
             .nav-search input {{ height: 40px; font-size: 14px; }}
             .container {{ padding: 8px; max-width: 100%; overflow: hidden; }}
+            .overview-controls {{ width: 100%; gap: 8px; }}
             h1 {{ font-size: 19px; }}
             .tabs {{ width: 100%; }}
             .tab {{ flex: 1; }}
@@ -1016,14 +1038,20 @@ html = f'''---
             th, td {{ border: 0; }}
             th:first-child, td:first-child {{ width: 132px; min-width: 132px; max-width: 132px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
             th:not(:first-child), td:not(:first-child) {{ width: 74px; min-width: 74px; max-width: 74px; white-space: nowrap; overflow: hidden; text-overflow: clip; }}
-            table td:has(.net-change) {{ width: auto; max-width: none; padding-inline: 8px !important; }}
+            table td:has(.net-change), .page-head:has(#show-changes:checked) ~ .tab-content td:has(small) {{ width: auto; max-width: none; padding-inline: 8px !important; }}
             tr.category th:first-child {{ width: auto; min-width: auto; max-width: none; white-space: normal; }}
         }}
         @media (max-width: 440px) {{
-            /* Keep the latest long, short and net figures together on small screens. */
-            #all th:first-child, #all td:first-child {{ width: 104px; min-width: 104px; max-width: 104px; padding-inline: 6px !important; }}
-            #all th:not(:first-child), #all td:not(:first-child) {{ width: auto; min-width: 60px; max-width: none; padding-inline: 4px !important; font-size: 13px !important; }}
-            #all .net-change {{ min-width: 7ch; }}
+            /* Leave room for adjacent values when the comparison columns expand. */
+            #all :is(th,td):first-child,
+            .page-head:has(#show-changes:checked) ~ .tab-content :is(th,td):first-child {{
+                width: 104px; min-width: 104px; max-width: 104px; padding-inline: 6px !important;
+            }}
+            #all :is(th,td):not(:first-child),
+            .page-head:has(#show-changes:checked) ~ .tab-content :is(th,td):not(:first-child) {{
+                width: auto; min-width: 60px; max-width: none; padding-inline: 4px !important; font-size: 13px !important;
+            }}
+            #all td small, .page-head:has(#show-changes:checked) ~ .tab-content td small {{ min-width: 7ch; }}
         }}
     </style>
 <link rel="stylesheet" href="ui.css?v=mobile-range-2">
@@ -1034,11 +1062,17 @@ html = f'''---
     <div class="container">
         <div class="page-head">
             <h1>CFTC Non-Commercial Positions</h1>
-            <p class="subtitle">Legacy COT Report | Latest {OVERVIEW_WEEKS} Weeks · Select a commodity for full history</p>
+            <p class="subtitle">Legacy COT Report | Latest {OVERVIEW_REPORTS} Reports · Select a commodity for full history</p>
             
-            <div class="tabs">
-                <button class="tab active" onclick="showTab('net')">Net</button>
-                <button class="tab" onclick="showTab('all')">All</button>
+            <div class="overview-controls">
+                <label class="change-toggle" title="Compare each value with the previous report">
+                    Show all % changes
+                    <input id="show-changes" type="checkbox" role="switch" aria-controls="net all">
+                </label>
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('net')">Net</button>
+                    <button class="tab" onclick="showTab('all')">All</button>
+                </div>
             </div>
         </div>
         
