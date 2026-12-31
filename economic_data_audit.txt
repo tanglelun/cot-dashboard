@@ -1,6 +1,6 @@
-Dataset updated 2026-12-30 19:27 UTC
+Dataset updated 2026-12-31 01:16 UTC
 132 indicators across 218 economies
-13546 series, 1163310 observations
+13546 series, 1163311 observations
 Annual: 11045
 Daily: 1
 Month-end and latest daily observation: 59
@@ -13,7 +13,7 @@ Older dates can reflect publication lags or discontinued series.
 gdp_growth | 69 economies | older observations: DO (2026-Q1), EC (2025-Q3), KE (2025-Q3), LS (2026-Q1), MD (2026-Q1), MY (2026-Q1), RU (2021-Q3), SG (2025-Q4), SN (2025-Q3), UA (2026-Q1)
 interest_rate | 60 economies | older observations: MA (2026-08-31)
 inflation | 188 economies | older observations: AE (2026-06), AF (2025-01), AG (2026-06), AW (2020-02), BS (2026-07), BW (2026-08), CD (2017-02), CF (2026-04), CG (2026-08), CM (2026-02), CW (2020-02), DJ (2026-08), DM (2026-06), EC (2026-07), ET (2026-08), GA (2025-12), GD (2026-06), GM (2025-10), GN (2026-05), KG (2026-06), KH (2026-04), KI (2026-06), KN (2026-06), KW (2026-07), LB (2026-08), LC (2026-06), LR (2026-06), MD (2026-07), MG (2026-03), MM (2020-11), MO (2026-05), MR (2026-08), NA (2026-07), NC (2017-01), NG (2026-08), NR (2013-08), QA (2025-08), SD (2023-02), SM (2026-07), SO (2026-07), SS (2025-05), SX (2017-12), SY (2019-12), SZ (2020-09), TT (2026-07), UY (2026-08), VC (2026-07), VG (2017-05), YE (2015-12), ZW (2023-08)
-unemployment | 90 economies | older observations: AO (2026-Q1), BF (2025-Q4), BO (2026-Q1), BT (2025-Q4), BZ (2026-Q1), DJ (2025-Q4), DO (2026-06), EC (2026-05), GE (2025-Q4), GH (2025-Q3), GM (2026-Q1), GT (2026-Q1), IN (2025-Q4), JO (2025-Q4), LK (2025-Q4), MD (2025-Q4), ME (2025-Q4), MN (2025-Q4), MR (2025-Q4), MV (2025-Q3), NG (2025-Q2), PH (2025-Q4), PK (2025-Q4), PS (2025-Q4), RS (2026-Q1), RW (2025-Q4), SC (2026-Q1), SG (2025-Q4), SN (2025-Q4), TH (2026-08), TZ (2025-Q4), UY (2026-06), UZ (2026-06), ZW (2025-Q2)
+unemployment | 90 economies | older observations: AO (2026-Q1), BF (2025-Q4), BO (2026-Q1), BT (2025-Q4), BZ (2026-Q1), DJ (2025-Q4), DO (2026-06), EC (2026-05), GE (2025-Q4), GH (2025-Q3), GT (2026-Q1), IN (2025-Q4), JO (2025-Q4), LK (2025-Q4), MD (2025-Q4), ME (2025-Q4), MN (2025-Q4), MR (2025-Q4), MV (2025-Q3), NG (2025-Q2), PH (2025-Q4), PK (2025-Q4), PS (2025-Q4), RS (2026-Q1), RW (2025-Q4), SC (2026-Q1), SG (2025-Q4), SN (2025-Q4), TH (2026-08), TZ (2025-Q4), UY (2026-06), UZ (2026-06), ZW (2025-Q2)
 government_debt | 54 economies | older observations: none
 balance_trade | 105 economies | older observations: AL (2026-08), AZ (2026-08), BD (2026-08), BG (2026-08), BN (2026-08), BO (2026-08), BW (2026-07), BY (2022-03), CI (2026-08), CY (2026-08), DO (2021-03), EC (2026-08), EG (2026-07), FJ (2026-07), GT (2026-08), HK (2026-08), HN (2026-08), HR (2026-08), JM (2026-07), KH (2026-04), KZ (2026-08), MA (2026-07), ME (2026-08), MG (2022-06), MK (2026-08), MM (2020-12), MT (2026-08), MW (2016-09), MY (2026-08), NA (2026-07), NP (2026-08), OM (2026-07), PH (2026-08), PK (2021-03), QA (2026-03), RO (2026-08), RS (2025-12), RW (2026-08), SN (2026-08), TG (2018-03), TH (2026-08), TZ (2019-01), UA (2025-08), UG (2026-05), UY (2026-08), VN (2026-08), VU (2019-12), WS (2026-08), ZM (2024-07)
 current_account | 47 economies | older observations: RU (2021-Q3), TR (2026-Q1)
