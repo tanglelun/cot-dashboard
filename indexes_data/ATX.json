@@ -7,7 +7,7 @@
   "flag": "🇦🇹",
   "sector": "Europe",
   "unit": "Index Points",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "prices": [
     {
       "time": "1992-11-11",
@@ -67884,10 +67884,10 @@
     {
       "time": "2026-12-30",
       "open": 6423.6201,
-      "high": 6459.4199,
+      "high": 6460.5898,
       "low": 6413.75,
       "close": 6441.3198,
-      "volume": 0
+      "volume": 1683100
     }
   ]
 }
