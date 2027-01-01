@@ -1,6 +1,6 @@
-Dataset updated 2026-12-31 19:47 UTC
+Dataset updated 2027-01-01 19:46 UTC
 132 indicators across 218 economies
-13546 series, 1163328 observations
+13546 series, 1163338 observations
 Annual: 11045
 Daily: 1
 Month-end and latest daily observation: 59
