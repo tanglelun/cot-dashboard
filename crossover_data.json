@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01 00:41 UTC",
+  "updated": "2027-01-01 03:17 UTC",
   "stocks": [
     {
       "symbol": "FCX",
@@ -212,9 +212,9 @@
       "date": "2026-12-31"
     },
     {
-      "symbol": "MAR",
-      "name": "Marriott International - Class A Common Stock",
-      "price": 399.81,
+      "symbol": "ORCL",
+      "name": "Oracle Corporation Common Stock",
+      "price": 111.04,
       "change_pct": -2.1,
       "direction": "down",
       "prev_color": "green",
@@ -222,9 +222,9 @@
       "date": "2026-12-31"
     },
     {
-      "symbol": "ORCL",
-      "name": "Oracle Corporation Common Stock",
-      "price": 111.04,
+      "symbol": "MAR",
+      "name": "Marriott International - Class A Common Stock",
+      "price": 399.81,
       "change_pct": -2.1,
       "direction": "down",
       "prev_color": "green",
@@ -292,9 +292,9 @@
       "date": "2026-12-31"
     },
     {
-      "symbol": "FIX",
-      "name": "Comfort Systems USA, Inc. Common Stock",
-      "price": 1153.66,
+      "symbol": "STRZ",
+      "name": "Starz Entertainment Corp. - Common Shares",
+      "price": 23.71,
       "change_pct": -1.78,
       "direction": "down",
       "prev_color": "green",
@@ -302,9 +302,9 @@
       "date": "2026-12-31"
     },
     {
-      "symbol": "STRZ",
-      "name": "Starz Entertainment Corp. - Common Shares",
-      "price": 23.71,
+      "symbol": "FIX",
+      "name": "Comfort Systems USA, Inc. Common Stock",
+      "price": 1153.66,
       "change_pct": -1.78,
       "direction": "down",
       "prev_color": "green",
