@@ -7,7 +7,7 @@
   "flag": "🇮🇳",
   "sector": "Major",
   "unit": "Index Points",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "prices": [
     {
       "time": "1997-07-01",
@@ -58150,8 +58150,8 @@
       "open": 82051.0234,
       "high": 82373.7031,
       "low": 81782.6562,
-      "close": 82228.8281,
-      "volume": 0
+      "close": 82154.5469,
+      "volume": 9100
     }
   ]
 }
