@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02 03:07 UTC",
+  "updated": "2027-01-02 12:03 UTC",
   "stocks": [
     {
       "symbol": "FCX",
@@ -292,9 +292,9 @@
       "date": "2026-12-31"
     },
     {
-      "symbol": "FIX",
-      "name": "Comfort Systems USA, Inc. Common Stock",
-      "price": 1153.66,
+      "symbol": "STRZ",
+      "name": "Starz Entertainment Corp. - Common Shares",
+      "price": 23.71,
       "change_pct": -1.78,
       "direction": "down",
       "prev_color": "green",
@@ -302,9 +302,9 @@
       "date": "2026-12-31"
     },
     {
-      "symbol": "STRZ",
-      "name": "Starz Entertainment Corp. - Common Shares",
-      "price": 23.71,
+      "symbol": "FIX",
+      "name": "Comfort Systems USA, Inc. Common Stock",
+      "price": 1153.66,
       "change_pct": -1.78,
       "direction": "down",
       "prev_color": "green",
@@ -462,16 +462,6 @@
       "date": "2026-12-31"
     },
     {
-      "symbol": "REGN",
-      "name": "Regeneron Pharmaceuticals, Inc. - Common Stock",
-      "price": 1026.73,
-      "change_pct": -1.11,
-      "direction": "down",
-      "prev_color": "green",
-      "cur_color": "white",
-      "date": "2026-12-31"
-    },
-    {
       "symbol": "CAT",
       "name": "Caterpillar, Inc. Common Stock",
       "price": 567.74,
@@ -479,6 +469,16 @@
       "direction": "down",
       "prev_color": "green",
       "cur_color": "red",
+      "date": "2026-12-31"
+    },
+    {
+      "symbol": "REGN",
+      "name": "Regeneron Pharmaceuticals, Inc. - Common Stock",
+      "price": 1026.73,
+      "change_pct": -1.11,
+      "direction": "down",
+      "prev_color": "green",
+      "cur_color": "white",
       "date": "2026-12-31"
     },
     {
@@ -512,16 +512,6 @@
       "date": "2026-12-31"
     },
     {
-      "symbol": "MELI",
-      "name": "MercadoLibre, Inc. - Common Stock",
-      "price": 1478.85,
-      "change_pct": 0.94,
-      "direction": "up",
-      "prev_color": "white",
-      "cur_color": "green",
-      "date": "2026-12-31"
-    },
-    {
       "symbol": "PCAR",
       "name": "PACCAR Inc. - Common Stock",
       "price": 105.04,
@@ -529,6 +519,16 @@
       "direction": "down",
       "prev_color": "white",
       "cur_color": "red",
+      "date": "2026-12-31"
+    },
+    {
+      "symbol": "MELI",
+      "name": "MercadoLibre, Inc. - Common Stock",
+      "price": 1478.85,
+      "change_pct": 0.94,
+      "direction": "up",
+      "prev_color": "white",
+      "cur_color": "green",
       "date": "2026-12-31"
     },
     {
@@ -582,16 +582,6 @@
       "date": "2026-12-31"
     },
     {
-      "symbol": "PDD",
-      "name": "PDD Holdings Inc ADR",
-      "price": 86.48,
-      "change_pct": 0.53,
-      "direction": "down",
-      "prev_color": "white",
-      "cur_color": "red",
-      "date": "2026-12-31"
-    },
-    {
       "symbol": "DASH",
       "name": "DoorDash, Inc. - Common Stock",
       "price": 173.28,
@@ -599,6 +589,16 @@
       "direction": "up",
       "prev_color": "white",
       "cur_color": "green",
+      "date": "2026-12-31"
+    },
+    {
+      "symbol": "PDD",
+      "name": "PDD Holdings Inc ADR",
+      "price": 86.48,
+      "change_pct": 0.53,
+      "direction": "down",
+      "prev_color": "white",
+      "cur_color": "red",
       "date": "2026-12-31"
     },
     {
